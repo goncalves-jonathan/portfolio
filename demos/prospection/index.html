@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>AI prospecting desk · Demo by Jonathan Goncalves</title>
 <meta name="description" content="Who to call today and why: a call queue ranked by buying signals, with AI-drafted follow-ups reviewed by a human. Interactive demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/prospection/">
@@ -18,7 +20,7 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* ===== Prospecting workstation: page-specific styles, prefixed .pr- ===== */
 .pr-raz{align-self:flex-end}
@@ -64,7 +66,7 @@
 .pr-l1 b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pr-l2{font-size:var(--fs1);color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr-sigs{display:flex;flex-wrap:wrap;gap:4px}
-.pr-sigs .pill{font-size:11.5px;padding:2px 8px}
+.pr-sigs .pill{font-size:12px;padding:2px 8px}
 .pr-pq{font-size:var(--fs1);color:var(--t2);line-height:1.4}
 .pr-pq b{color:var(--t1)}
 /* Score ring, with an explanation bubble on hover */
@@ -303,7 +305,7 @@
   ],
   [
    "i-history",
-   "Nothing forgotten",
+   "A dated next step on every call",
    "Every call ends with a next step and a date."
   ]
  ],
@@ -315,7 +317,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script src="logic.js"></script>
 <script>
 (function(){
@@ -372,7 +374,7 @@ function base(){
     { id:'pixelune', soc:'Pixelune Studio', secteur:'Video game studio', civ:'Ms', prenom:'Camille', nom:'Roux', poste:'Office Manager', taille:75, ville:'Paris 10th', tel:'+33 1 99 00 87 33', sig:['nouvelom','croissance'],
       pourquoi:'New in the role: she is reviewing suppliers and can decide fast.', hist:[] },
     { id:'arvel', soc:'Arvel Group', secteur:'Insurance', civ:'Mr', prenom:'Benoît', nom:'Carré', poste:'Workplace Experience Lead', taille:900, ville:'Paris 15th', tel:'+33 1 99 00 90 12', sig:['tarifs'],
-      pourquoi:'A large account looking at our prices: a first contact now opens the door for 2027.', hist:[] }
+      pourquoi:'A large account looking at our prices: a first contact now opens the door for next year\'s budget.', hist:[] }
   ].map(function(p){
     p.mail = (p.prenom + '.' + p.nom).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + '@example.test';
     p.etat = 'file'; p.repousse = 0; p.issue = null; p.notes = ''; p.brouillon = null; p.tache = null; p.rdv = null; p.motif = null;

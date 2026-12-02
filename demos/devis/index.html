@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<title>Quote signed online · Demo by Jonathan Goncalves</title>
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<title>A quote the customer adjusts and signs · Demo by Jonathan Goncalves</title>
 <meta name="description" content="A quote the customer adjusts and signs online, while the CRM, team chat and tasks update on their own. Interactive demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/devis/">
 <meta property="og:type" content="website">
@@ -23,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f">
-<link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a">
+<link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 .dv-client{border-radius:var(--r3);background:var(--surf);border:1.5px solid var(--line);overflow:hidden}
 .dv-onglet{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surf-2);border-bottom:1px solid var(--line);font-size:var(--fs2);color:var(--t3)}
@@ -77,7 +79,7 @@
 }
 </style>
 </head>
-<body data-page="devis" data-racine="../../" data-titre="Quote signed online" data-coulisses="colonne">
+<body data-page="devis" data-racine="../../" data-titre="A quote the customer adjusts and signs" data-coulisses="colonne">
 <main class="content">
   <header class="ecran-tete cs-tete"><div>
     <span class="quete">QUEST 01<span class="badge-px">LIVE</span></span>
@@ -104,7 +106,7 @@
             </section>
 
             <section class="dv-bloc">
-              <div class="sec-h"><h3 class="h3">2. Adjust your basket</h3><span>Plants, care, options.</span></div>
+              <div class="sec-h"><h3 class="h3">2. Adjust your plan</h3><span>Plants, care, options.</span></div>
               <div class="dv-tile" id="lignes"></div>
             </section>
 
@@ -219,8 +221,8 @@
   ],
   [
    "i-check",
-   "CRM always up to date",
-   "The deal status changes the moment the quote is signed."
+   "CRM updated the moment the quote is signed",
+   "The deal moves to Won when the signature is saved, with nothing to retype."
   ],
   [
    "i-eye",
@@ -229,8 +231,8 @@
   ],
   [
    "i-lock",
-   "Zero duplicates",
-   "A double click or a retry never creates a second deal."
+   "Built so a retry can't create a second deal (covered by tests)",
+   "A double click or a retry reuses the same send key, so it points to the deal that already exists."
   ]
  ],
  "competences": [
@@ -241,7 +243,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script src="logic.js"></script>
 <script>
 (function(){

@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>How I work with AI agents · Jonathan Goncalves</title>
 <meta name="description" content="A lead session, parallel sessions, hooks that refuse risky commands and tests that fail first. Interactive explainer.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/methode/">
@@ -17,14 +19,14 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* ===== Key facts ===== */
-.me-faits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.me-faits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 8px}
 .me-fait{padding:14px 16px}
 .me-fait b{display:block;font:800 30px/1.05 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--brand-t)}
 .me-fait span{display:block;font-size:var(--fs2);color:var(--t2);margin-top:2px}
-@container app (max-width:1000px){ .me-faits{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container app (max-width:1000px){ .me-faits{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @container app (max-width:560px){ .me-faits{grid-template-columns:repeat(2,minmax(0,1fr))} .me-fait b{font-size:25px} }
 
 .me-sec{margin-top:34px}
@@ -117,7 +119,7 @@
 .me-agents{display:grid;gap:8px}
 .me-agents,.me-trouv{max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
 .me-agent{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surf-2);animation:meEntre .3s ease-out}
-.me-agent .av{width:28px;height:28px;font-size:11px}
+.me-agent .av{width:28px;height:28px;font-size:12px}
 .me-agent.adverse .av{background:var(--cta);color:var(--on-cta)}
 .me-agent b{font-size:var(--fs2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .me-agent .me-barre{grid-column:2/-1;height:6px}
@@ -177,12 +179,11 @@
     <div class="card me-fait"><b data-cible="9">9</b><span>project skills the agents follow</span></div>
     <div class="card me-fait"><b data-cible="370" data-plus="1">370+</b><span>automated test suites, each fix proven by one</span></div>
     <div class="card me-fait"><b data-cible="42">42</b><span>dimensions in the end-of-project audit</span></div>
-    <div class="card me-fait"><b data-cible="200" data-plus="1">200+</b><span>notes in the shared project memory</span></div>
   </div>
 
   <!-- 1. Organisation -->
   <section class="me-sec" aria-labelledby="me-t1">
-    <div class="sec-h"><h2 class="h2" id="me-t1"><span class="me-num">1</span>From idea to live, step by step</h2><span>Click a step, or play the whole flow.</span></div>
+    <div class="sec-h"><h2 class="h2" id="me-t1"><span class="me-num" aria-hidden="true">1</span>From idea to live, step by step</h2><span>Click a step, or play the whole flow.</span></div>
     <div class="card">
       <ol class="me-etapes" id="me-etapes"></ol>
       <div class="me-ctrl">
@@ -197,7 +198,7 @@
 
   <!-- 2. Risky change -->
   <section class="me-sec" aria-labelledby="me-t2">
-    <div class="sec-h"><h2 class="h2" id="me-t2"><span class="me-num">2</span>Try to ship a risky change</h2><span>Pick a mistake an agent could make. A safeguard refuses it.</span></div>
+    <div class="sec-h"><h2 class="h2" id="me-t2"><span class="me-num" aria-hidden="true">2</span>Try to ship a risky change</h2><span>Pick a mistake an agent could make. A safeguard refuses it.</span></div>
     <div class="card">
       <div class="me-risque">
         <div>
@@ -214,7 +215,7 @@
 
   <!-- 3. Audit -->
   <section class="me-sec" aria-labelledby="me-t3">
-    <div class="sec-h"><h2 class="h2" id="me-t3"><span class="me-num">3</span>Run an end-of-project audit</h2><span>On Atelier Lumen's made-up tools. Some findings will not survive.</span></div>
+    <div class="sec-h"><h2 class="h2" id="me-t3"><span class="me-num" aria-hidden="true">3</span>Run an end-of-project audit</h2><span>On Atelier Lumen's made-up tools. Some findings will not survive.</span></div>
     <div class="card">
       <div class="me-audit-h">
         <span class="lbl">Dimensions to audit <span class="t3" id="me-nbdims"></span></span>
@@ -235,7 +236,7 @@
 
   <!-- 4. Test first -->
   <section class="me-sec" aria-labelledby="me-t4">
-    <div class="sec-h"><h2 class="h2" id="me-t4"><span class="me-num">4</span>Test first: prove the bug, then the fix</h2><span>A real pattern, on made-up code.</span></div>
+    <div class="sec-h"><h2 class="h2" id="me-t4"><span class="me-num" aria-hidden="true">4</span>Test first: prove the bug, then the fix</h2><span>A real pattern, on made-up code.</span></div>
     <div class="card">
       <p class="small t2" style="margin:0 0 12px">The bug: when the network flickers, the trade-show app retries a send, and the CRM gets the same lead twice. The send key changes every time, so the CRM cannot spot the repeat.</p>
       <ol class="me-pas" id="me-tf-pas"></ol>
@@ -276,7 +277,7 @@
   ],
   [
    "Knowledge lost between conversations",
-   "A shared project memory of 200+ notes"
+   "A shared project memory"
   ]
  ],
  "comment": [
@@ -309,8 +310,8 @@
  "gains": [
   [
    "i-check",
-   "Changes you can trust",
-   "Nothing ships without a test that failed first."
+   "Changes backed by a test",
+   "A fix counts once a test fails on the old code and passes on the new."
   ],
   [
    "i-lock",
@@ -324,7 +325,7 @@
   ],
   [
    "i-history",
-   "Nothing forgotten",
+   "Decisions written down",
    "Decisions live in a shared memory, not in one chat."
   ]
  ],
@@ -336,7 +337,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script>
 /* How I work with AI agents: flow diagram, safeguard simulator, audit simulator, test-first example. All data is made up. */
 (function(){
@@ -522,7 +523,7 @@ var DIMS = [
   { id:'perf', lib:'Performance', f:[['Client list draws 2,000 rows at once', 'Client list', 3, ''], ['Catalogue images not resized for phones', 'Catalogue', 3, '']] },
   { id:'rgpd', lib:'Personal data', f:[['Phone numbers kept after a lead is deleted', 'Trade-show app', 1, ''], ['Email shown in the page title', 'Signature page', 2, 'The title shows the company name, not the email.']] },
   { id:'save', lib:'Backups', f:[['Nightly export never restored as a test', 'Backups', 2, ''], ['Nobody watches the backup log', 'Backups', 3, 'An alert already fires when an export is missing.']] },
-  { id:'annee', lib:'Year change', f:[['Next year\'s price table falls back to this year\'s', 'Quote builder', 1, ''], ['Week numbers restart wrongly in January', 'Visit planner', 2, '']] },
+  { id:'annee', lib:'Year-end rollover', f:[['Next year\'s price table falls back to this year\'s', 'Quote builder', 1, ''], ['Week numbers restart wrongly in January', 'Visit planner', 2, '']] },
   { id:'tiers', lib:'Writes to other systems', f:[['CRM sync can overwrite a contact edited by hand', 'CRM sync', 1, ''], ['Retrying a sync creates a second deal', 'CRM sync', 1, 'The send key is built from the content, so the retry is ignored (see the test below).']] },
   { id:'textes', lib:'Texts and tone', f:[['Two names for the same maintenance service', 'Quote PDF', 3, ''], ['A joke shown on an error screen', 'Hub', 3, '']] },
   { id:'coh', lib:'Consistency', f:[['Minimum order stated differently on two pages', 'Catalogue', 2, ''], ['"excl. VAT" and "ex. VAT" both used', 'Quote PDF', 3, 'Deliberate: each document follows its own style guide.']] },

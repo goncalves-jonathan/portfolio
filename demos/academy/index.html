@@ -1,12 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>Onboarding academy · Demo by Jonathan Goncalves</title>
-<meta name="description" content="A five-day onboarding path per role: short lessons, quizzes, objection handling and message templates whose figures come from the tools. Interactive demo on made-up data.">
+<meta name="description" content="A five-day onboarding path per role: short lessons, quizzes, objection cards and message templates with figures read from the tools. Demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/academy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
 <meta property="og:title" content="Learning on the job · Jonathan Goncalves">
-<meta property="og:description" content="A five-day onboarding path per role: short lessons, quizzes, objection handling and message templates whose figures come from the tools. Interactive demo on made-up data.">
+<meta property="og:description" content="A five-day onboarding path per role: short lessons, quizzes, objection cards and message templates with figures read from the tools. Demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/academy/">
 <meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-academy.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +20,7 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* ===== Academy demo (prefix ay-) ===== */
 .ay-poste{display:grid;gap:16px;padding:18px}
@@ -84,7 +86,7 @@
   data-coulisses-aide="What the academy does in the background: progress, quiz results, figures read from the tools. The new hire only sees the lessons.">
 <main class="content">
   <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">A first week that <em>teaches</em>, not a pile of documents</h1>
-    <p class="lead">Atelier Lumen's onboarding academy gives every new hire a five-day path for their role: one short lesson a day, a quick quiz, the objections they will hear and the messages they will send, with figures read from the tools.</p></div></div>
+    <p class="lead">How a five-day path per role gives new hires their answers on day one, instead of waiting for whoever is free.</p></div></div>
   <div class="pourquoi">
     <div class="card"><b>The problem</b><p>New hires learned on the job, asked the same questions again and again, and hunted for the right answer in old emails.</p></div>
     <div class="card"><b>What the tool does</b><p>A path per role over five days: lessons, quizzes with instant feedback, objection cards and message templates whose prices come from the catalogue.</p></div>
@@ -94,7 +96,7 @@
     <div>
       <section class="card ay-poste" id="ay-poste" data-tour aria-label="Academy demo">
         <div class="ay-tete">
-          <span class="av" aria-hidden="true">LR</span>
+          <span class="av" aria-hidden="true">NR</span>
           <div class="grow"><b>Welcome, Nora</b><span>Atelier Lumen · new hire, first week</span></div>
           <button class="btn ghost sm" id="ay-raz" type="button"><svg class="i s" aria-hidden="true"><use href="#i-refresh"/></svg>Start over</button>
         </div>
@@ -214,8 +216,8 @@
   ],
   [
    "i-lock",
-   "No outdated figures",
-   "Templates read prices from the catalogue."
+   "Figures read, not typed",
+   "Templates read prices and plan names from the catalogue."
   ]
  ],
  "competences": [
@@ -226,7 +228,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script>
 (function(){
 'use strict';
@@ -247,7 +249,7 @@ var ROLES = {
     obj:[ ['It’s too expensive.','Ask what they compare it with. A plan includes the plants, the care visits and replacements: compare the whole service, not the price of a plant.'],
           ['We already have plants.','Great. Who looks after them today? Offer a care visit for the plants they already have.'],
           ['Send me an email.','Happily. To send the right thing, can I ask two quick questions about your office?'] ],
-    mod:{ t:'Follow-up after a call', txt:'Hello {name},\n\nThanks for your time today. As promised, here is your proposal for the [[Balance plan]]: [[€225 per month]], care visits included.\n\nYou can adjust it and sign online in two minutes.\n\nSpeak soon,\nLea' } },
+    mod:{ t:'Follow-up after a call', txt:'Hello {name},\n\nThanks for your time today. As promised, here is your proposal for the [[Balance plan]]: [[€225 per month]], care visits included.\n\nYou can adjust it and sign online in two minutes.\n\nSpeak soon,\nNora' } },
   am: { nom:'Account management', jours:[
     { t:'Welcome and your portfolio', p:'Your accounts, their plans and their renewal dates, all in one screen.', l:['Who owns which account','Where renewal dates live','The weekly account review'] },
     { t:'Reading a customer account', p:'Before any call, read the account sheet: plan, last visit, open requests, satisfaction.', l:['Three things to check before calling','Spotting an unhappy customer early','Notes the next person will need'] },
@@ -261,7 +263,7 @@ var ROLES = {
     obj:[ ['We’re reviewing all our suppliers.','Of course. Can I send you a one-page summary of what your team got this year, so you have the facts for the review?'],
           ['The plants on the 3rd floor look tired.','Thanks for telling me. I’ll book a care visit this week and replace what needs replacing, at no cost.'],
           ['We need to cut the budget.','Let’s look at it together: we can keep the key spaces and adjust the rest, rather than stop everything.'] ],
-    mod:{ t:'Renewal reminder', txt:'Hello {name},\n\nYour [[Balance plan]] renews next month. Over the year, your team had [[26 care visits]] and every replaced plant was free.\n\nShall we review it together in 15 minutes?\n\nBest,\nLea' } },
+    mod:{ t:'Renewal reminder', txt:'Hello {name},\n\nYour [[Balance plan]] renews next month. Over the year, your team had [[26 care visits]] and every replaced plant was free.\n\nShall we review it together in 15 minutes?\n\nBest,\nNora' } },
   care: { nom:'Customer care', jours:[
     { t:'Welcome and the customer journey', p:'From signature to first delivery: who does what, and where a customer can get stuck.', l:['The five steps after a signature','Who to ask for each step','Where the customer sees their order'] },
     { t:'Tracking an order', p:'Every order has a status. Find it in one search instead of asking three colleagues.', l:['Search by company or order number','What each status means','When to warn the customer first'] },
@@ -275,7 +277,7 @@ var ROLES = {
     obj:[ ['Nobody told me about the delivery date.','You’re right, and I’m sorry. Your delivery is booked for Thursday morning; I’ll send you a reminder the day before.'],
           ['The plant in reception is dying.','Thanks for letting us know. It will be replaced at the next visit, on Tuesday, at no cost.'],
           ['I want to talk to someone, not a bot.','Of course, I’m a person and I’ll follow your request until it’s solved.'] ],
-    mod:{ t:'Replacement confirmed', txt:'Hello {name},\n\nThanks for your message. The plant will be replaced during your next [[care visit every two weeks]], at no cost.\n\nYou can follow it from your customer page.\n\nBest regards,\nLea' } }
+    mod:{ t:'Replacement confirmed', txt:'Hello {name},\n\nThanks for your message. The plant will be replaced during your next [[care visit every two weeks]], at no cost.\n\nYou can follow it from your customer page.\n\nBest regards,\nNora' } }
 };
 var etat;
 function neuf(){ etat = { role:'sales', faits:{ sales:[0,1], am:[0,1], care:[0,1] }, jour:{ sales:2, am:2, care:2 }, obj:0, tourne:false, rep:{} }; }

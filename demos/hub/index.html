@@ -1,24 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>One hub for the whole team · Demo by Jonathan Goncalves</title>
-<meta name="description" content="One sales hub instead of ten separate tools: a Today queue per person, a morning message, automatic quote verdicts checked against the CRM, and an honest usage count. Interactive demo on made-up data.">
+<meta name="description" content="One hub instead of ten tools: a Today queue per person, a morning message, quote verdicts checked against the CRM, an honest usage count. Demo, made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/hub/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="Ten tools, four different numbers · Jonathan Goncalves">
-<meta property="og:description" content="One sales hub instead of ten separate tools: a Today queue per person, a morning message, automatic quote verdicts and an honest usage count. Interactive demo on made-up data.">
+<meta property="og:title" content="Ten screens, four different numbers · Jonathan Goncalves">
+<meta property="og:description" content="One hub instead of ten tools: a Today queue per person, a morning message, quote verdicts checked against the CRM, an honest usage count. Demo, made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/hub/">
 <meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-hub.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Screenshot of the demo: Ten tools, four different numbers. Made-up data.">
+<meta property="og:image:alt" content="Screenshot of the demo: Ten screens, four different numbers. Made-up data.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-hub.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* ===== Before / after: ten tools, four counts, one count ===== */
 .hb-av{margin-bottom:18px;overflow:hidden}
@@ -62,7 +64,7 @@
 .hb-nav button:hover{background:var(--surf-2);color:var(--t1)}
 .hb-nav button[aria-current="page"]{background:var(--rail-on);color:var(--on-rail-on)}
 .hb-nav button.verrou{color:var(--t3)}
-.hb-nav button .c{margin-left:auto;background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:11px;padding:0 7px;min-width:20px;text-align:center}
+.hb-nav button .c{margin-left:auto;background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:12px;padding:0 7px;min-width:20px;text-align:center}
 .hb-nav button .lk{margin-left:auto}
 .hb-vue{padding:16px 18px 20px;min-width:0}
 .hb-vue-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
@@ -117,7 +119,7 @@
 .hb-msg .av{background:var(--brand)}
 .hb-msg .qui{font-size:var(--fs2)}
 .hb-msg .qui b{margin-right:6px}
-.hb-msg .qui .pill{font-size:10.5px;padding:1px 7px;margin-right:6px}
+.hb-msg .qui .pill{font-size:12px;padding:1px 7px;margin-right:6px}
 .hb-msg .txt{font-size:14.5px;line-height:1.55;margin-top:4px}
 .hb-msg .txt p{margin:0 0 8px}
 .hb-msg .txt ul{margin:0 0 8px;padding-left:18px}
@@ -195,7 +197,7 @@
 <body data-page="hub" data-racine="../../" data-titre="One hub for the whole team" data-coulisses="flottant"
   data-coulisses-aide="What the hub does in the background: CRM checks, quote verdicts, the morning message, the usage count. The team only sees their Today queue.">
 <main class="content">
-  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">Ten tools became <em>one hub</em></h1>
+  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">Ten screens became <em>one hub</em></h1>
     <p class="lead">The single app Atelier Lumen's sales team opens every morning: one sign-in, one queue of what to do today, and the same number on every screen.</p></div></div>
   <div class="pourquoi">
     <div class="card"><b>The problem</b><p>About ten separate tools, and the same figure counted differently on each screen: quotes to follow up came out as 9, 11, 15 or 19.</p></div>
@@ -252,14 +254,14 @@
     <div class="hb-usage-h">
       <svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><h2 class="h3" id="hb-usage-t">Honest usage</h2>
       <div class="seg" id="hb-mode" role="group" aria-label="Counting method">
-        <button type="button" class="on" data-m="honnete" aria-pressed="true">Real gestures</button>
+        <button type="button" class="on" data-m="honnete" aria-pressed="true">Real actions</button>
         <button type="button" data-m="naif" aria-pressed="false">Count everything</button>
       </div>
     </div>
     <p class="small t2" id="hb-usage-aide" style="margin:0"></p>
     <div class="hb-usage-g">
       <div>
-        <div class="hb-tblw"><table class="tbl"><thead><tr><th>Week</th><th class="r">Counted</th><th class="r">Gestures</th><th class="r">Opens</th><th class="r">AI agents</th></tr></thead><tbody id="hb-tbl"></tbody></table></div>
+        <div class="hb-tblw"><table class="tbl"><thead><tr><th>Week</th><th class="r">Counted</th><th class="r">Actions</th><th class="r">Opens</th><th class="r">AI agents</th></tr></thead><tbody id="hb-tbl"></tbody></table></div>
         <div class="hb-usage-b">
           <button class="btn sec sm" id="hb-agent" type="button"><svg class="i s" aria-hidden="true"><use href="#i-spark"/></svg>Simulate an AI agent pass</button>
           <button class="btn sec sm" id="hb-ouvre" type="button"><svg class="i s" aria-hidden="true"><use href="#i-eye"/></svg>Just open a screen</button>
@@ -271,7 +273,7 @@
 </main>
 <script type="application/json" id="histoire">
 {
- "titre": "Ten tools, four different counts: one hub instead",
+ "titre": "Ten screens, four different counts: one hub instead",
  "douleurs": [
   "About ten separate tools, each with its own login and its own numbers.",
   "The same figure (quotes to follow up) counted 9, 11, 15 or 19 depending on the screen.",
@@ -319,7 +321,7 @@
    "And trimmed what nobody needed."
   ]
  ],
- "dessous": "One installable web app behind single sign-on, around 85 screen modules, serverless functions for the CRM and the team chat, and scheduled jobs for the morning message and the CRM checks.",
+ "dessous": "One installable web app behind single sign-on, serverless functions for the CRM and the team chat, and scheduled jobs for the morning message and the CRM checks.",
  "pile": [
   "Installable web app",
   "Single sign-on",
@@ -341,7 +343,7 @@
   ],
   [
    "i-check",
-   "No forgotten quotes",
+   "A verdict on every quote",
    "Every quote gets a verdict, checked against the CRM."
   ],
   [
@@ -358,10 +360,10 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script>
 /* One hub for the whole team: role-based spaces, a Today queue sorted by reason to act, a morning message,
-   automatic quote verdicts checked against the CRM, and a usage count that only counts real gestures. */
+   automatic quote verdicts checked against the CRM, and a usage count that only counts real actions. */
 (function(){
 'use strict';
 var C = window.Cadre, ico = C.ico, esc = C.esc, eur = C.eur;
@@ -381,7 +383,7 @@ var RAISONS = {
   follow:{ rang:5, lib:'Follow-up due',      court:'follow-ups',      pill:'brand', ico:'i-clock' }
 };
 var ESPACES = [['today','Today','i-home'], ['prospect','Prospecting','i-target'], ['clients','Clients','i-users'],
-  ['adv','Sales admin & support','i-inbox'], ['pilotage','Steering','i-chart']];
+  ['adv','Sales admin & support','i-inbox'], ['pilotage','Reporting','i-chart']];
 var GENS = {
   marc: { nom:'Marc Ferrer', prenom:'Marc', ini:'MF', role:'Sales rep', espaces:['today','prospect','clients'] },
   ines: { nom:'Inès Duval', prenom:'Inès', ini:'ID', role:'Account manager', espaces:['today','clients','adv'] },
@@ -478,7 +480,7 @@ function rendreAvant(){
     return '<div class="hb-compte"><small>' + esc(c[0]) + '</small><b class="num" data-n="' + c[1] + '">' + c[1] + '</b><span>quotes to follow up</span><small>' + esc(c[2]) + '</small></div>';
   }).join('') +
     '<div class="hb-un"><b class="num">' + UN + '</b><p><strong>quotes to follow up, the same on every screen</strong>' +
-    'One definition: sent, not signed, not expired, and no answer for 7 days. Today, Steering and the morning message all read it.</p></div>';
+    'One definition: sent, not signed, not expired, and no answer for 7 days. Today, Reporting and the morning message all read it.</p></div>';
 }
 function fusionner(){
   var av = $('hb-av'), btn = $('hb-fusion');
@@ -592,7 +594,7 @@ function vuePilotage(){
   var ouverts = etat.quotes.filter(function(q){ return q.v === 'open'; }).length;
   var k = [[UN, 'Quotes to follow up', 'Same number as the morning message'], [ouverts, 'Open quotes in the verdict list', 'Updated by the CRM check'],
     [eur(etat.quotes.filter(function(q){ return q.v === 'won'; }).reduce(function(s, q){ return s + q.m; }, 0)), 'Won, per month', 'From verdicts, not typed in'], ['3 h', 'Median reply time', 'To customer requests']];
-  return '<div class="hb-vue-h"><h3 class="h3">Steering</h3><span class="t3 small">Team figures, one definition each</span></div>' +
+  return '<div class="hb-vue-h"><h3 class="h3">Reporting</h3><span class="t3 small">Team figures, one definition each</span></div>' +
     '<div class="grid g2">' + k.map(function(x){ return '<div class="card flat kpi"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + '</small></div>'; }).join('') + '</div>';
 }
 function vueVerrou(){
@@ -710,7 +712,7 @@ function rendreUsage(flash, col){
   $('hb-usage').classList.toggle('naif', naif);
   $('hb-usage-aide').textContent = naif ?
     'Counting every screen open and every AI agent pass inflates the figures and hides who really works in the hub.' :
-    'Only real gestures count: a call logged, a quote sent, a card treated. Opening a screen does not count, and passes by AI agents are excluded.';
+    'Only real actions count: a call logged, a quote sent, a card treated. Opening a screen does not count, and passes by AI agents are excluded.';
   $('hb-tbl').innerHTML = Object.keys(GENS).map(function(k){
     var u = etat.usage[k], tot = naif ? u.g + u.o + u.a : u.g;
     function td(v, c, cls){ return '<td class="r num ' + (cls || '') + (flash === k && col === c ? ' flash' : '') + '">' + v + '</td>'; }
@@ -766,7 +768,7 @@ $('hb-ouvre').addEventListener('click', function(){
   var q = etat.qui; etat.usage[q].o++;
   etat.gestes.unshift({ t:GENS[q].prenom + ' · opened a screen', h:maintenant(), ex:true, neuf:true });
   rendreUsage(q, 'o');
-  C.toast('Opening a screen is not a gesture');
+  C.toast('Opening a screen is not an action');
 });
 
 /* ---------- Start ---------- */

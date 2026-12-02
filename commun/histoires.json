@@ -65,8 +65,8 @@
    ],
    [
     "i-check",
-    "CRM always up to date",
-    "The deal status changes the moment the quote is signed."
+    "CRM updated the moment the quote is signed",
+    "The deal moves to Won when the signature is saved, with nothing to retype."
    ],
    [
     "i-eye",
@@ -75,8 +75,8 @@
    ],
    [
     "i-lock",
-    "Zero duplicates",
-    "A double click or a retry never creates a second deal."
+    "Built so a retry can't create a second deal (covered by tests)",
+    "A double click or a retry reuses the same send key, so it points to the deal that already exists."
    ]
   ],
   "competences": [
@@ -158,7 +158,7 @@
    ],
    [
     "i-history",
-    "Nothing forgotten",
+    "A dated next step on every call",
     "Every call ends with a next step and a date."
    ]
   ],
@@ -170,7 +170,7 @@
   ]
  },
  "salon": {
-  "titre": "Trade-show leads that never get lost",
+  "titre": "Trade-show leads that survive a dropped network",
   "douleurs": [
    "The venue Wi-Fi drops right when the stand is busiest.",
    "Business cards and paper notes get lost or become unreadable.",
@@ -218,7 +218,7 @@
     "On real phones, in the conditions of a show."
    ]
   ],
-  "dessous": "An installable web app with offline storage, a small serverless API with a SQL database, and stable keys so a retry never duplicates a contact.",
+  "dessous": "An installable web app with offline storage, a small serverless API with a SQL database, and stable keys so a retry reuses the same contact instead of creating a new one.",
   "pile": [
    "Installable web app (PWA)",
    "Offline storage",
@@ -230,8 +230,8 @@
   "gains": [
    [
     "i-check",
-    "No lost leads",
-    "Every contact is kept, even without network."
+    "Every card saved on the phone first",
+    "A contact is stored on the device before any send, so a dropped network delays it instead of deleting it."
    ],
    [
     "i-clock",
@@ -240,13 +240,13 @@
    ],
    [
     "i-lock",
-    "A clean CRM",
-    "No duplicates, no wrong owner, nothing sent without review."
+    "A CRM fed after review",
+    "A duplicate check at capture, the author frozen on each card, and nothing sent before a person reviews it."
    ],
    [
     "i-alert",
-    "No silent failures",
-    "A problem is always shown, with what to do about it."
+    "Failures stay visible",
+    "A failed card stays in the list with its reason and a replay button."
    ]
   ],
   "competences": [
@@ -257,7 +257,7 @@
   ]
  },
  "ventes": {
-  "titre": "Sales figures everyone finally trusts",
+  "titre": "Sales figures that reconcile, gap by gap",
   "douleurs": [
    "Monthly recurring revenue rebuilt by hand in a spreadsheet.",
    "The CRM and the billing tool never gave the same total.",
@@ -280,7 +280,7 @@
    ],
    [
     "Debates about the number",
-    "One figure the whole team trusts"
+    "One figure, computed from one data set, with each gap explained"
    ]
   ],
   "comment": [
@@ -301,7 +301,7 @@
     "Until the new figures matched the spreadsheet, or proved it wrong."
    ]
   ],
-  "dessous": "Data pulled from the CRM and the billing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so they always agree.",
+  "dessous": "Data pulled from the CRM and the billing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so the totals reconcile by construction.",
   "pile": [
    "CRM API",
    "ERP / billing data",
@@ -318,7 +318,7 @@
    ],
    [
     "i-check",
-    "Figures you can trust",
+    "Figures that reconcile",
     "CRM and billing reconciled, gaps explained."
    ],
    [
@@ -351,7 +351,7 @@
   "avant": [
    [
     "A static PDF, quickly outdated",
-    "A live catalogue, always current"
+    "A live page that reads the current catalogue data"
    ],
    [
     "One price list for everyone",
@@ -377,7 +377,7 @@
    ],
    [
     "Tied prices to the area",
-    "So a price on screen is never wrong."
+    "So a price is only shown once the delivery area is known."
    ],
    [
     "Linked it to the quote",
@@ -400,8 +400,8 @@
    ],
    [
     "i-check",
-    "No wrong price",
-    "Prices always match the delivery area."
+    "Prices follow the delivery area",
+    "A price appears only once the area is chosen, and it is computed from that area."
    ],
    [
     "i-spark",
@@ -422,7 +422,7 @@
   ]
  },
  "hub": {
-  "titre": "Ten tools, four different counts: one hub instead",
+  "titre": "Ten screens, four different counts: one hub instead",
   "douleurs": [
    "About ten separate tools, each with its own login and its own numbers.",
    "The same figure (quotes to follow up) counted 9, 11, 15 or 19 depending on the screen.",
@@ -470,7 +470,7 @@
     "And trimmed what nobody needed."
    ]
   ],
-  "dessous": "One installable web app behind single sign-on, around 85 screen modules, serverless functions for the CRM and the team chat, and scheduled jobs for the morning message and the CRM checks.",
+  "dessous": "One installable web app behind single sign-on, serverless functions for the CRM and the team chat, and scheduled jobs for the morning message and the CRM checks.",
   "pile": [
    "Installable web app",
    "Single sign-on",
@@ -492,7 +492,7 @@
    ],
    [
     "i-check",
-    "No forgotten quotes",
+    "A verdict on every quote",
     "Every quote gets a verdict, checked against the CRM."
    ],
    [
@@ -573,8 +573,8 @@
    ],
    [
     "i-check",
-    "No invented answers",
-    "Unknown questions wait for a person instead of a guess."
+    "Unknown questions wait for a person",
+    "When no source matches, it says so and queues the question for review instead of guessing."
    ],
    [
     "i-book",
@@ -583,8 +583,8 @@
    ],
    [
     "i-lock",
-    "Safe by design",
-    "Prices and discounts never come from the AI."
+    "Prices come from the catalogue",
+    "The AI cannot write a price: figures are read from the catalogue, and discounts go to a named person for approval."
    ]
   ],
   "competences": [
@@ -595,10 +595,10 @@
   ]
  },
  "parcours": {
-  "titre": "From signed quote to customer account, nothing typed twice",
+  "titre": "From signed quote to customer account, typed once",
   "douleurs": [
    "After a signature, the same customer details were typed again in several systems.",
-   "The customer account on the supplier's site was created by hand, about 85 times in a few months.",
+   "The customer account on the supplier's site was created by hand after every signature.",
    "That site has no API, so it could not be automated the usual way.",
    "A retry or a double click risked creating the same account twice."
   ],
@@ -654,13 +654,13 @@
   "gains": [
    [
     "i-clock",
-    "No double entry",
+    "One entry, at signature",
     "Customer details are typed once, at signature."
    ],
    [
     "i-refresh",
     "A chore automated",
-    "A manual task done about 85 times becomes a guided click."
+    "A manual task repeated after every signature becomes a guided click."
    ],
    [
     "i-lock",
@@ -669,7 +669,7 @@
    ],
    [
     "i-alert",
-    "No silent failure",
+    "Failures stay visible",
     "A failed step stays visible until it is fixed."
    ]
   ],
@@ -708,7 +708,7 @@
    ],
    [
     "Knowledge lost between conversations",
-    "A shared project memory of 200+ notes"
+    "A shared project memory"
    ]
   ],
   "comment": [
@@ -741,8 +741,8 @@
   "gains": [
    [
     "i-check",
-    "Changes you can trust",
-    "Nothing ships without a test that failed first."
+    "Changes backed by a test",
+    "A fix counts once a test fails on the old code and passes on the new."
    ],
    [
     "i-lock",
@@ -756,7 +756,7 @@
    ],
    [
     "i-history",
-    "Nothing forgotten",
+    "Decisions written down",
     "Decisions live in a shared memory, not in one chat."
    ]
   ],
@@ -841,8 +841,8 @@
    ],
    [
     "i-lock",
-    "No outdated figures",
-    "Templates read prices from the catalogue."
+    "Figures read, not typed",
+    "Templates read prices and plan names from the catalogue."
    ]
   ],
   "competences": [

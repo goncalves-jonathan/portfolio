@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>Living product catalogue · Demo by Jonathan Goncalves</title><meta name="description" content="An animated catalogue with a guiding mascot, area-based prices and lead signals for sales. Interactive demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/catalogue/">
 <meta property="og:type" content="website">
@@ -17,7 +19,7 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* Page-specific tokens (foliage, pots, decor): declared once here */
 body[data-page="catalogue"]{
@@ -146,7 +148,7 @@ body[data-page="catalogue"]{
 .ca-nom{font:800 17px/1.15 var(--serif);letter-spacing:-.02em;margin:0}
 .ca-sur{margin:2px 0 0;font-size:var(--fs1);color:var(--t2)}
 .ca-tags{display:flex;flex-wrap:wrap;gap:4px}
-.ca-tags .pill{font-size:11px;padding:2px 8px}
+.ca-tags .pill{font-size:12px;padding:2px 8px}
 .ca-pied{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ca-prix{line-height:1.1}
 .ca-prix b{font:800 21px var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -224,9 +226,9 @@ body[data-page="catalogue"]{
   .ca-nom{font-size:15.5px}
   .ca-pied .btn{width:100%}
   .ca-scene-leg{left:8px;top:8px}
-  .ca-scene-leg .pill{font-size:11px}
+  .ca-scene-leg .pill{font-size:12px}
   .ca-scene-vide{font-size:12px;padding:6px 12px}
-  .ca-ill .ca-alerte{font-size:10.5px}
+  .ca-ill .ca-alerte{font-size:12px}
   /* Pico moves into the bottom bar, the bubble sits above the bar */
   .bbar .ca-pico{position:static}
   .bbar .ca-pico-btn{width:46px}
@@ -378,7 +380,7 @@ body[data-page="catalogue"]{
  "avant": [
   [
    "A static PDF, quickly outdated",
-   "A live catalogue, always current"
+   "A live page that reads the current catalogue data"
   ],
   [
    "One price list for everyone",
@@ -404,7 +406,7 @@ body[data-page="catalogue"]{
   ],
   [
    "Tied prices to the area",
-   "So a price on screen is never wrong."
+   "So a price is only shown once the delivery area is known."
   ],
   [
    "Linked it to the quote",
@@ -427,8 +429,8 @@ body[data-page="catalogue"]{
   ],
   [
    "i-check",
-   "No wrong price",
-   "Prices always match the delivery area."
+   "Prices follow the delivery area",
+   "A price appears only once the area is chosen, and it is computed from that area."
   ],
   [
    "i-spark",
@@ -449,7 +451,7 @@ body[data-page="catalogue"]{
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script>
 (function(){
 'use strict';
@@ -1219,7 +1221,7 @@ function demanderDevis(btn){
   dire('Request sent! ' + z.prenom + ' will reply today. I\'ll keep an eye on the office.', 'joie');
   C.toast('Quote requested: ' + prevenu(z));
   btn.disabled = true; btn.innerHTML = C.ico('i-clock', 's') + 'Opening the quote…';
-  setTimeout(function(){ window.location.href = '../devis/index.html'; }, 1800);
+  setTimeout(function(){ window.location.href = '../devis/'; }, 1800);
 }
 
 /* ---------- Search ---------- */

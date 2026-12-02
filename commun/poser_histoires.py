@@ -1,5 +1,6 @@
 # Adds (or replaces) the <script type="application/json" id="histoire"> block of each demo, from histoires.json.
 # Everything is read and checked first; nothing is written if a page is missing or lacks the shared frame.
+# Files stay with LF line endings (no silent conversion on Windows).
 # Usage: python commun/poser_histoires.py [page ...]   (no argument: every page present)
 import json, os, re, sys
 ici = os.path.dirname(os.path.abspath(__file__))
@@ -12,7 +13,7 @@ bloc_re = re.compile(r'<script type="application/json" id="histoire">.*?</script
 a_ecrire = {}
 for p in pages:
     f = os.path.join(racine, 'demos', p, 'index.html')
-    s = open(f, encoding='utf-8').read()
+    s = open(f, encoding='utf-8', newline='').read().replace('\r\n', '\n')
     trouves = ancre_re.findall(s)
     assert len(trouves) == 1, p + ' : cadre.js absent ou en double'
     ancre = trouves[0]
@@ -22,7 +23,7 @@ for p in pages:
     s = s.replace(ancre, bloc + ancre)
     a_ecrire[f] = s
 for f, s in a_ecrire.items():
-    open(f + '.tmp', 'w', encoding='utf-8').write(s)
+    open(f + '.tmp', 'w', encoding='utf-8', newline='\n').write(s)
 for f in a_ecrire:
     os.replace(f + '.tmp', f)
 print('histoires posees :', ', '.join(pages))

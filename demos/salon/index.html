@@ -1,12 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>Offline trade-show lead capture · Demo by Jonathan Goncalves</title>
-<meta name="description" content="Capture trade-show leads even without network: nothing lost, no duplicates, nothing in the CRM without review. Interactive demo on made-up data.">
+<meta name="description" content="Capture trade-show leads even without network: cards kept on the phone, a duplicate check, nothing in the CRM before review. Interactive demo, made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/salon/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
 <meta property="og:title" content="The cards lost at the show · Jonathan Goncalves">
-<meta property="og:description" content="Capture trade-show leads even without network: nothing lost, no duplicates, nothing in the CRM without review. Interactive demo on made-up data.">
+<meta property="og:description" content="Capture trade-show leads even without network: cards kept on the phone, a duplicate check, nothing in the CRM before review. Interactive demo, made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/salon/">
 <meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-salon.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +20,7 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* ===== Demo stage (outside the phone) ===== */
 .sa-regie{display:grid;gap:14px;margin-bottom:18px}
@@ -45,7 +47,7 @@
 .sa-ecran{position:relative;height:760px;border-radius:42px;overflow:hidden;background:var(--page);display:flex;flex-direction:column}
 .sa-barre-tel{display:flex;justify-content:space-between;align-items:center;padding:13px 28px 4px;font:700 13px var(--sans);flex:none;color:var(--t1)}
 .sa-barre-tel .r{display:inline-flex;align-items:center;gap:6px}
-.sa-barre-tel .net{display:inline-flex;align-items:center;gap:4px;font-size:11px}
+.sa-barre-tel .net{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 .sa-barre-tel .net.off{color:var(--cta-t)}
 .sa-corps{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 14px 20px;scrollbar-width:thin}
 
@@ -59,13 +61,13 @@
 .sa-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .sa-kpi{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px}
 .sa-kpi b{display:block;font:800 24px/1.05 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.sa-kpi span{font-size:11.5px;color:var(--t2);font-weight:700}
+.sa-kpi span{font-size:12px;color:var(--t2);font-weight:700}
 .sa-kpi.chaud b{color:var(--cta-t)}
 .sa-kpi.relire b{color:var(--info-t)}
 .sa-hors{margin-bottom:10px;font-size:var(--fs2);animation:saDescend .3s ease-out}
 .sa-onglets{display:flex;width:100%;margin-bottom:12px;position:sticky;top:-6px;z-index:6;box-shadow:0 8px 14px -12px rgba(23,21,15,.4)}
 .sa-onglets button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.sa-onglets .badge{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:11px;padding:0 7px;min-width:20px}
+.sa-onglets .badge{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:12px;padding:0 7px;min-width:20px}
 .sa-onglets button.on .badge{background:var(--on-brand);color:var(--brand-t)}
 .sa-onglets .badge.saute{animation:saPop .55s}
 
@@ -103,7 +105,7 @@
 .sa-etat{justify-self:start;white-space:normal;line-height:1.3}
 .sa-etat.change{animation:saPop .5s}
 .sa-tags{display:flex;flex-wrap:wrap;gap:5px}
-.sa-tags .pill{font-size:11.5px;padding:2px 9px}
+.sa-tags .pill{font-size:12px;padding:2px 9px}
 .sa-coord{font-size:var(--fs2);color:var(--t2);display:grid;gap:1px;overflow-wrap:anywhere}
 .sa-coord .faux{color:var(--bad-t);font-weight:700}
 .sa-ctx{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs1);color:var(--t3);background:var(--surf-2);border-radius:10px;padding:6px 8px;line-height:1.4}
@@ -143,8 +145,8 @@
 .sa-carte{height:100%;background:var(--surf);color:var(--t1);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg) scale(.96);transition:transform .6s cubic-bezier(.2,.9,.3,1);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
 .sa-scan.cadre-ok .sa-carte{transform:none}
 .sa-carte b{font:800 16px var(--serif);display:block}
-.sa-carte span{display:block;font-size:11px;color:var(--t2)}
-.sa-carte .logo{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--brand-t)}
+.sa-carte span{display:block;font-size:12px;color:var(--t2)}
+.sa-carte .logo{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--brand-t)}
 .sa-ligne{position:absolute;left:8px;right:8px;top:10%;height:3px;border-radius:3px;background:var(--cta);box-shadow:0 0 14px 3px var(--cta);animation:saBalaye 1.1s ease-in-out infinite alternate}
 .sa-scan.lu .sa-ligne{display:none}
 .sa-scan.lu .sa-viseur{box-shadow:0 0 0 3px var(--brand-line)}
@@ -270,7 +272,7 @@
 </main>
 <script type="application/json" id="histoire">
 {
- "titre": "Trade-show leads that never get lost",
+ "titre": "Trade-show leads that survive a dropped network",
  "douleurs": [
   "The venue Wi-Fi drops right when the stand is busiest.",
   "Business cards and paper notes get lost or become unreadable.",
@@ -318,7 +320,7 @@
    "On real phones, in the conditions of a show."
   ]
  ],
- "dessous": "An installable web app with offline storage, a small serverless API with a SQL database, and stable keys so a retry never duplicates a contact.",
+ "dessous": "An installable web app with offline storage, a small serverless API with a SQL database, and stable keys so a retry reuses the same contact instead of creating a new one.",
  "pile": [
   "Installable web app (PWA)",
   "Offline storage",
@@ -330,8 +332,8 @@
  "gains": [
   [
    "i-check",
-   "No lost leads",
-   "Every contact is kept, even without network."
+   "Every card saved on the phone first",
+   "A contact is stored on the device before any send, so a dropped network delays it instead of deleting it."
   ],
   [
    "i-clock",
@@ -340,13 +342,13 @@
   ],
   [
    "i-lock",
-   "A clean CRM",
-   "No duplicates, no wrong owner, nothing sent without review."
+   "A CRM fed after review",
+   "A duplicate check at capture, the author frozen on each card, and nothing sent before a person reviews it."
   ],
   [
    "i-alert",
-   "No silent failures",
-   "A problem is always shown, with what to do about it."
+   "Failures stay visible",
+   "A failed card stays in the list with its reason and a replay button."
   ]
  ],
  "competences": [
@@ -357,7 +359,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script src="logic.js"></script>
 <script>
 /* Trade-show app: offline capture, status queue, review before sending, send key based on the content. */

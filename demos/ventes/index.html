@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>Sales dashboard: CRM vs billing · Demo by Jonathan Goncalves</title><meta name="description" content="Recurring revenue reconciled between the CRM and billing, with every gap explained line by line. Interactive demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/ventes/">
 <meta property="og:type" content="website">
@@ -17,12 +19,12 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* Styles specific to the sales dashboard, all prefixed .ve- ; colours only through tokens. */
 .ve-filtres{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:12px 16px;margin-bottom:14px}
 .ve-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-.ve-ini{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-soft-t);font-size:10px;font-weight:700;display:grid;place-items:center;flex:none}
+.ve-ini{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-soft-t);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
 .chip[aria-pressed="true"] .ve-ini{background:var(--cta);color:var(--on-cta)}
 
 .ve-phrase{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px;background:var(--surf);border-left:6px solid var(--brand)}
@@ -45,7 +47,7 @@
 /* Chart */
 .ve-graphe{position:relative;margin-top:4px;touch-action:pan-y}
 .ve-graphe svg{display:block;width:100%;overflow:visible}
-.ve-axe text{font:500 11.5px var(--sans);fill:var(--t3)}
+.ve-axe text{font:500 12px var(--sans);fill:var(--t3)}
 .ve-axe text.cur{fill:var(--cta-t);font-weight:700}
 .ve-grille line{stroke:var(--line);stroke-width:1}
 .ve-grille line.zero{stroke:var(--line-s)}
@@ -150,7 +152,7 @@
 <body data-page="ventes" data-racine="../../" data-titre="Sales dashboard" data-coulisses="flottant">
 <main class="content">
   <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">This month's sales, <em>read in ten seconds</em></h1><p class="lead">One screen that reconciles the CRM with billing, shows what moved and explains every gap to the euro. Try the filters, hover the chart, check the gaps.</p></div></div>
-  <div class="pourquoi"><div class="card"><b>The problem</b><p>At the start of every month, a spreadsheet recounted by hand: the CRM says one number, billing says another, and nobody knows where the difference comes from.</p></div><div class="card"><b>What the tool does</b><p>It reads both sources, recomputes everything from the same data, lists each gap with its cause and breaks the difference down to zero.</p></div><div class="card"><b>What it shows</b><p>Reliable data reconciliation, numbers that always agree with each other, and a plain-English reading instead of a wall of tables.</p></div></div>
+  <div class="pourquoi"><div class="card"><b>The problem</b><p>At the start of every month, a spreadsheet recounted by hand: the CRM says one number, billing says another, and nobody knows where the difference comes from.</p></div><div class="card"><b>What the tool does</b><p>It reads both sources, recomputes everything from the same data, lists each gap with its cause and breaks the difference down to zero.</p></div><div class="card"><b>What it shows</b><p>Reliable data reconciliation, numbers that reconcile with each other, and a plain-English reading instead of a wall of tables.</p></div></div>
 
   <div class="card flat ve-filtres" role="group" aria-label="Filters">
     <div class="ve-f"><span class="lbl" id="ve-lp">Period</span><div class="chips" role="group" aria-labelledby="ve-lp" id="ve-periodes"></div></div>
@@ -192,7 +194,7 @@
 </main>
 <script type="application/json" id="histoire">
 {
- "titre": "Sales figures everyone finally trusts",
+ "titre": "Sales figures that reconcile, gap by gap",
  "douleurs": [
   "Monthly recurring revenue rebuilt by hand in a spreadsheet.",
   "The CRM and the billing tool never gave the same total.",
@@ -215,7 +217,7 @@
   ],
   [
    "Debates about the number",
-   "One figure the whole team trusts"
+   "One figure, computed from one data set, with each gap explained"
   ]
  ],
  "comment": [
@@ -236,7 +238,7 @@
    "Until the new figures matched the spreadsheet, or proved it wrong."
   ]
  ],
- "dessous": "Data pulled from the CRM and the billing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so they always agree.",
+ "dessous": "Data pulled from the CRM and the billing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so the totals reconcile by construction.",
  "pile": [
   "CRM API",
   "ERP / billing data",
@@ -253,7 +255,7 @@
   ],
   [
    "i-check",
-   "Figures you can trust",
+   "Figures that reconcile",
    "CRM and billing reconciled, gaps explained."
   ],
   [
@@ -275,7 +277,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script>
 (function(){
 'use strict';
@@ -561,7 +563,7 @@ function rendreGraphe(anime){
   cacherBulle();
   var a0 = serie[0], a1 = serie[serie.length - 1], pic = serie.slice().sort(function(x, z){ return z.v - x.v; })[0];
   document.getElementById('ve-galt').textContent = 'Bar chart. Monthly recurring revenue' + (com ? ' for ' + PARID[com].nom : '') + ' from ' + nomMois(a0.m) + ' ' + annee(a0.m) + ' to ' + nomMois(a1.m) + ' ' + annee(a1.m) +
-    ': from ' + C.eur(a0.v) + ' to ' + C.eur(a1.v) + ', ' + signe(a1.v - a0.v) + ' overall. Highest month: ' + nomMois(pic.m) + ' (' + C.eur(pic.v) + ').';
+    ': from ' + C.eur(a0.v) + ' at the end of ' + nomMois(a0.m) + ' to ' + C.eur(a1.v) + ' at the end of ' + nomMois(a1.m) + ', ' + signe(a1.v - a0.v) + ' between those two month-ends. Counting from the end of ' + nomMois(M - p) + ' (' + C.eur(stats(com, M - p).mrr) + '), the ' + p + ' months add ' + signe(a1.v - stats(com, M - p).mrr) + ', the figure on the first tile. Highest month: ' + nomMois(pic.m) + ' (' + C.eur(pic.v) + ').';
   document.getElementById('ve-gper').textContent = cap(courtMois(a0.m)) + ' → ' + courtMois(a1.m) + ' ' + annee(a1.m);
 }
 function montrerBulle(k){

@@ -1,12 +1,13 @@
 /* Showcase frame, added by cadre.js around the <main class="content"> of each page.
    Builds on hub-base.css (design tokens and components). Light theme only. */
-html{color-scheme:light;scroll-behavior:smooth}
+html{color-scheme:light}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .cadre{container:app/inline-size;min-height:100vh}
 .app{min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;overflow-y:auto}
 .word span{color:var(--cta)}
 .rail .groupe{font-size:var(--fs1);letter-spacing:.09em;text-transform:uppercase;color:var(--t3);font-weight:700;padding:14px 12px 6px}
-.rail .nv .neuf{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--cta-t);background:var(--cta-soft);border-radius:999px;padding:1px 7px}
+.rail .nv .neuf{margin-left:auto;font-size:12px;font-weight:700;color:var(--cta-t);background:var(--cta-soft);border-radius:999px;padding:1px 7px}
 .rail .nv.on .neuf{background:var(--cta);color:var(--on-cta)}
 .me .av{flex:none}
 .me div{min-width:0}
@@ -15,7 +16,7 @@ html{color-scheme:light;scroll-behavior:smooth}
 .bar-top .crumb a:hover{color:var(--t1)}
 .bar-top .fictif{margin-left:auto}
 .bar-top .btn-coulisses{position:relative}
-.bar-top .btn-coulisses .cnt{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:11.5px;padding:1px 8px;font-weight:700;min-width:22px;text-align:center}
+.bar-top .btn-coulisses .cnt{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:12px;padding:1px 8px;font-weight:700;min-width:22px;text-align:center}
 .content{max-width:1240px;width:100%}
 .tabbar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .tabbar a{min-height:52px}
@@ -52,8 +53,8 @@ html{color-scheme:light;scroll-behavior:smooth}
 @keyframes entre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes pouls{50%{opacity:.35}}
 /* Floating panel (pages without a dedicated column, and phones) */
-.coulisses.flottant{position:fixed;right:18px;top:76px;bottom:18px;width:380px;max-height:none;z-index:40;transform:translateX(calc(100% + 30px));transition:transform .3s ease}
-.coulisses.flottant.ouvert{transform:none}
+.coulisses.flottant{position:fixed;right:18px;top:76px;bottom:18px;width:380px;max-height:none;z-index:40;transform:translateX(calc(100% + 30px));visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+.coulisses.flottant.ouvert{transform:none;visibility:visible;transition:transform .3s ease,visibility 0s}
 .coulisses.flottant .coulisses-h .x{display:grid}
 /* Fixed elements live in <body>, outside the .cadre container (a container captures position:fixed):
    their phone rules therefore go through @media. */
@@ -182,8 +183,8 @@ html{color-scheme:light;scroll-behavior:smooth}
   .nav-retour span,.btn-coulisses .lib{display:none}
 }
 /* Pixel touches: labels in a pixel face, a stepped badge, dotted separators. Body text stays in the reading fonts. */
-.quete{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:"Press Start 2P",ui-monospace,monospace;font-size:10px;line-height:1.6;color:var(--t2)}
-.badge-px{font-family:"Press Start 2P",ui-monospace,monospace;font-size:8px;line-height:1;padding:6px 7px 5px;background:var(--ok-bg);color:var(--ok-t);
+.quete{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:"Press Start 2P",ui-monospace,monospace;font-size:11px;line-height:1.6;color:var(--t2)}
+.badge-px{font-family:"Press Start 2P",ui-monospace,monospace;font-size:10px;line-height:1;padding:6px 7px 5px;background:var(--ok-bg);color:var(--ok-t);
   box-shadow:2px 0 0 var(--ok-t),-2px 0 0 var(--ok-t),0 2px 0 var(--ok-t),0 -2px 0 var(--ok-t)}
 .sep-px{height:6px;margin:46px 0 0;background:repeating-linear-gradient(90deg,var(--carton) 0 6px,transparent 6px 12px)}
 
@@ -204,7 +205,7 @@ html{color-scheme:light;scroll-behavior:smooth}
 .cs-etapes p,.cs-etapes li{color:var(--t2);font-size:15px;margin:0}
 .cs-etapes li b{color:var(--t1)}
 .cs-etapes ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.cs-n{font-family:"Press Start 2P",ui-monospace,monospace;font-size:9px;color:var(--brand)}
+.cs-n{font-family:"Press Start 2P",ui-monospace,monospace;font-size:11px;line-height:1.5;color:var(--brand)}
 .cs-essai{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;color:var(--t2)}
 .cs-essai .quete{color:var(--cta-t)}
 @container app (max-width:760px){
@@ -245,13 +246,13 @@ html{color-scheme:light;scroll-behavior:smooth}
 .cs-equipe + .cs-equipe::before{content:"\00B7";color:var(--t3);margin-right:10px}
 .cs-note{display:inline-flex;align-items:center;gap:6px;color:var(--cta-t);font-size:24px;line-height:1.1;margin:2px 0 6px;transform:rotate(-1.5deg)}
 .cs-note svg{width:34px;height:22px;flex:none}
-.cs-teach{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--brand);color:#FFF8EC;border-radius:var(--r3);padding:34px;margin:40px 0 0}
-.cs-teach .cs-n{color:var(--citron)}
-.cs-teach .num{color:rgba(255,248,236,.6);right:34px;top:30px}
+.cs-teach{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;background:var(--brand);color:#FFF8EC;border-radius:var(--r3);padding:34px;margin:40px 0 0}
+.cs-teach .cs-n{color:#FFE9A8}
+.cs-teach .num{color:#FFF8EC;right:34px;top:30px}
 .cs-teach .h2{color:#FFF8EC;margin:8px 0 10px}
 .cs-teach p{color:#E3F1E6;margin:0;font-size:16px}
 .cs-teach ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.cs-teach li{background:rgba(255,248,236,.1);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.45;color:#E3F1E6}
+.cs-teach li{background:rgba(255,248,236,.1);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.45;color:#FFF8EC}
 .cs-teach li b{display:block;color:#FFF8EC;font-size:16.5px;margin-bottom:2px}
 .cs-result{margin:40px 0 0}
 .cs-gains{margin-bottom:0}
@@ -272,8 +273,8 @@ html{color-scheme:light;scroll-behavior:smooth}
 .cs-note{display:flex;margin:-2px 0 10px 6px}
 @container app (max-width:760px){.qb-polaroid .legende{font-size:18px;bottom:6px}.qb-polaroid .cadre-photo{padding-bottom:34px}.cs-etapes4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cs-etape{padding:14px}.cs-etape svg.picto{width:40px;height:40px;margin-bottom:6px}.cs-etape h3{font-size:16px}.cs-etape p{font-size:14px}}
 @container app (max-width:760px){.cs-etape:last-child:nth-child(odd){grid-column:1/-1}}
-.cs-teach > div{display:block}
-.cs-teach .num{position:static;display:inline-block;vertical-align:top;margin-right:10px;font:800 15px var(--serif);color:rgba(255,248,236,.7)}
+.cs-teach > div{display:block;max-width:72ch}
+.cs-teach .num{position:static;display:inline-block;vertical-align:top;margin-right:10px;font:800 15px var(--serif);color:#FFF8EC}
 .cs-teach svg.picto{display:inline-block;vertical-align:top}
 .cs-teach .cs-n{display:block}
 
@@ -309,3 +310,14 @@ html{color-scheme:light;scroll-behavior:smooth}
   .sw{min-height:44px;min-width:44px;justify-content:center}
 }
 @container app (max-width:400px){ .nav-liens a{padding:8px 4px;font-size:13px} }
+
+/* Touch targets on phones: at least 44 px high (and wide) for every control. */
+@media (max-width:760px){
+  .btn.sm,.chip,.seg button,.as-sugg .chip,.sa-filtres .chip,.pr-case,.hb-nav button,.stp button,.days button,select.inp,input.inp,summary,.ca-chut,.ve-tbl th button,.ca-recherche input,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=file]){min-height:44px!important}
+  .stp button,.days button{min-width:44px}
+  .btn.ic,.btn.ic.x,.coulisses-h .x{min-width:44px;min-height:44px;width:44px;height:44px}
+  .tour-h .x{width:44px;height:44px}
+  .nav-liens a{min-height:44px;min-width:44px;justify-content:center}
+  .hi-nav-a{min-height:64px;min-width:44px}
+}
+

@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F3D27">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <title>An assistant that learns · Demo by Jonathan Goncalves</title>
 <meta name="description" content="An internal AI assistant that cites its sources, says “I don’t know” and learns from answers a person validates. Interactive demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/assistant/">
@@ -17,7 +19,7 @@
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261203a"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261203a">
 <style>
 /* ===== Assistant demo (prefix as-) ===== */
 .as-poste{display:grid;gap:14px;padding:18px}
@@ -40,7 +42,7 @@
 .as-parcours li.juste{animation:asPop .5s}
 .as-onglets{display:flex;width:100%}
 .as-onglets button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.as-onglets .badge{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:11px;padding:0 7px;min-width:20px;text-align:center}
+.as-onglets .badge{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:12px;padding:0 7px;min-width:20px;text-align:center}
 .as-onglets .badge.zero{background:var(--surf-3);color:var(--t3)}
 .as-onglets button.on .badge{background:var(--on-brand);color:var(--brand-t)}
 .as-onglets .badge.saute{animation:asPop .55s}
@@ -318,8 +320,8 @@
   ],
   [
    "i-check",
-   "No invented answers",
-   "Unknown questions wait for a person instead of a guess."
+   "Unknown questions wait for a person",
+   "When no source matches, it says so and queues the question for review instead of guessing."
   ],
   [
    "i-book",
@@ -328,8 +330,8 @@
   ],
   [
    "i-lock",
-   "Safe by design",
-   "Prices and discounts never come from the AI."
+   "Prices come from the catalogue",
+   "The AI cannot write a price: figures are read from the catalogue, and discounts go to a named person for approval."
   ]
  ],
  "competences": [
@@ -340,7 +342,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js?v=20261202f"></script>
+<script src="../../commun/cadre.js?v=20261203a"></script>
 <script>
 /* Internal assistant: sourced answers, review queue with a human, catalogue-only prices, injection refusal,
    pasted email to draft quote. The "AI" is simulated: answers and drafts are written in advance in this page. */
@@ -481,7 +483,7 @@ function rendreSugg(){
     var it = s.type === 'inconnu' ? trouverFile(s.ref) : null;
     var vu = it && it.statut === 'valide';
     return '<button class="chip ' + (s.cls || '') + (vu ? ' vu' : '') + '" type="button" data-s="' + s.id + '" data-f="s-' + s.id + '">' +
-      ico(vu ? 'i-check' : s.ic, 's') + '<span>' + esc(s.txt) + '</span>' + (vu ? '<span class="pill ok" style="font-size:11px;padding:1px 7px">validated</span>' : '') + '</button>';
+      ico(vu ? 'i-check' : s.ic, 's') + '<span>' + esc(s.txt) + '</span>' + (vu ? '<span class="pill ok" style="font-size:12px;padding:1px 7px">validated</span>' : '') + '</button>';
   }).join('');
 }
 function demander(texte, s){
@@ -751,7 +753,7 @@ $('as-lire').addEventListener('click', lire);
 function rendreClient(){
   var f = $('as-client-fil');
   f.innerHTML = '<div class="as-msg c">Can we change our delivery day?</div>' +
-    '<div class="as-msg a"><span class="qui">' + ico('i-spark', 's') + 'Assistant</span><p>' + esc(KB['L-01'].rep) + '</p><div class="as-src"><span class="pill brand">' + ico('i-book', 's') + 'Sheet L-01</span></div></div>';
+    '<div class="as-msg a"><span class="qui">' + ico('i-spark', 's') + 'Assistant</span><p>Yes, you can change it. Deliveries run on Tuesdays and Thursdays, before 10 am, so either day works. Your account manager confirms the change, and the button below reaches a person now.</p><div class="as-src"><span class="pill brand">' + ico('i-book', 's') + 'Sheet L-01</span></div></div>';
   var b = $('as-humain'); b.disabled = false; b.innerHTML = ico('i-users', 's') + 'Talk to a person';
   $('as-humain-t').textContent = 'The customer can ask for a human at any point.';
 }

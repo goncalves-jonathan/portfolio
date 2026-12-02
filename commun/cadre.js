@@ -16,27 +16,25 @@ var QUETES = {
   devis: { n:1, t:'The quote that <em>took a day</em>', p:'How a quote the customer adjusts and signs online replaced the PDF ping-pong, for a sales team that sends quotes every day.',
     listen:['The team and its routine','Sales sent every quote as a PDF. Customers changed quantities over the phone, so each change meant a new PDF, then printing and scanning to sign, then typing it all into the CRM.'],
     blocker:['A day lost per back-and-forth','Every change restarted the PDF loop, signing meant printing or a clunky portal, and nobody knew when the customer actually opened the quote.'],
-    build:['A quote that signs itself','A page the customer adjusts, the price updating live, signed with a finger. The CRM, the team chat and the tasks follow on their own, with safeguards so a retry never creates a duplicate.'],
+    build:['A quote that signs itself','A page the customer adjusts, the price updating live, signed with a finger. The CRM, the team chat and the tasks follow on their own, and each send carries a key built from the quote\'s content, so a retry points to the same deal.'],
     essai:'Change a quantity, then sign at the bottom.',
     teach:["What I learned rolling it out","Months after launch, I checked real use and found the online signature had stopped being used: customers were sent down another path. I put it back on the customer's path. Lesson: a tool isn't done when it ships, it's done when people use it."],
     photo:{ img:'img/vignette-devis.jpg', legende:'the quote, adjusted by the customer' },
-    chiffres:[['1 link','instead of a new PDF for every change'],['Live','price that follows each change'],['0','retyping: the CRM updates itself'],['0','duplicate deals, even after a retry']],
+    chiffres:[['1 link','instead of a new PDF for every change'],['Live','price that follows each change'],['On signing','the CRM, chat and tasks update themselves'],['1 key','per quote content: a retry reuses the same deal']],
     citation:{ t:'Each back-and-forth on a quote cost me a day, sometimes the deal.', qui:'Jonathan' },
     equipes:['Sales','Order admin','Management'],
-    notes:[{ titre:'2. Adjust your basket', t:'change a quantity: the price follows' },{ titre:'3. Sign online', t:'sign here, with a finger or a mouse' }],
-    teachCartes:[["Check real use", "Months after launch, I looked at what people actually did."], ["Put it back on the path", "Customers had been sent down another path; I restored the online signature."], ["Done means used", "A tool isn't done when it ships."]] },
+    notes:[{ titre:'2. Adjust your plan', t:'change a quantity: the price follows' },{ titre:'3. Sign online', t:'sign here, with a finger or a mouse' }] },
   salon: { n:2, t:'The cards lost <em>at the show</em>', p:'How a trade-show app that works with no network got every contact from the stand to the CRM, clean.',
     listen:['The team and its routine','On the stand, salespeople collected business cards and notes on paper or in their phone, then typed them into the CRM days later.'],
     blocker:['Good leads lost between the stand and the CRM','The network drops, cards get lost, and contacts reach the CRM twice or half filled in, long after the conversation.'],
-    build:['Capture that never loses a card','Every contact is kept on the phone, even offline, with its status always visible. Nothing is sent before a human review, and a double send never creates a duplicate.'],
+    build:['Capture that keeps every card until it is sent','Every contact is kept on the phone, even offline, with its status always visible. Nothing is sent before a human review, and a repeated send reuses the same key instead of creating a duplicate.'],
     essai:'Turn the network off, capture a contact, then turn it back on.',
     teach:["What I learned rolling it out","At a trade show, 58 of 58 leads came through with no network. Voice notes were dropped by the team on day one, so I kept capture to a few taps and moved qualification to after the show."],
     photo:{"img": "img/vignette-salon.jpg", "legende": "the app on a phone, even offline"},
-    chiffres:[["58 / 58", "trade-show cards received, with no network"], ["Offline", "capture keeps working on the stand"], ["0", "duplicates: a double send is blocked"], ["Same day", "reviewed and sent that evening"]],
-    citation:{"t": "I come back from a show with a pocket full of cards, and half of them never reach the CRM.", "qui": "a sales rep, back from every show"},
+    chiffres:[["58 / 58", "trade-show leads captured with no network"], ["Offline", "capture keeps working on the stand"], ["1 key", "per contact: a repeated send is recognised"], ["Same day", "reviewed and sent that evening"]],
+    citation:{"t": "I come back from a show with a pocket full of cards, and half of them never reach the CRM."},
     equipes:["Sales", "Events"],
-    notes:[{"titre": "New contact", "t": "capture a contact, even with no network"}, {"titre": "My cards", "t": "every card shows where it stands"}],
-    teachCartes:[["58 of 58", "Leads came through at a trade show, with no network."], ["Voice notes dropped", "The team dropped them on day one."], ["A few taps", "Capture stays short; qualification moves to after the show."]] },
+    notes:[{"titre": "New contact", "t": "capture a contact, even with no network"}, {"titre": "My cards", "t": "every card shows where it stands"}] },
   prospection: { n:3, t:'Who do I <em>call today?</em>', p:'How a prospecting desk turned the first hour of the day into calls instead of searching.',
     listen:['The team and its routine','Reps started each morning working out who to call, then spent the afternoon copying their calls into the CRM.'],
     blocker:['More time searching than calling','No clear order, signals seen too late, and follow-ups written from scratch every time.'],
@@ -44,12 +42,11 @@ var QUETES = {
     essai:'Pick a prospect, read why it ranks high, then draft the follow-up.',
     teach:["What I learned rolling it out","Usage stayed low at first. I measured it, then moved the useful parts where people already were: a morning message in the team chat and a queue inside the shared hub."],
     photo:{"img": "img/vignette-prospection.jpg", "legende": "today’s queue, ranked"},
-    chiffres:[["1 queue", "ranked every morning"], ["Explained", "a score you can read, signal by signal"], ["Reviewed", "AI drafts are never sent on their own"], ["1 click", "debrief, with a dated next task"]],
-    citation:{"t": "I spend the first hour of the day deciding who to call.", "qui": "a sales rep, every morning"},
+    chiffres:[["1 queue", "ranked every morning"], ["Explained", "a score you can read, signal by signal"], ["Reviewed", "AI drafts wait for a person before they go out"], ["1 click", "debrief, with a dated next task"]],
+    citation:{"t": "I spend the first hour of the day deciding who to call."},
     equipes:["Sales", "SDRs"],
-    notes:[{"titre": "Call queue", "t": "pick a prospect: the score explains itself"}],
-    teachCartes:[["Measure first", "Usage stayed low at first."], ["A morning message", "In the team chat, where people already were."], ["A queue in the hub", "Inside the shared hub."]] },
-  hub: { n:4, t:'Ten tools, <em>four different numbers</em>', p:'How ten separate tools became one hub where each person opens the app and sees, in order, what to do today.',
+    notes:[{"titre": "Call queue", "t": "pick a prospect: the score explains itself"}] },
+  hub: { n:4, t:'Ten screens, <em>four different numbers</em>', p:'How ten separate tools became one hub where each person opens the app and sees, in order, what to do today.',
     listen:['The teams and their routine','Sales, account management and support each had their own screens, and every meeting started with a debate about which figure was right.'],
     blocker:['The same number counted four ways','Quotes to follow up came out as 9, 11, 15 or 19 depending on the screen. Nobody knew where to look first.'],
     build:['One hub for every team','One app behind the company sign-in, with rights per role, a Today queue of ten cards at most, a morning message and one definition per number.'],
@@ -57,23 +54,21 @@ var QUETES = {
     teach:["What I learned rolling it out","I count real actions, not page views, and AI test runs are excluded. The first counts showed uneven use per person, so each person now gets their own short daily queue and a morning message."],
     photo:{"img": "img/vignette-hub.jpg", "legende": "one Today queue per person"},
     chiffres:[["10+ tools", "gathered in one hub for every team"], ["1", "definition per number, everywhere"], ["10 cards", "at most in each person’s Today queue"], ["15 min", "between two cross-checks of quotes with the CRM"]],
-    citation:{"t": "Every meeting starts with the same question: which screen is right?", "qui": "the logistics team"},
+    citation:{"t": "Every meeting starts with the same question: which screen is right?"},
     equipes:["Sales", "Account management", "Support", "Management"],
-    notes:[{"titre": "Quote verdicts", "t": "every quote gets a verdict, checked with the CRM"}, {"titre": "Honest usage", "t": "real actions only, AI agents excluded"}],
-    teachCartes:[["Real actions only", "Not page views, and AI test runs are excluded."], ["Uneven use", "The first counts showed it, person by person."], ["A daily queue each", "A short queue and a morning message for each person."]] },
+    notes:[{"titre": "Quote verdicts", "t": "every quote gets a verdict, checked with the CRM"}, {"titre": "Honest usage", "t": "real actions only, AI agents excluded"}] },
   assistant: { n:5, t:'The same question, <em>ten times a week</em>', p:'How an assistant that cites its sources and says “I don’t know” took the repeated questions off one person’s desk.',
     listen:['The team and its routine','The same questions landed on the same expert ten times a week, by chat, by email and in the corridor.'],
     blocker:['An expert as the bottleneck, and bots that guess','Answers lived in people’s heads, and a chatbot that guesses sounds confident even when it is wrong.'],
-    build:['An assistant that learns','It answers with its source, keeps unknown questions for a person to validate, never invents a price, and gets better with every validated answer.'],
+    build:['An assistant that learns','It answers with its source, keeps unknown questions for a person to validate, reads prices from the catalogue instead of inventing them, and gets better with every validated answer.'],
     essai:'Ask a question it knows, then one it doesn’t.',
-    teach:["What I learned rolling it out","Questions it can't answer are kept, I validate the answer once, and it's reused after."],
+    teach:["What I learned rolling it out","Questions it can't answer are kept, I validate the answer once, and it's reused from then on."],
     photo:{"img": "img/vignette-assistant.jpg", "legende": "answers with their source"},
-    chiffres:[["Sourced", "every answer cites its sheet"], ["0", "invented prices: read from the catalogue"], ["Validated", "unknown questions wait for a person"], ["1 button", "to reach a real person"]],
-    citation:{"t": "The same question lands on my desk ten times a week.", "qui": "what I kept hearing from customer care"},
+    chiffres:[["Sourced", "every answer cites its sheet"], ["Catalogue", "prices are read from it, not generated"], ["Validated", "unknown questions wait for a person"], ["1 button", "to reach a real person"]],
+    citation:{"t": "The same question lands on my desk ten times a week."},
     equipes:["Sales", "Customer care", "Account management"],
-    notes:[{"titre": "The same assistant, with a way out", "t": "the customer can always reach a person"}],
-    teachCartes:[["Kept", "Questions it can't answer are kept."], ["Validated once", "I validate the answer a single time."], ["Reused", "The validated answer is used afterwards."]] },
-  parcours: { n:6, t:'Typed twice <em>after every signature</em>', p:'How a signed quote now starts the whole chain on its own, down to a supplier site that has no API.',
+    notes:[{"titre": "The same assistant, with a way out", "t": "the customer can always reach a person"}] },
+  parcours: { n:6, t:'Typed three times <em>after every signature</em>', p:'How a signed quote now starts the whole chain on its own, down to a supplier site that has no API.',
     listen:['The team and its routine','After each signature, order admin retyped the same details into the CRM, the customer record and the supplier’s extranet.'],
     blocker:['A copy-paste chore with real risk','The supplier site has no API, and one slip could create an account for the wrong customer.'],
     build:['One chain from signature to account','The signed form pre-fills everything downstream. A queue and a Chrome extension fill the supplier’s form, with the target checked before every write and a dry run first.'],
@@ -81,10 +76,9 @@ var QUETES = {
     teach:["What I learned rolling it out","A colleague used to build each account link by hand, about 85 times. Now it's one button, with a check that blocks the wrong customer."],
     photo:{"img": "img/vignette-parcours.jpg", "legende": "from signature to account"},
     chiffres:[["1 entry", "the signed form pre-fills every step"], ["Checked", "the target before anything is written"], ["1 deal", "one account, thanks to a content-based key"], ["Visible", "failures stay, with a replay button"]],
-    citation:{"t": "After every signature, I type the same customer three times.", "qui": "order admin, after every signature"},
+    citation:{"t": "After every signature, I type the same customer three times."},
     equipes:["Order admin", "Sales"],
-    notes:[{"titre": "Run it", "t": "run the chain step by step"}, {"titre": "Queue", "t": "each step keeps its status"}],
-    teachCartes:[["By hand, about 85 times", "Each account link was built by a colleague."], ["One button", "Now a single click."], ["A check", "It blocks the wrong customer."]] },
+    notes:[{"titre": "Run it", "t": "run the chain step by step"}, {"titre": "Queue", "t": "each step keeps its status"}] },
   ventes: { n:7, t:'The <em>monthly recount</em>', p:'How a sales dashboard that reconciles two sources ended the monthly spreadsheet and the debate about which figure is right.',
     listen:['The team and its routine','At the start of every month, someone rebuilt the sales figures by hand in a spreadsheet.'],
     blocker:['Two sources, two totals','The CRM said one number, billing another, and nobody knew where the difference came from.'],
@@ -92,36 +86,33 @@ var QUETES = {
     essai:'Change the period and follow a gap down to its cause.',
     teach:["What I learned rolling it out","I built it for my own monthly recount first, then shared the same screen so the discussion moved from which figure is right to what to do."],
     photo:{"img": "img/vignette-ventes.jpg", "legende": "the month, read in ten seconds"},
-    chiffres:[["2 sources", "CRM and billing, one figure"], ["0", "unexplained gap: broken down to zero"], ["Daily", "a dashboard current every morning"], ["Listed", "mismatches, each with its reason"]],
-    citation:{"t": "Which figure is right, the CRM or billing?", "qui": "management, before every review"},
+    chiffres:[["2 sources", "CRM and billing, one figure"], ["Line by line", "the CRM-billing difference, explained down to zero"], ["Daily", "a dashboard current every morning"], ["Listed", "mismatches, each with its reason"]],
+    citation:{"t": "Which figure is right, the CRM or billing?"},
     equipes:["Sales", "Management", "Finance"],
-    notes:[{"titre": "CRM ↔ billing reconciliation", "t": "the two sources, side by side"}, {"titre": "Explain the gap", "t": "follow a gap down to its cause"}],
-    teachCartes:[["Built for my own recount", "First for my monthly recount."], ["Then shared", "The same screen, shared with others."], ["From which to what", "From which figure is right to what to do."]] },
-  catalogue: { n:8, t:'The catalogue <em>nobody read</em>', p:'How a living catalogue answers the usual questions and tells the salesperson when a visitor is ready to talk.',
+    notes:[{"titre": "CRM ↔ billing reconciliation", "t": "the two sources, side by side"}, {"titre": "Explain the gap", "t": "follow a gap down to its cause"}] },
+  catalogue: { n:8, resultT:'What it is built to change', resultS:'What the design aims for.', t:'The catalogue <em>nobody read</em>', p:'How a living catalogue answers the usual questions and tells the salesperson when a visitor is ready to talk.',
     listen:['The team and its routine','Sales sent a PDF catalogue by email and waited, with no idea who had opened it.'],
     blocker:['A PDF nobody read to the end','The same three questions came back on every call, and the right moment to call was always missed.'],
     build:['A catalogue that advises','The visitor builds their space, a mascot gives advice, prices follow their city, and the quote request arrives ready, with a signal to the salesperson.'],
     essai:'Pick a city, add a few plants, then ask for a quote.',
     teach:["What I learned rolling it out","Nothing is measured yet for this one. What the demo shows: a visitor picks a delivery city, answers three questions and gets a recommended selection, with prices that follow the area, and the salesperson is alerted when a visitor is engaged."],
     photo:{"img": "img/vignette-catalogue.jpg", "legende": "a catalogue that advises"},
-    chiffres:[["3 questions", "to a recommended selection"], ["0", "wrong prices: shown once the area is known"], ["Live", "a catalogue that is always current"], ["Alert", "to the salesperson when a visitor is engaged"]],
-    citation:{"t": "I send the PDF catalogue and never know if anyone opened it.", "qui": "a sales rep, after every send"},
+    chiffres:[["3 questions", "to a recommended selection"], ["Area first", "a price appears once the delivery area is known"], ["Live", "prices follow the city you pick"], ["Alert", "to the salesperson when a visitor is engaged"]],
+    citation:{"t": "I send the PDF catalogue and never know if anyone opened it."},
     equipes:["Sales", "Marketing"],
-    notes:[{"titre": "Where should we deliver?", "t": "pick a city: the prices follow it"}, {"titre": "Not sure? Three questions.", "t": "three questions, one selection"}],
-    teachCartes:[["Pick a city", "Prices follow the delivery area."], ["Three questions", "They lead to a recommended selection."], ["A signal", "The salesperson is alerted when a visitor is engaged."]] },
-  academy: { n:9, t:'Learning <em>on the job</em>', p:'How a five-day path per role made new hires autonomous instead of dependent on whoever was free.',
+    notes:[{"titre": "Where should we deliver?", "t": "pick a city: the prices follow it"}, {"titre": "Not sure? Three questions.", "t": "three questions, one selection"}] },
+  academy: { n:9, resultT:'What it is built to change', resultS:'What the design aims for.', t:'Learning <em>on the job</em>', p:'How a five-day path per role gives new hires their answers on day one, instead of waiting for whoever is free.',
     listen:['The teams and their routine','New hires in sales, account management and customer care learned by shadowing whoever had time.'],
     blocker:['The same questions for every newcomer','Answers were scattered in old emails and in people’s heads, and nobody checked what had been understood.'],
     build:['A first week that teaches','A path per role over five days: short lessons, quizzes with instant feedback, objection cards and message templates whose figures come from the tools.'],
     essai:'Switch roles, take the quiz, then copy a template.',
     teach:["What I learned rolling it out","Nothing is measured yet for this one. What is in place: a five-day path per role, with lessons I wrote with each team, quizzes with instant feedback and message templates whose figures come from the tools."],
     photo:{"img": "img/vignette-academy.jpg", "legende": "a five-day path per role"},
-    chiffres:[["5 days", "a path for each role"], ["1 lesson", "a day, short and focused"], ["Instant", "feedback on every quiz answer"], ["0", "outdated prices in the templates"]],
-    citation:{"t": "In my first week, I asked the same questions as everyone before me.", "qui": "a new hire, first week"},
+    chiffres:[["5 days", "a path for each role"], ["1 lesson", "a day, short and focused"], ["Instant", "feedback on every quiz answer"], ["Read", "template prices come from the catalogue"]],
+    citation:{"t": "In my first week, I asked the same questions as everyone before me."},
     equipes:["Sales", "Account management", "Customer care"],
-    notes:[{"sel": ".ay-roles", "t": "switch roles: the path changes"}, {"sel": "#ay-quiz", "t": "answer: the correction is instant"}],
-    teachCartes:[["A path per role", "Five days each."], ["Lessons written with each team", "Short and focused."], ["Quizzes and templates", "Instant feedback; the figures come from the tools."]] },
-  methode: { n:0, label:'UNDER THE HOOD', t:'How I work <em>with AI</em>', p:'A small team of AI agents, run like a sales floor: a lead session, parallel work, and guardrails that block mistakes before they happen.',
+    notes:[{"sel": ".ay-roles", "t": "switch roles: the path changes"}, {"sel": "#ay-quiz", "t": "answer: the correction is instant"}] },
+  methode: { n:0, epure:true, label:'UNDER THE HOOD', t:'How I work <em>with AI</em>', p:'A small team of AI agents, run like a sales floor: a lead session, parallel work, and guardrails that block mistakes before they happen.',
     listen:['The starting point','AI writes code fast, and it can break things just as fast: a wrong account, real data deleted, one session undoing another’s fix.'],
     blocker:['Speed without proof','An agent can say “fixed” when it isn’t, and a long conversation slowly loses the detail.'],
     build:['A way of working','A coordinating session hands out batches, safety hooks refuse risky commands mechanically, and every fix must be proven by a test that fails on the old code.'],
@@ -130,24 +121,23 @@ var QUETES = {
     photo:{"img": "img/vignette-methode.jpg", "legende": "agents, guardrails, tests"},
     chiffres:[["1 lead", "session coordinating parallel ones"], ["Hooks", "that refuse risky commands mechanically"], ["Proof", "a test that fails on the old code, then passes"], ["Memory", "shared by every session"]],
     citation:{"t": "AI made me fast, but speed without proof breaks things in production.", "qui": "Jonathan"},
-    notes:[{"titre": "From idea to live, step by step", "t": "watch each step get checked"}, {"titre": "Try to ship a risky change", "t": "try it: the hook says no"}],
-    teachCartes:[["Written rules", "Every session reads them first."], ["Shared memory", "What one session learns, the next one knows."], ["Proof before done", "A fix counts once a test proves it."]] }
+    notes:[{"titre": "From idea to live, step by step", "t": "watch each step get checked"}, {"titre": "Try to ship a risky change", "t": "try it: the hook says no"}] }
 };
 
 var PICTOS = ['<svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="36" height="44" rx="4" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><path d="M18 24h20M18 32h16M18 40h18" stroke="#1F1A14" stroke-width="2.5" stroke-linecap="round"/><path d="M44 44l10-26 4 2-10 26-5 3z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/></svg>','<svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="30" height="30" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5" transform="rotate(-6 23 25)"/><circle cx="38" cy="36" r="13" fill="#FFF8EC" stroke="#1F1A14" stroke-width="3"/><path d="M47 45l10 10" stroke="#1F1A14" stroke-width="5" stroke-linecap="round"/><path d="M33 36h10" stroke="#C42E57" stroke-width="3" stroke-linecap="round"/></svg>','<svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="46" width="16" height="12" rx="2" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><rect x="34" y="46" width="16" height="12" rx="2" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/></svg>','<svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="34" rx="3" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/><path d="M14 18h22M14 26h30M14 34h16" stroke="#FFF8EC" stroke-width="3" stroke-linecap="round"/><path d="M48 30l4 4 6-8" stroke="#FFC83D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="52" r="6" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><circle cx="44" cy="52" r="6" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5"/></svg>'];
 var AUTOCOLLANT = '<svg class="fruit" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 20c-6-5-16-6-22 0s-8 18-4 28 12 22 20 22c4 0 5-2 6-2s2 2 6 2c8 0 16-12 20-22s2-22-4-28-16-5-22 0z" fill="#C42E57" stroke="#1F1A14" stroke-width="3"/><path d="M40 20c0-7 3-12 10-14" fill="none" stroke="#1F1A14" stroke-width="3" stroke-linecap="round"/><path d="M44 12c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><path d="M26 32c-3 4-4 9-3 14" fill="none" stroke="#FFF8EC" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>';
 var PAGES = [
   { id:'accueil',     lib:'Home',               ico:'i-home',   href:'index.html' },
-  { id:'devis',       lib:'Quote signed online',  ico:'i-devis',  href:'demos/devis/index.html' },
-  { id:'salon',       lib:'Trade-show app',       ico:'i-tent',   href:'demos/salon/index.html' },
-  { id:'prospection', lib:'Prospecting desk',     ico:'i-target', href:'demos/prospection/index.html' },
-  { id:'ventes',      lib:'Sales dashboard',      ico:'i-chart',  href:'demos/ventes/index.html' },
-  { id:'catalogue',   lib:'Living catalogue',     ico:'i-leaf',   href:'demos/catalogue/index.html' },
-  { id:'hub',         lib:'One hub for the team',  ico:'i-grid',   href:'demos/hub/index.html' },
-  { id:'assistant',   lib:'Assistant that learns', ico:'i-spark',  href:'demos/assistant/index.html' },
-  { id:'parcours',    lib:'Quote to account',      ico:'i-refresh', href:'demos/parcours/index.html' },
-  { id:'academy',     lib:'Onboarding academy',    ico:'i-book',   href:'demos/academy/index.html' },
-  { id:'methode',     lib:'How I work with AI',    ico:'i-layers', href:'demos/methode/index.html' }
+  { id:'devis',       lib:'A quote the customer adjusts and signs',  ico:'i-devis',  href:'demos/devis/' },
+  { id:'salon',       lib:'Trade-show app',       ico:'i-tent',   href:'demos/salon/' },
+  { id:'prospection', lib:'Prospecting desk',     ico:'i-target', href:'demos/prospection/' },
+  { id:'ventes',      lib:'Sales dashboard',      ico:'i-chart',  href:'demos/ventes/' },
+  { id:'catalogue',   lib:'Living catalogue',     ico:'i-leaf',   href:'demos/catalogue/' },
+  { id:'hub',         lib:'One hub for the team',  ico:'i-grid',   href:'demos/hub/' },
+  { id:'assistant',   lib:'Assistant that learns', ico:'i-spark',  href:'demos/assistant/' },
+  { id:'parcours',    lib:'Quote to account',      ico:'i-refresh', href:'demos/parcours/' },
+  { id:'academy',     lib:'Onboarding academy',    ico:'i-book',   href:'demos/academy/' },
+  { id:'methode',     lib:'How I work with AI',    ico:'i-layers', href:'demos/methode/' }
 ];
 var COURT = { accueil:'Home', devis:'Quote', salon:'Show', prospection:'Prospect', ventes:'Sales', catalogue:'Catalogue', hub:'Hub', assistant:'Assistant', parcours:'Chain', academy:'Academy', methode:'Method' };
 var SRC = {
@@ -201,7 +191,7 @@ rail.innerHTML = '<a class="word" href="' + racine + 'index.html">Jonathan<span>
   '<div class="groupe">Under the hood</div>' +
   lien(PAGES[10]) +
   '<div class="rail-foot">' +
-    '<div class="me"><img class="av" src="' + racine + 'photo.jpg" alt="" width="38" height="38" style="object-fit:cover"><div><b>Jonathan Goncalves</b><span>Sales &amp; AI tool builder</span></div></div>' +
+    '<div class="me"><img class="av" src="' + racine + 'photo.jpg" alt="" width="38" height="38" style="object-fit:cover"><div><b>Jonathan Goncalves</b><span>AI enablement &amp; automation</span></div></div>' +
     '<a class="btn sec sm" href="' + racine + 'index.html#contact">' + ico('i-mail', 's') + 'Get in touch</a>' +
   '</div>';
 function lien(p){
@@ -243,6 +233,8 @@ if (d.coulisses){
   if (d.coulisses === 'colonne' && ici) ici.appendChild(volet);
   else { volet.classList.add('flottant'); b.appendChild(volet); }
   var bouton = barre.querySelector('.btn-coulisses');
+  // Closed floating drawer: out of the tab order and of the screen-reader tree (inert), hidden by CSS as well.
+  function etatTiroir(){ volet.inert = volet.classList.contains('flottant') && !volet.classList.contains('ouvert'); }
   function ouvrir(o){
     // In column mode on a wide screen the panel is already visible: the button just scrolls to it.
     if (!volet.classList.contains('flottant')){
@@ -251,9 +243,12 @@ if (d.coulisses){
     volet.classList.add('flottant');
     volet.classList.toggle('ouvert', o);
     bouton.setAttribute('aria-expanded', o);
+    etatTiroir();
+    if (o) volet.querySelector('.x').focus({ preventScroll:true });
   }
   bouton.addEventListener('click', function(){ ouvrir(!volet.classList.contains('ouvert')); });
-  volet.querySelector('.x').addEventListener('click', function(){ ouvrir(false); });
+  volet.querySelector('.x').addEventListener('click', function(){ ouvrir(false); bouton.focus(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && volet.classList.contains('flottant') && volet.classList.contains('ouvert')){ ouvrir(false); bouton.focus(); } });
   // On a phone the column disappears: the panel becomes floating.
   var mq = window.matchMedia('(max-width: 760px)');
   function adapter(){
@@ -261,7 +256,7 @@ if (d.coulisses){
     if (mq.matches){ if (volet.parentNode !== b){ volet.classList.add('flottant'); b.appendChild(volet); } }
     else if (volet.parentNode !== ici){ volet.classList.remove('flottant', 'ouvert'); ici.appendChild(volet); }
   }
-  if (mq.addEventListener) mq.addEventListener('change', adapter); adapter();
+  if (mq.addEventListener) mq.addEventListener('change', function(){ adapter(); etatTiroir(); }); adapter(); etatTiroir();
 }
 function heure(){ return new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit' }); }
 function journal(src, titre, detail){
@@ -322,19 +317,19 @@ reveler();
     ch.innerHTML = q.chiffres.map(function(c){ return '<div class="cs-chiffre rev"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>'; }).join('');
     poser(ch);
     if (q.citation){ var ci = document.createElement('figure'); ci.className = 'cs-citation rev';
-      ci.innerHTML = '<span class="scotch" aria-hidden="true"></span><span class="cs-n">THE BLOCKER</span><p>\u201c' + esc(q.citation.t) + '\u201d</p><figcaption>\u2014 ' + esc(q.citation.qui) + '</figcaption>'; poser(ci); }
+      ci.innerHTML = '<span class="scotch" aria-hidden="true"></span><span class="cs-n">WHAT I KEPT HEARING</span><p>\u201c' + esc(q.citation.t) + '\u201d</p>' + (q.citation.qui ? '<figcaption>\u2014 ' + esc(q.citation.qui) + '</figcaption>' : ''); poser(ci); }
     var et = document.createElement('section'); et.className = 'cs-quest';
     et.innerHTML = '<div class="sec-h"><h2 class="h2">How this quest went</h2><span>The same four steps as every tool.</span></div>' +
       '<div class="cs-etapes4">' + etape(1, 'LISTEN', q.listen) + etape(2, 'SPOT THE FRICTION', q.blocker) + etape(3, 'BUILD', q.build) + '</div>' +
       (q.equipes ? '<div class="cs-equipes"><span class="t">Teams involved:</span>' + q.equipes.map(function(x){ return '<span class="cs-equipe">' + esc(x) + '</span>'; }).join('') + '</div>' : '');
-    poser(et);
+    if (!q.epure) poser(et);
   } else {
     var et2 = document.createElement('div'); et2.className = 'cs-etapes';
     et2.innerHTML = carte('1 \u00b7 LISTEN', q.listen) + carte('2 \u00b7 THE BLOCKER', q.blocker) + carte('3 \u00b7 BUILD', q.build);
     poser(et2);
   }
   var essai = document.createElement('p'); essai.className = 'cs-essai';
-  essai.innerHTML = '<span class="quete">&#9654; TRY IT</span><span>The real tool, rebuilt on made-up data. ' + esc(q.essai) + '</span>';
+  essai.innerHTML = '<span class="quete">&#9654; TRY IT</span><span>' + (q.epure ? '' : 'The real tool, rebuilt on made-up data. ') + esc(q.essai) + '</span>';
   poser(essai);
   // hand-written notes next to the parts of the demo worth trying
   (q.notes || []).forEach(function(n){
@@ -344,13 +339,12 @@ reveler();
   var gains = []; try { gains = JSON.parse(document.getElementById('histoire').textContent).gains || []; } catch(e){}
   if (riche){
     var te = document.createElement('section'); te.className = 'cs-teach rev';
-    te.innerHTML = '<div><span class="num">4</span>' + PICTOS[3] + '<span class="cs-n">TEACH</span><h2 class="h2">' + esc(q.teach[0]) + '</h2><p>' + esc(q.teach[1]) + '</p></div>' +
-      '<ul>' + (q.teachCartes || []).map(function(c){ return '<li><b>' + esc(c[0]) + '</b>' + esc(c[1]) + '</li>'; }).join('') + '</ul>';
+    te.innerHTML = '<div><span class="num">4</span>' + PICTOS[3] + '<span class="cs-n">TEACH</span><h2 class="h2">' + esc(q.teach[0]) + '</h2><p>' + esc(q.teach[1]) + '</p></div>';
     contenu.appendChild(te);
-    var re = document.createElement('section'); re.className = 'cs-result';
-    re.innerHTML = '<div class="sec-h"><h2 class="h2">What it changes</h2><span>What changed for the team.</span></div><div class="cs-chiffres cs-gains">' +
+    if (!q.epure){ var re = document.createElement('section'); re.className = 'cs-result';
+    re.innerHTML = '<div class="sec-h"><h2 class="h2">' + esc(q.resultT || 'What it changes') + '</h2><span>' + esc(q.resultS || 'What changed for the team.') + '</span></div><div class="cs-chiffres cs-gains">' +
       gains.map(function(g){ return '<div class="cs-chiffre rev"><b>' + esc(g[1]) + '</b><span>' + esc(g[2]) + '</span></div>'; }).join('') + '</div>';
-    contenu.appendChild(re);
+    contenu.appendChild(re); }
   } else {
     var fin = document.createElement('div'); fin.className = 'cs-etapes cs-fin';
     fin.innerHTML = carte('4 \u00b7 TEACH', q.teach) + '<section class="card rev"><span class="cs-n">5 \u00b7 RESULT</span><h2 class="h3">What changed</h2><ul>' +
@@ -406,7 +400,7 @@ reveler();
 
   /* End-of-quest call to action */
   var cta = document.createElement('div'); cta.className = 'hi-cta';
-  cta.innerHTML = '<div><h3 class="h3">Hiring for AI enablement or RevOps? Let\'s talk.</h3></div>' +
+  cta.innerHTML = '<div><h3 class="h3">Open to AI enablement, automation, RevOps and GTM engineering roles. Let\'s talk.</h3></div>' +
     '<div class="hi-cta-b"><a class="btn primary" href="' + racine + CV_PDF + '" target="_blank" rel="noopener">' + ico('i-down', 's') + 'CV (PDF)</a>' +
     '<a class="btn sec" data-mail href="' + racine + 'index.html#contact">' + ico('i-mail', 's') + 'Email</a>' +
     '<a class="btn sec" href="' + CONTACT.li + '" target="_blank" rel="noopener">' + ico('i-link', 's') + 'LinkedIn</a></div>';
@@ -426,13 +420,14 @@ reveler();
 /* Guided tour: the step travels in the URL (?tour=N), no storage. */
 var ETAPES = [
   { page:'accueil', t:'Welcome: the tools, in two minutes', p:'I\'m a salesperson who builds the tools my team uses. This tour shows each one and the skill it proves. Every demo runs on made-up data: click anything.', comp:['Sales','AI','Automation','Product sense'] },
-  { page:'devis', cible:'[data-tour]', t:'A quote the customer signs online', p:'Change the plan or a quantity, then sign at the bottom. Watch the “Behind the scenes” panel: the CRM, the team chat and the tasks update on their own.', comp:['Customer journey','CRM automation','No duplicate deals'] },
+  { page:'devis', cible:'[data-tour]', t:'A quote the customer signs online', p:'Change the plan or a quantity, then sign at the bottom. Watch the “Behind the scenes” panel: the CRM, the team chat and the tasks update on their own.', comp:['Customer journey','CRM automation','Retry-safe deals'] },
   { page:'prospection', cible:'[data-tour]', t:'Who to call today, and why', p:'Pick a prospect: the score is explained by real buying signals. Then draft the follow-up (the AI is simulated here; open \u201cHow it works in my real tool\u201d) and see the tone check at work. Nothing leaves without a human review.', comp:['AI with guardrails','Prioritisation','Sales workflow'] },
-  { page:'salon', cible:'[data-tour]', t:'Trade-show capture, even offline', p:'Turn the network off, capture a contact, turn it back on. Nothing is lost, nothing goes to the CRM without a review, and a double send never creates a duplicate.', comp:['Offline-first','Data quality','Reliability'] },
-  { page:'ventes', cible:'[data-tour]', t:'Sales numbers you can trust', p:'The dashboard compares the CRM with billing and explains every gap, line by line, down to zero. Try the filters.', comp:['Data reconciliation','Dashboards','Business sense'] },
-  { page:'catalogue', cible:'[data-tour]', t:'A catalogue people actually read', p:'Pick a city, take the quiz, add plants. The mascot reacts to what you do, and the salesperson is told when the visitor is ready.', comp:['UX & animation','Lead signals','Front-end craft'] },
+  { page:'salon', cible:'[data-tour]', t:'Trade-show capture, even offline', p:'Turn the network off, capture a contact, turn it back on. Cards stay on the phone, nothing goes to the CRM without a review, and a repeated send reuses the same key.', comp:['Offline-first','Data quality','Reliability'] },
+  { page:'ventes', cible:'[data-tour]', t:'Sales numbers that reconcile', p:'The dashboard compares the CRM with billing and explains every gap, line by line, down to zero. Try the filters.', comp:['Data reconciliation','Dashboards','Business sense'] },
+  { page:'assistant', cible:'[data-tour]', t:'An assistant that cites its source', p:'Ask a question it knows, then one it doesn\u2019t: it answers with its source, or says \u201cI don\u2019t know\u201d and queues the question for a person to validate.', comp:['AI with guardrails','Knowledge base','Human in the loop'] },
+  { page:'academy', cible:'[data-tour]', t:'A first week that teaches', p:'Switch roles, take the quiz, then copy a message template: its figures are read from the catalogue, never typed by hand.', comp:['Training design','Enablement','Product sense'] },
   { page:'methode', t:'How it is all built: AI agents with guardrails', p:'One lead session hands batches to parallel sessions, hooks refuse risky commands, and every fix is proven by a test that fails on the old code. Try to ship a risky change and watch it get blocked.', comp:['Agentic workflows','Testing','Guardrails'] },
-  { page:'accueil', cible:'#contact', ancre:'#contact', t:'That\'s the tour', p:'Every tool on this page is a version of something I built and use at work. If you\'re hiring for an AI enablement role, let\'s talk.', comp:['Open to AI enablement roles'] }
+  { page:'accueil', cible:'#contact', ancre:'#contact', t:'That\'s the tour', p:'Every tool on this page is a version of something I built and use at work. If you\'re hiring for AI enablement, automation, RevOps or GTM engineering, let\'s talk.', comp:['Open to AI enablement, automation, RevOps and GTM engineering roles'] }
 ];
 function hrefEtape(i){
   var e = ETAPES[i], p = PAGES.filter(function(x){ return x.id === e.page; })[0];
