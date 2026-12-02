@@ -13,7 +13,7 @@ var SIG = {
   nouvelom: { court:'New office manager', lib:'New office manager, in the role for two weeks', pts:15, ton:'info' },
   salon:    { court:'Met at trade show', lib:'Met at the Workplace & Wellbeing show last month', pts:15, ton:'brand' },
   croissance:{ court:'Headcount +20%', lib:'Headcount up 20% over the year', pts:10, ton:'info' },
-  mail:     { court:'Opened the e-mail', lib:'Opened the last e-mail (twice)', pts:10, ton:'brand' }
+  mail:     { court:'Opened the email', lib:'Opened the last email (twice)', pts:10, ton:'brand' }
 };
 function fit(p){
   var l = [];

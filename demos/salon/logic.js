@@ -7,9 +7,20 @@ function cle(f){
 }
 function norm(s){ return String(s || '').trim().replace(/\s+/g, ' '); }
 function emailOk(e){ return /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(e); }
-function chercherDoublon(fiches, email, sauf){
-  var e = norm(email).toLowerCase(); if (!e) return null;
-  for (var i = 0; i < fiches.length; i++){ var f = fiches[i]; if (f.id !== sauf && norm(f.email).toLowerCase() === e) return f; }
+// Duplicate check. Two emails are compared when both cards have one; when either card has no email,
+// the same phone number, or the same name and company, also count as the same person.
+function chercherDoublon(fiches, email, sauf, autre){
+  var e = norm(email).toLowerCase();
+  var tel = autre ? String(autre.tel || '').replace(/\D/g, '') : '';
+  var nomSoc = autre && norm(autre.nom) ? (norm(autre.nom) + '|' + norm(autre.societe)).toLowerCase() : '';
+  if (!e && tel.length < 6 && !nomSoc) return null;
+  for (var i = 0; i < fiches.length; i++){
+    var f = fiches[i]; if (f.id === sauf) continue;
+    var fe = norm(f.email).toLowerCase();
+    if (e && fe){ if (fe === e) return f; continue; }
+    if (tel.length >= 6 && String(f.tel || '').replace(/\D/g, '') === tel) return f;
+    if (nomSoc && (norm(f.nom) + '|' + norm(f.societe)).toLowerCase() === nomSoc) return f;
+  }
   return null;
 }
 

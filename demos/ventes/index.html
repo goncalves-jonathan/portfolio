@@ -143,6 +143,7 @@
 .ve-vide{padding:22px;text-align:center;color:var(--t3)}
 
 @media (prefers-reduced-motion:reduce){ .ve-barre,.ve-valeur,.ve-xl,.ve-ecart,.ve-tbl tbody tr{animation:none} .ve-cl .gauge i{transition:none} }
+@container app (max-width:760px){ .ve-bulle{white-space:normal;max-width:210px} }
 </style></head>
 <body data-page="ventes" data-racine="../../" data-titre="Sales dashboard" data-coulisses="flottant">
 <main class="content">
@@ -196,7 +197,7 @@
   "Nobody could explain the gap, so nobody trusted the number.",
   "Multi-site customers and parent companies counted twice, or not at all."
  ],
- "pourquoi": "Our numbers didn't match, and every meeting started with “which figure is right?”. I wanted one screen that shows the truth and explains every gap.",
+ "pourquoi": "Two sources, two totals: every meeting started with “which figure is right?”. I wanted one screen that shows the truth and explains every gap.",
  "avant": [
   [
    "A spreadsheet rebuilt every month",
@@ -518,7 +519,7 @@ function rendreKpis(){
 /* ================= Chart (hand-made SVG) ================= */
 var zg = document.getElementById('ve-graphe'), bulle = document.getElementById('ve-bulle'), serie = [];
 function pasJoli(x){ var p = Math.pow(10, Math.floor(Math.log10(x))), r = x / p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p; }
-function kEur(v){ return v >= 1000 ? (v / 1000).toLocaleString('en-GB', { maximumFractionDigits:1 }) + 'k €' : v + ' €'; }
+function kEur(v){ return v >= 1000 ? '€' + (v / 1000).toLocaleString('en-GB', { maximumFractionDigits:1 }) + 'k' : '€' + v; }
 function rendreGraphe(anime){
   var com = etat.com, p = etat.periode;
   serie = [];
@@ -565,7 +566,7 @@ function montrerBulle(k){
   var o = serie[k], g = zg._geo; if (!o || !g) return;
   zg.classList.add('survol');
   zg.querySelectorAll('.ve-barre').forEach(function(b){ b.classList.toggle('on', +b.dataset.i === k); });
-  bulle.innerHTML = '<span class="t">' + nomMois(o.m) + ' ' + annee(o.m) + (o.m === M ? ' · current' : '') + '</span><b>' + C.eur(o.v) + '</b>' +
+  bulle.innerHTML = '<span class="t">' + nomMois(o.m) + ' ' + annee(o.m) + (o.m === M ? ' · latest month' : '') + '</span><b>' + C.eur(o.v) + '</b>' +
     signe(o.d) + ' over the month · ' + pluriel(o.n, 'deal signed', 'deals signed') + ', ' + pluriel(o.x, 'client lost', 'clients lost');
   bulle.classList.add('on');
   var svg = zg.querySelector('svg'), ech = svg.getBoundingClientRect().width / g.W;

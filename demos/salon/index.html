@@ -180,7 +180,7 @@
 .sa-hors-cadre .sa-scan{position:fixed;z-index:56}
 @media (prefers-reduced-motion:reduce){.sa-bravo .f{display:none}}
 </style></head>
-<body data-page="salon" data-racine="../../" data-titre="Trade show app" data-coulisses="colonne"
+<body data-page="salon" data-racine="../../" data-titre="Trade-show app" data-coulisses="colonne"
   data-coulisses-aide="What the app does behind the scenes: phone, network, CRM. The sales rep only sees their contact cards.">
 <main class="content">
   <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">A trade show, many contacts, <em>none lost</em></h1>
@@ -378,11 +378,11 @@ var PARCOURS = [['scan','Scan a card'], ['hors','Capture while offline'], ['reto
   ['correction','Fix the failed card'], ['double','Send twice']];
 /* Fictional business cards read by the scan (the 3rd is a deliberate duplicate). */
 var CARTES = [
-  { nom:'Julien Moreau', societe:'Brique et Cie', email:'julien.moreau@briquecie.exemple.test', tel:'06 45 22 18 90', titre:'Head of facilities' },
-  { nom:'Nadia Okafor', societe:'Cabinet Ellipse', email:'nadia.okafor@ellipse.exemple.test', tel:'07 61 08 44 12', titre:'Office manager' },
-  { nom:'Claire Martin', societe:'Verdane Conseil', email:'claire.martin@exemple.test', tel:'06 12 34 56 78', titre:'Workplace manager' },
-  { nom:'Thomas Girard', societe:'Hôtel Les Tilleuls', email:'t.girard@tilleuls.exemple.test', tel:'01 84 60 27 35', titre:'Operations director' },
-  { nom:'Léa Fontaine', societe:'Coworking Canopée', email:'lea.fontaine@canopee.exemple.test', tel:'06 98 70 11 23', titre:'Founder' }
+  { nom:'Julien Moreau', societe:'Brique et Cie', email:'julien.moreau@briquecie.example.test', tel:'06 39 98 18 90', titre:'Head of facilities' },
+  { nom:'Nadia Okafor', societe:'Cabinet Ellipse', email:'nadia.okafor@ellipse.example.test', tel:'06 39 98 44 12', titre:'Office manager' },
+  { nom:'Claire Martin', societe:'Verdane Conseil', email:'claire.martin@example.test', tel:'06 39 98 56 78', titre:'Workplace manager' },
+  { nom:'Thomas Girard', societe:'Hôtel Les Tilleuls', email:'t.girard@tilleuls.example.test', tel:'01 99 00 27 35', titre:'Operations director' },
+  { nom:'Léa Fontaine', societe:'Coworking Canopée', email:'lea.fontaine@canopee.example.test', tel:'06 39 98 11 23', titre:'Founder' }
 ];
 
 var etat;
@@ -391,14 +391,14 @@ function hier(){ var d = new Date(); d.setDate(d.getDate() - 1); d.setHours(16, 
 function initial(){
   etat = { enLigne:true, salon:'bd', onglet:'capter', filtre:'tous', fiches:[], crm:{}, nCrm:4212, edition:null, scan:0, fait:{}, feuille:null, scanEnCours:false, neuf:null, vientDEnvoyer:null };
   var base = [
-    { id:'f1', nom:'Claire Martin', societe:'Verdane Conseil', email:'claire.martin@exemple.test', tel:'06 12 34 56 78', interets:['plantes','entretien'], temp:'chaud',
-      note:'120-desk open space, moving in March.', ctx:{ auteur:AUTEUR, quand:minutes(150), salon:'bd' }, statut:'envoye' },
-    { id:'f2', nom:'Yanis Belkacem', societe:'Studio Orée', email:'yanis@studio-oree.exemple.test', tel:'', interets:['mur'], temp:'tiede',
+    { id:'f1', nom:'Claire Martin', societe:'Verdane Conseil', email:'claire.martin@example.test', tel:'06 39 98 56 78', interets:['plantes','entretien'], temp:'chaud',
+      note:'120-desk open-plan office, moving in March.', ctx:{ auteur:AUTEUR, quand:minutes(150), salon:'bd' }, statut:'envoye' },
+    { id:'f2', nom:'Yanis Belkacem', societe:'Studio Orée', email:'yanis@studio-oree.example.test', tel:'', interets:['mur'], temp:'tiede',
       note:'Wants a green wall for the reception area.', ctx:{ auteur:AUTEUR, quand:minutes(95), salon:'bd' }, statut:'pret' },
-    { id:'f3', nom:'Sophie Lambert', societe:'Groupe Arcadie', email:'sophie.lambert@exemple', tel:'06 72 19 05 41', interets:['plantes','evenement'], temp:'chaud',
+    { id:'f3', nom:'Sophie Lambert', societe:'Groupe Arcadie', email:'sophie.lambert@example', tel:'06 39 98 05 41', interets:['plantes','evenement'], temp:'chaud',
       note:'Client evening in June, 300 guests.', ctx:{ auteur:AUTEUR, quand:minutes(40), salon:'bd' }, statut:'echec', motif:'invalid email',
-      motifLong:'The CRM rejected “sophie.lambert@exemple”: the end of the address is missing (.com, .fr…).' },
-    { id:'f4', nom:'Marta Puig', societe:'Taller Nord', email:'marta.puig@tallernord.exemple.test', tel:'+34 612 44 80 19', interets:['entretien'], temp:'froid',
+      motifLong:'The CRM rejected “sophie.lambert@example”: the end of the address is missing (.com, .fr…).' },
+    { id:'f4', nom:'Marta Puig', societe:'Taller Nord', email:'marta.puig@tallernord.example.test', tel:'+34 600 00 80 19', interets:['entretien'], temp:'froid',
       note:'Current contract runs until September.', ctx:{ auteur:AUTEUR, quand:hier(), salon:'we' }, statut:'pret' }
   ];
   base.forEach(function(f){ f.cle = cle(f); });
@@ -417,7 +417,7 @@ function quand(ts){ return fJour.format(new Date(ts)) + ' · ' + fH.format(new D
 function heure(ts){ return fH.format(new Date(ts)); }
 function dujour(ts){ return new Date(ts).toDateString() === new Date().toDateString(); }
 function initiales(n){ return norm(n).split(' ').slice(0, 2).map(function(m){ return m.charAt(0).toUpperCase(); }).join('') || '?'; }
-function doublon(email, sauf){ return chercherDoublon(etat.fiches, email, sauf); }
+function doublon(email, sauf, autre){ return chercherDoublon(etat.fiches, email, sauf, autre); }
 function marque(k){
   if (etat.fait[k]) return; etat.fait[k] = true; rendreParcours(k);
 }
@@ -555,7 +555,7 @@ function viderForm(){
   $('sa-enreg').querySelector('span').textContent = 'Save card';
 }
 function verifEmail(){
-  var e = norm($('sa-email').value), d = doublon(e, etat.edition), box = $('sa-doublon');
+  var e = norm($('sa-email').value), d = doublon(e, etat.edition, lireForm()), box = $('sa-doublon');
   if (d){
     box.innerHTML = ico('i-users') + '<div><b>Already captured:</b> ' + esc(d.nom) + ' (' + esc(d.societe) + '), ' + esc(quand(d.ctx.quand)) + '. No second card.' +
       '<div style="margin-top:6px"><button class="btn sec sm" type="button" data-act="voir" data-id="' + d.id + '">View card</button></div></div>';
@@ -577,7 +577,7 @@ function enregistrer(ev){
   var d = verifEmail();
   if (d){
     secoue($('sa-doublon')); $('sa-email').focus();
-    C.journal('garde', 'Duplicate blocked', v.email + ' is already captured (' + d.nom + ', ' + heure(d.ctx.quand) + '). No second card created.');
+    C.journal('garde', 'Duplicate blocked', (v.email || v.nom) + ' is already captured (' + d.nom + ', ' + heure(d.ctx.quand) + '). No second card created.');
     marque('doublon'); return;
   }
   var f;
@@ -751,7 +751,7 @@ function envoyer(id){
   tout();
   setTimeout(function(){ recevoir(f); }, lent ? 1100 : 300);
 }
-/* The simulated CRM: rejects an invalid e-mail, recognises a key it already received. */
+/* The simulated CRM: rejects an invalid email, recognises a key it already received. */
 function recevoir(f){
   if (trouve(f.id) !== f) return; /* demo was reset in the meantime */
   if (!etat.enLigne){
@@ -776,7 +776,7 @@ function recevoir(f){
     C.journal('crm', 'Contact created in the CRM', f.nom + ' (' + (f.societe || 'no company') + ') · ' + nid + ' · source: ' + salonTxt(f.ctx.salon) + '.');
     C.journal('crm', 'Trade show note attached', 'Captured by ' + f.ctx.auteur + ' on ' + quand(f.ctx.quand) + ': the date is the booth\'s, not the sending time.');
     if (f.temp === 'chaud') C.journal('chat', 'Team alert: hot contact', f.nom + (f.societe ? ', ' + f.societe : '') + '. Inès and Hugo are notified.');
-    C.journal('tache', 'Follow-up created for Marc', 'Call ' + f.nom + (f.temp === 'chaud' ? ' back within 48 h.' : ' back next week.'));
+    C.journal('tache', 'Follow-up created for Marc', 'Call ' + f.nom + (f.temp === 'chaud' ? ' back within 48 hours.' : ' back next week.'));
   }
   f.statut = 'envoye'; f.envoyeA = Date.now(); etat.vientDEnvoyer = etat.feuille === f.id ? f.id : null;
   C.toast('Sent to CRM: ' + f.nom);

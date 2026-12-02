@@ -23,4 +23,19 @@ function cle(e){
   return h.toString(16);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { PRIX: PRIX, ENTRETIEN: ENTRETIEN, calcul: calcul, cle: cle };
+// A quote with no plant cannot be signed (care alone would be billed for nothing).
+function aDesPlantes(e){ return (e.moyenne || 0) + (e.grande || 0) > 0; }
+
+// Selection made in the living catalogue: small and medium plants count as "medium", large ones as "large".
+function depuisCatalogue(sel){
+  var r = { moyenne: 0, grande: 0 };
+  if (!sel || !Array.isArray(sel.lignes)) return r;
+  sel.lignes.forEach(function(l){
+    var q = Math.max(0, Math.min(60, Math.floor(Number(l.q) || 0)));
+    if (l.taille === 'grande') r.grande += q; else r.moyenne += q;
+  });
+  r.moyenne = Math.min(60, r.moyenne); r.grande = Math.min(60, r.grande);
+  return r;
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { PRIX: PRIX, ENTRETIEN: ENTRETIEN, calcul: calcul, cle: cle, aDesPlantes: aDesPlantes, depuisCatalogue: depuisCatalogue };

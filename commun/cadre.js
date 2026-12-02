@@ -20,7 +20,7 @@ var PAGES = [
 var COURT = { accueil:'Home', devis:'Quote', salon:'Show', prospection:'Prospect', ventes:'Sales', catalogue:'Catalogue' };
 var SRC = {
   page:['info','Customer page'], crm:['cta','CRM'], chat:['brand','Team chat'], pdf:['fruit','PDF'], tache:['snack','Task'],
-  garde:['bad','Safeguard'], ia:['cafe','AI'], hors:['warn','Offline'], sync:['ok','Sync'], mail:['info','E-mail']
+  garde:['bad','Safeguard'], ia:['cafe','AI'], hors:['warn','Offline'], sync:['ok','Sync'], mail:['info','Email']
 };
 
 var b = document.body, d = b.dataset, racine = d.racine || '', page = d.page || 'accueil';
@@ -28,6 +28,9 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(
 function ico(nom, cls){ return '<svg class="i' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#' + nom + '"/></svg>'; }
 var fmt = new Intl.NumberFormat('en-IE', { style:'currency', currency:'EUR', maximumFractionDigits:0 });
 function eur(n){ return fmt.format(n); }
+
+/* Demo pages: the eyebrow says the data is made up (the top-bar pill is hidden on phones). */
+if (page !== 'accueil'){ var sourcil = document.querySelector('.ecran-tete .eyebrow'); if (sourcil) sourcil.textContent = 'Demo · made-up data'; }
 
 /* Favicon */
 if (!document.querySelector('link[rel="icon"]')){
@@ -227,13 +230,20 @@ function visite(i){
       (dernier ? '<button class="btn primary sm fin" type="button">Finish</button>' : '<a class="btn primary sm" href="' + hrefEtape(i + 1) + '">' + (i === 0 ? 'Start the tour' : 'Next') + ico('i-arrow', 's') + '</a>') +
     '</div>';
   b.appendChild(c);
+  // On a phone, sit above the page's own bottom bar (total + Sign) instead of hiding it.
+  var bbar = document.querySelector('.bbar');
+  if (bbar && window.matchMedia('(max-width: 760px)').matches && bbar.getBoundingClientRect().height){
+    // The bar is sticky: once stuck, it sits at its CSS "bottom" (above the tab bar), whatever the scroll.
+    c.style.bottom = Math.round((parseFloat(getComputedStyle(bbar).bottom) || 0) + bbar.getBoundingClientRect().height + 10) + 'px';
+  }
   function fermer(){ c.remove(); document.querySelectorAll('.tour-cible').forEach(function(x){ x.classList.remove('tour-cible'); });
     try { history.replaceState(null, '', location.pathname + location.hash); } catch(err){} }
   c.querySelector('.x').addEventListener('click', fermer);
   var f = c.querySelector('.fin'); if (f) f.addEventListener('click', fermer);
   if (e.cible){
     var cible = document.querySelector(e.cible);
-    if (cible){ cible.classList.add('tour-cible'); setTimeout(function(){ cible.scrollIntoView({ behavior:'instant', block:'center' }); }, 300); }
+    // Land on the TOP of the tool (it is often taller than the screen), just under the top bar.
+    if (cible){ cible.classList.add('tour-cible'); setTimeout(function(){ window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY - 92, behavior:'instant' }); }, 300); }
   }
   var suivant = c.querySelector('.tour-pied .btn.primary'); if (suivant) suivant.focus({ preventScroll:true });
 }

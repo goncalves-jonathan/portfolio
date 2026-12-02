@@ -41,3 +41,14 @@ test('E-mail check: obvious typos are refused before anything is sent', () => {
   assert.equal(emailOk('paul@renaud'), false);
   assert.equal(emailOk('paul renaud@nova.example'), false);
 });
+
+test('Duplicate check without e-mail: the same name and company is the same person', () => {
+  const fiches = [fiche({ email: '' })];
+  assert.equal(chercherDoublon(fiches, '', null, { nom: 'claire  martin', societe: 'NOVA STUDIO' }), fiches[0]);
+  assert.equal(chercherDoublon(fiches, '', null, { nom: 'Claire Martin', societe: 'Other Ltd' }), null);
+});
+
+test('Duplicate check without e-mail: the same phone number is the same person', () => {
+  const fiches = [fiche({ email: '' })];
+  assert.equal(chercherDoublon(fiches, '', null, { nom: 'C. Martin', tel: '+34 600-000-000' }), fiches[0]);
+});

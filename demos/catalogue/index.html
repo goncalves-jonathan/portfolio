@@ -487,7 +487,7 @@ var PLANTES = [
   { id:'spathi', nom:'Peace lily', sur:'White flowers all year', lum:'faible', taille:'moyenne', haut:'60 cm', facile:true, depol:true, base:13, forme:'fleur', pot:'blanc', mots:'spathiphyllum flower white',
     mot:'When it is thirsty, it droops. Clearer than most emails.' },
   { id:'araignee', nom:'Spider plant', sur:'Makes little babies', lum:'moyenne', taille:'petite', haut:'30 cm', facile:true, depol:true, base:8, forme:'araignee', pot:'blanc', mots:'chlorophytum hanging',
-    mot:'The spider plant makes babies. Those ones come free.' },
+    mot:'The spider plant makes babies. Those come free.' },
   { id:'pilea', nom:'Pilea', sur:'Leaves round as coins', lum:'moyenne', taille:'petite', haut:'25 cm', facile:true, depol:false, base:9, forme:'pilea', pot:'terre', mots:'chinese money plant round coin',
     mot:'Coin-shaped leaves. Rumour has it they are good for sales.' },
   { id:'strelitzia', nom:'Bird of paradise', sur:'Huge paddle leaves', lum:'forte', taille:'grande', haut:'1.7 m', facile:false, depol:false, base:42, forme:'strelitzia', pot:'noir', mots:'strelitzia flower orange',
@@ -1213,7 +1213,7 @@ function demanderDevis(btn){
   C.journal('crm', 'Quote request created', resume + ' (' + etat.ordre.map(function(id){ return etat.sel[id] + ' × ' + PAR_ID[id].nom; }).join(', ') + '). One-off delivery: ' + (fr ? C.eur(fr) : 'free') + '.');
   C.journal('chat', prevenu(z) + ' in the chat', '"Quote request from the catalogue: ' + resume + '. Pico promised a reply today."');
   C.journal('tache', 'Follow-up task for ' + z.prenom, 'Call the visitor back before noon tomorrow.');
-  try { localStorage.setItem('lumen-selection', JSON.stringify({ zone:etat.zone, lignes:etat.ordre.map(function(id){ return { id:id, nom:PAR_ID[id].nom, q:etat.sel[id], prix:prix(PAR_ID[id]) }; }), total:tot, livraison:fr })); } catch(e){}
+  try { localStorage.setItem('lumen-selection', JSON.stringify({ zone:etat.zone, lignes:etat.ordre.map(function(id){ return { id:id, nom:PAR_ID[id].nom, taille:PAR_ID[id].taille, q:etat.sel[id], prix:prix(PAR_ID[id]) }; }), total:tot, livraison:fr })); } catch(e){}
   dire('Request sent! ' + z.prenom + ' will reply today. I\'ll keep an eye on the office.', 'joie');
   C.toast('Quote requested: ' + prevenu(z));
   btn.disabled = true; btn.innerHTML = C.ico('i-clock', 's') + 'Opening the quote…';

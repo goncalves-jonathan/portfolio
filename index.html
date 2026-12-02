@@ -47,12 +47,13 @@
 .ac-fiche .ac-actions{margin-top:18px}
 .ac-tete .seg{margin-left:auto}
 .ac-dispo{display:inline-flex;align-items:center;gap:7px}
-.ac-dispo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);animation:pouls 2s infinite}
+.ac-dispo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);animation:pouls 2s 3}
 .ac-bref{padding:26px;border-radius:var(--r3);background:var(--rail-on);color:var(--on-rail-on);display:flex;flex-direction:column;gap:16px}
 .ac-bref .eyebrow{color:color-mix(in srgb,var(--on-rail-on) 60%,transparent)}
 .ac-bref ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ac-bref li{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs3);line-height:1.45}
 .ac-bref li .i{color:var(--cta);margin-top:2px}
+.ac-bref a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ac-bref .pied{margin-top:auto;font-size:var(--fs2);color:color-mix(in srgb,var(--on-rail-on) 70%,transparent)}
 .ac-demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ac-demo{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--t1);transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -91,7 +92,10 @@
 .ac-vu > span{font-size:var(--fs1);color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
 .ac-vu .chip{min-height:30px;padding:4px 11px;font-size:12.5px;text-decoration:none}
 .ac-vu .chip:hover{border-color:var(--brand);color:var(--brand-t)}
-.ac-methode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:e}
+.ac-methode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:e}
+.ac-frictions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
+.ac-frictions-t{font-size:var(--fs1);letter-spacing:.08em;text-transform:uppercase;color:var(--t3);font-weight:700;margin-right:4px}
+.ac-frictions p{flex-basis:100%;margin:6px 0 0;color:var(--t2)}
 .ac-methode .card{position:relative}
 .ac-methode .card::before{counter-increment:e;content:counter(e);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cta);color:var(--on-cta);font-weight:800;margin-bottom:12px}
 .ac-methode b{display:block;margin-bottom:4px}
@@ -105,7 +109,7 @@
 @container app (max-width:980px){
   .ac-heros{grid-template-columns:1fr}
   .ac-savoir{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ac-methode{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ac-methode{grid-template-columns:1fr}
 }
 @container app (max-width:760px){
   .ac-intro{padding:22px}
@@ -128,9 +132,9 @@
       </div>
       <span class="pill brand ac-dispo">Open to AI automation &amp; RevOps roles · Freelance projects</span>
       <h1 class="h1">I sell, and I build <em>the tools</em> that help sell.</h1>
-      <p class="lead">I start from what a sales team actually goes through, I build with AI, and these tools run in production. Here are five demos you can try on made-up data: click anywhere, nothing breaks.</p>
+      <p class="lead">I find what slows a team down (a blocking step, a repetitive task, data typed twice) and I build the tool that removes it. Every tool here started from a real need on the job and runs in production. Try the five demos on made-up data: click anywhere, nothing breaks.</p>
       <div class="ac-actions">
-        <a class="btn primary lg" href="index.html?tour=0">Take the 2-minute tour<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn primary lg" href="demos/devis/index.html?tour=1">Take the 2-minute tour<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn sec lg" href="#about">About me &amp; CV</a>
       </div>
     </div>
@@ -145,6 +149,18 @@
       <p class="pied">Built with Claude Code: I bring the sales judgement, AI brings the speed, tests keep it honest.</p>
     </aside>
   </section>
+
+  <div class="sec-h" id="methode"><h2 class="h2">What I do</h2><span>Simple: find what slows the team down, and remove it.</span></div>
+  <div class="ac-methode">
+    <div class="card rev"><b>Spot the friction</b><p>I sit with the team and look for the blocking steps, the repetitive tasks and the data typed twice. Every tool on this page started that way, from a real need on the job.</p></div>
+    <div class="card rev"><b>Build the right tool</b><p>Small and focused on that one problem, ready to use within days, with AI where it genuinely helps and plugged into the tools the team already has.</p></div>
+    <div class="card rev"><b>Make it stick</b><p>Tested before it ships, documented, and the team trained on it. A tool nobody uses has solved nothing, so I measure real use and fix what gets in the way.</p></div>
+  </div>
+  <div class="ac-frictions rev">
+    <span class="ac-frictions-t">Typical frictions</span>
+    <span class="pill">Data typed twice</span><span class="pill">Copy-paste between tools</span><span class="pill">Quotes rebuilt by hand</span><span class="pill">Reports redone every month</span><span class="pill">Follow-ups forgotten</span><span class="pill">Approvals stuck in email</span>
+    <p>I started with sales, where I work every day. The same approach works for any team: admin, finance, HR, support or operations.</p>
+  </div>
 
   <div class="sec-h" id="demos"><h2 class="h2">The demos</h2><span>Each one mirrors a tool I really use. The company, “Atelier Lumen”, and its customers are made up.</span></div>
   <div class="ac-demos">
@@ -192,7 +208,7 @@
   <div class="sec-h" id="competences"><h2 class="h2">What I can do</h2><span>Each skill links to the demo that proves it.</span></div>
   <div class="ac-savoir">
     <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>AI that serves the business</b><p>Follow-up drafts built from the real record, with a tone check and a human review before anything is sent.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/prospection/index.html">Prospecting</a></div></div>
-    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Tools that talk to each other</b><p>CRM, invoicing, team chat, e-mail: every piece of data entered once.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/devis/index.html">Quote</a><a class="chip" href="demos/ventes/index.html">Sales dashboard</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Tools that talk to each other</b><p>CRM, invoicing, team chat, email: every piece of data entered once.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/devis/index.html">Quote</a><a class="chip" href="demos/ventes/index.html">Sales dashboard</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
     <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Screens built for the team</b><p>Fast pages on desktop and phone, designed with the people who use them.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/catalogue/index.html">Catalogue</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
     <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>A salesperson's eye</b><p>I know what a quote, a follow-up or a trade show should bring in, because I do them myself.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/prospection/index.html">Prospecting</a><a class="chip" href="demos/catalogue/index.html">Catalogue</a></div></div>
     <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Reliability</b><p>No duplicate sends, no lost data, no silent failure. In my real tools every fix comes with a test that fails on the old code; this repo includes some.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/salon/index.html">Trade show</a><a class="chip" href="demos/devis/index.html">Quote</a></div></div>
@@ -224,13 +240,6 @@
     </div>
   </section>
 
-  <div class="sec-h" id="methode"><h2 class="h2">How I work</h2><span>No “AI magic”: the same method for every tool.</span></div>
-  <div class="ac-methode">
-    <div class="card rev"><b>Observe</b><p>Find where the team loses time or deals, on real cases.</p></div>
-    <div class="card rev"><b>Build fast</b><p>A first usable version within days, with AI as a co-pilot.</p></div>
-    <div class="card rev"><b>Test for real</b><p>Every screen tried the way a real user would, on desktop and phone.</p></div>
-    <div class="card rev"><b>Ship safely</b><p>A backup before every release, and a rollback in under 10 minutes.</p></div>
-  </div>
 
   <div class="sec-h"></div>
   <section class="ac-contact rev" id="contact">
@@ -240,7 +249,7 @@
       <a class="btn fantome" href="https://www.linkedin.com/in/jonathan-goncalves" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a>
     </div>
   </section>
-  <p class="ac-pied">Every demo runs on made-up data. Nothing is collected.</p>
+  <p class="ac-pied">Every demo runs on made-up data. No tracking and no cookies; fonts load from Google Fonts.</p>
 </main>
 <script src="commun/cadre.js"></script>
 <script>

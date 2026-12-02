@@ -33,11 +33,13 @@ They run on every push (badge above). Each test was also checked against deliber
 
 In the demos, the AI is **simulated** (pre-written sentences, no model called) so the site works offline and costs nothing; the prospecting demo explains how the real tool calls Claude through an AI relay with usage caps and human review.
 
-## How I work
-1. **Observe** where the team loses time or deals, on real cases.
-2. **Build fast** — a first usable version within days, with AI (Claude Code) as a co-pilot.
-3. **Test for real** — every screen tried like a real user, on desktop and phone.
-4. **Ship safely** — a backup before every release, a rollback in under 10 minutes.
+## What I do
+I find what slows a team down (a blocking step, a repetitive task, data typed twice) and I build the tool that removes it.
+1. **Spot the friction** with the team, on real cases. Every tool here started from a real need on the job.
+2. **Build the right tool**: small, focused, usable within days, with AI where it genuinely helps.
+3. **Make it stick**: tested before it ships, documented, the team trained, real use measured.
+
+I started with sales; the same approach works for any team: admin, finance, HR, support or operations.
 
 ## About the code
 Plain HTML, CSS and JavaScript — no framework, no build step, no tracking. Open `index.html` through any static server (for example `python -m http.server`) and everything works offline.
