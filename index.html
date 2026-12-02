@@ -185,6 +185,21 @@
   .ac-outils-w.fin::after{opacity:0}
 }
 @keyframes ac-nudge{50%{transform:translateX(5px)}}
+/* The story film: a pixel-art band under the hero. Autoplays muted on computers once in view; on phones it waits for a tap. */
+.ac-film{margin:0 0 40px}
+.ac-film .sec-h{margin-top:0}
+.ac-film-cadre{position:relative;border-radius:var(--r3);overflow:hidden;background:var(--nuit);box-shadow:6px 9px 0 var(--carton);aspect-ratio:16/9}
+.ac-video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;background:var(--nuit)}
+.ac-film-ctl{position:absolute;right:14px;bottom:14px;display:flex;gap:10px}
+.ac-film-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid #FFF8EC;background:rgba(15,61,39,.88);color:#FFF8EC;font:700 14.5px var(--sans);cursor:pointer}
+.ac-film-ctl button:focus-visible,.ac-film-play:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.ac-film-play{position:absolute;inset:0;margin:auto;width:112px;height:112px;border-radius:50%;border:4px solid #0F3D27;background:var(--citron);color:#0F3D27;font-size:40px;line-height:1;cursor:pointer;box-shadow:6px 8px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding-left:8px}
+.ac-film-play[hidden]{display:none}
+@container app (max-width:760px){
+  .ac-film-ctl{right:8px;bottom:8px;gap:6px}
+  .ac-film-ctl button{padding:0 12px;font-size:13.5px}
+  .ac-film-play{width:84px;height:84px;font-size:30px}
+}
 @media (prefers-reduced-motion:reduce){.ac-outil,.ac-outil .aller .i{transition:none}}
 </style>
 </head>
@@ -211,6 +226,21 @@
       <span class="legende main-hand">Jonathan, Barcelona</span>
       <svg class="fruit" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 20c-6-5-16-6-22 0s-8 18-4 28 12 22 20 22c4 0 5-2 6-2s2 2 6 2c8 0 16-12 20-22s2-22-4-28-16-5-22 0z" fill="#C42E57" stroke="#1F1A14" stroke-width="3"/><path d="M40 20c0-7 3-12 10-14" fill="none" stroke="#1F1A14" stroke-width="3" stroke-linecap="round"/><path d="M44 12c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><path d="M26 32c-3 4-4 9-3 14" fill="none" stroke="#FFF8EC" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
     </figure>
+  </section>
+
+  <section class="ac-film" aria-labelledby="film-t">
+    <div class="sec-h"><h2 class="h2" id="film-t">Watch my 50-second story</h2><span>Listen, build, teach: how I work, told as a little pixel-art quest.</span></div>
+    <div class="ac-film-cadre">
+      <video id="ac-video" class="ac-video" muted loop playsinline preload="none" poster="video/story-poster.jpg" width="960" height="540"
+        aria-label="Pixel-art film: three colleagues explain what slows them down, I build three tools with AI, teach the team, and the copy-paste monster leaves the office.">
+        <source src="video/story.mp4" type="video/mp4">
+      </video>
+      <button class="ac-film-play" type="button" id="ac-film-play" aria-label="Play the 50-second story" hidden>&#9654;</button>
+      <div class="ac-film-ctl">
+        <button type="button" id="ac-film-pause" aria-pressed="false" hidden>Pause</button>
+        <button type="button" id="ac-film-son" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
   </section>
 
   <div class="ac-chiffres" aria-label="Key figures">
@@ -421,6 +451,33 @@
   a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Hello Jonathan (from your portfolio)');
   a.querySelector('span').textContent = m;
  })();
+// The story film: muted autoplay on computers while it is on screen; on phones, slow links or reduced motion, the
+// poster stays and nothing is downloaded until a tap. Sound and pause are always one button away.
+(function(){ var v = document.getElementById('ac-video'); if (!v) return;
+  var play = document.getElementById('ac-film-play'), pause = document.getElementById('ac-film-pause'), son = document.getElementById('ac-film-son');
+  var c = navigator.connection || {}, calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var auto = !window.matchMedia('(max-width: 760px)').matches && !c.saveData && !/2g/.test(c.effectiveType || '') && !calme;
+  var parti = false;
+  // the big play button shows while paused, unless autoplay is about to take over
+  function etat(){ var p = v.paused; if (!p) parti = true;
+    play.hidden = !(p && (!auto || v.dataset.stop || v.dataset.bloque));
+    pause.hidden = !parti; pause.textContent = p ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', p ? 'true' : 'false');
+    son.textContent = v.muted ? 'Sound on' : 'Sound off'; son.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
+  function bloque(){ v.dataset.bloque = '1'; etat(); }
+  function lancer(){ delete v.dataset.stop; delete v.dataset.bloque; v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(bloque); }
+  play.addEventListener('click', lancer);
+  pause.addEventListener('click', function(){ if (v.paused) lancer(); else { v.pause(); v.dataset.stop = '1'; } });
+  son.addEventListener('click', function(){ v.muted = !v.muted; if (!v.muted && v.paused) lancer(); etat(); });
+  v.addEventListener('click', function(){ if (v.paused) lancer(); else { v.pause(); v.dataset.stop = '1'; } });
+  ['play', 'pause', 'volumechange'].forEach(function(e){ v.addEventListener(e, etat); });
+  if (auto && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.isIntersecting && !v.dataset.stop) { v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(bloque); }
+      else if (!e.isIntersecting && !v.paused) v.pause();
+    }); }, { threshold: 0.4 }).observe(v);
+  } else auto = false;
+  etat();
+})();
 </script>
 </body>
 </html>
