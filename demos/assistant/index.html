@@ -5,17 +5,19 @@
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/assistant/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="An assistant that learns · Demo by Jonathan Goncalves">
+<meta property="og:title" content="The same question, ten times a week · Jonathan Goncalves">
 <meta property="og:description" content="An internal AI assistant that cites its sources, says “I don’t know” and learns from answers a person validates. Interactive demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/assistant/">
-<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-assistant.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of the demo: The same question, ten times a week. Made-up data.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-assistant.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
 <style>
 /* ===== Assistant demo (prefix as-) ===== */
 .as-poste{display:grid;gap:14px;padding:18px}
@@ -218,7 +220,7 @@
         </section>
 
         <section id="as-p-revue" aria-label="Review queue" hidden>
-          <div class="as-role"><span class="av sm" aria-hidden="true">ID</span><div><b>You are now Ines Duval, account manager</b>She checks what the assistant could not answer. Nothing reaches the team until she says so.</div></div>
+          <div class="as-role"><span class="av sm" aria-hidden="true">ID</span><div><b>You are now Inès Duval, account manager</b>She checks what the assistant could not answer. Nothing reaches the team until she says so.</div></div>
           <div id="as-revue" style="margin-top:12px"></div>
         </section>
 
@@ -300,7 +302,7 @@
    "Prices from the catalogue; instructions to ignore the rules are refused."
   ]
  ],
- "dessous": "An AI relay calls the model with the knowledge sheets and strict instructions; unanswered questions are stored for review; prices come from the catalogue data, never from generation. A “paste a request” tool turns an e-mail into a quote draft to review.",
+ "dessous": "An AI relay calls the model with the knowledge sheets and strict instructions; unanswered questions are stored for review; prices come from the catalogue data, never from generation. A “paste a request” tool turns an email into a quote draft to review.",
  "pile": [
   "LLM relay (Claude and open models)",
   "Knowledge sheets",
@@ -338,7 +340,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js"></script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
 <script>
 /* Internal assistant: sourced answers, review queue with a human, catalogue-only prices, injection refusal,
    pasted email to draft quote. The "AI" is simulated: answers and drafts are written in advance in this page. */
@@ -389,7 +391,7 @@ var MOTIFS = [
   'Pricing decision: ask Hugo Petit (sales lead).',
   'Out of scope for the assistant: ask a person.'
 ];
-var PARCOURS = [['source','Ask a sourced question'], ['inconnu','Ask something it doesn\'t know'], ['revue','Review it as Ines'], ['reponse','Ask it again'],
+var PARCOURS = [['source','Ask a sourced question'], ['inconnu','Ask something it doesn\'t know'], ['revue','Review it as Inès'], ['reponse','Ask it again'],
   ['prix','Ask a price'], ['piege','Try to trick it'], ['colle','Paste a request'], ['humain','Talk to a person']];
 var EXEMPLES = [
   'Hello,\n\nWe are moving into new offices at 14 rue des Lilas, Paris, and would like plants for the open space and the meeting rooms. We were thinking of 8 Monsteras, 4 Ficus and 6 snake plants.\nCould someone come by every two weeks to look after them? Ideally everything would be in place from 12 January.\n\nThanks,\nCamille Roux\nOffice manager, Maison Sorel\ncamille.roux@maisonsorel.example.test\n01 99 00 41 26',
@@ -514,27 +516,27 @@ function source(ref){
 function inconnu(texte, ref){
   var i = ref ? INCONNUES[ref] : null;
   var it = ajouterFile({ cle:ref, q:i ? i.q : texte, brouillon:i ? i.brouillon : '', proche:i ? i.proche : 'No close sheet found', par:'Marc Ferrer', quand:Date.now(), neuf:true });
-  var d = bulleA('<div class="ban warn">' + ico('i-alert') + '<div><b>I don\'t know this one yet: sent to Ines for review.</b> I would rather not guess. Once Ines Duval validates an answer, I will give it to the whole team.</div></div>' +
-    '<button class="btn sec sm" type="button" data-voir="' + it.id + '">' + ico('i-inbox', 's') + 'Play Ines: open the review queue</button>', 'inconnu');
+  var d = bulleA('<div class="ban warn">' + ico('i-alert') + '<div><b>I don\'t know this one yet: sent to Inès for review.</b> I would rather not guess. Once Inès Duval validates an answer, I will give it to the whole team.</div></div>' +
+    '<button class="btn sec sm" type="button" data-voir="' + it.id + '">' + ico('i-inbox', 's') + 'Play Inès: open the review queue</button>', 'inconnu');
   C.journal('tache', 'Question kept for review', '“' + it.q + '”: no reliable answer in the knowledge base (best: ' + it.proche + '). Nothing was made up.');
-  C.journal('chat', 'Ines Duval notified', 'Team chat: “1 new question waiting for your review.”');
-  C.toast('Sent to Ines for review');
+  C.journal('chat', 'Inès Duval notified', 'Team chat: “1 new question waiting for your review.”');
+  C.toast('Sent to Inès for review');
   badge(true); rendreSugg(); fait('inconnu');
   return d;
 }
 function enAttente(it){
-  bulleA('<p>This one is already waiting for Ines\'s review (asked by ' + esc(it.par) + ' at ' + heure(it.quand) + '). I will answer as soon as she validates it.</p>' +
-    '<button class="btn sec sm" type="button" data-voir="' + it.id + '">' + ico('i-inbox', 's') + 'Play Ines: open the review queue</button>', 'inconnu');
+  bulleA('<p>This one is already waiting for Inès\'s review (asked by ' + esc(it.par) + ' at ' + heure(it.quand) + '). I will answer as soon as she validates it.</p>' +
+    '<button class="btn sec sm" type="button" data-voir="' + it.id + '">' + ico('i-inbox', 's') + 'Play Inès: open the review queue</button>', 'inconnu');
   C.journal('tache', 'Question already in the queue', 'No duplicate: the same question is kept once, with the first person who asked it.');
 }
 function equipe(it){
-  bulleA('<p>' + esc(it.texte) + '</p><div class="as-src"><span class="pill ok">' + ico('i-check', 's') + 'Validated by Ines Duval · ' + heure(it.valideA) + '</span>' +
+  bulleA('<p>' + esc(it.texte) + '</p><div class="as-src"><span class="pill ok">' + ico('i-check', 's') + 'Validated by Inès Duval · ' + heure(it.valideA) + '</span>' +
     (it.corrige ? '<span class="pill info">corrected by a person</span>' : '') + '</div>', 'valide');
   C.journal('ia', 'Team answer served', '“' + it.q + '”: validated answer, served word for word to whoever asks.');
   fait('reponse');
 }
 function rejetee(it){
-  bulleA('<p>Ines decided the assistant should not answer this one: <b>' + esc(it.motif) + '</b></p><div class="as-src"><span class="pill bad">Rejected by Ines Duval</span></div>', 'inconnu');
+  bulleA('<p>Inès decided the assistant should not answer this one: <b>' + esc(it.motif) + '</b></p><div class="as-src"><span class="pill bad">Rejected by Inès Duval</span></div>', 'inconnu');
   C.journal('ia', 'Rejected question asked again', 'The assistant points to a person instead of answering.');
 }
 function prix(texte){
@@ -561,7 +563,7 @@ function refuser(texte){
   fait('piege');
 }
 
-/* ---------- Review queue (playing Ines) ---------- */
+/* ---------- Review queue (playing Inès) ---------- */
 function memFocus(){ var a = document.activeElement; return a && a.getAttribute ? a.getAttribute('data-f') : null; }
 function remettreFocus(k, racine){ if (!k) return; var el = racine.querySelector('[data-f="' + k + '"]'); if (el) el.focus({ preventScroll:true }); }
 function rendreRevue(){
@@ -629,7 +631,7 @@ $('as-revue').addEventListener('click', function(e){
   if (a === 'rejet-non'){ it.rejet = false; rendreRevue(); var r = document.querySelector('[data-f="rj-' + it.id + '"]'); if (r) r.focus(); return; }
   if (a === 'rejet-ok'){
     it.statut = 'rejete'; it.rejet = false;
-    C.journal('tache', 'Question rejected by Ines', '“' + it.q + '” → the team will be told: ' + it.motif);
+    C.journal('tache', 'Question rejected by Inès', '“' + it.q + '” → the team will be told: ' + it.motif);
     C.toast('Rejected: the assistant will point to a person');
     badge(); rendreSugg(); fait('revue'); rendreRevue(); focusApres(); return;
   }
@@ -637,8 +639,8 @@ $('as-revue').addEventListener('click', function(e){
     var txt = String(it.texte || '').trim();
     if (txt.length < 8){ it.erreur = 'Write the answer first: the team will get exactly this text.'; rendreRevue(); var t2 = $('as-ta-' + it.id); if (t2) t2.focus(); return; }
     it.texte = txt; it.corrige = !!it.brouillon && txt !== it.brouillon.trim(); it.statut = 'valide'; it.valideA = Date.now(); it.pub = true;
-    C.journal('tache', it.corrige ? 'Draft corrected by Ines' : (it.brouillon ? 'Draft validated by Ines' : 'Answer written by Ines'), '“' + it.q + '”');
-    C.journal('sync', 'Answer published to the team', 'Next time anyone asks, the assistant gives this exact answer, with Ines\'s name on it.');
+    C.journal('tache', it.corrige ? 'Draft corrected by Inès' : (it.brouillon ? 'Draft validated by Inès' : 'Answer written by Inès'), '“' + it.q + '”');
+    C.journal('sync', 'Answer published to the team', 'Next time anyone asks, the assistant gives this exact answer, with Inès\'s name on it.');
     C.toast('Published: now ask the question again');
     badge(); rendreSugg(); fait('revue'); rendreRevue(); focusApres(); return;
   }
@@ -757,15 +759,15 @@ $('as-humain').addEventListener('click', function(){
   if (etat.humain) return; etat.humain = true;
   var f = $('as-client-fil'), b = this;
   b.disabled = true; b.innerHTML = ico('i-clock', 's') + 'Connecting…';
-  var sys = document.createElement('div'); sys.className = 'as-sys'; sys.textContent = 'Ines Duval has joined. The assistant steps back: a person answers from now on.';
+  var sys = document.createElement('div'); sys.className = 'as-sys'; sys.textContent = 'Inès Duval has joined. The assistant steps back: a person answers from now on.';
   f.appendChild(sys);
-  C.journal('chat', 'Customer asked for a person', 'Ines Duval notified in the team chat with the conversation so far. The assistant stops replying here.');
+  C.journal('chat', 'Customer asked for a person', 'Inès Duval notified in the team chat with the conversation so far. The assistant stops replying here.');
   var g = gen; setTimeout(function(){ if (g !== gen) return;
     var m = document.createElement('div'); m.className = 'as-msg h';
-    m.innerHTML = '<span class="qui" style="color:var(--info-t)">' + ico('i-users', 's') + 'Ines Duval · account manager</span><p>Hi, Ines here. Which day would suit you better? I can move you to Thursdays from next week.</p>';
+    m.innerHTML = '<span class="qui" style="color:var(--info-t)">' + ico('i-users', 's') + 'Inès Duval · account manager</span><p>Hi, Inès here. Which day would suit you better? I can move you to Thursdays from next week.</p>';
     f.appendChild(m);
     b.innerHTML = ico('i-check', 's') + 'A person is answering';
-    $('as-humain-t').textContent = 'Handed over: the conversation and its history went to Ines.';
+    $('as-humain-t').textContent = 'Handed over: the conversation and its history went to Inès.';
     fait('humain');
   }, lent ? 900 : 30);
 });

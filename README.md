@@ -11,14 +11,14 @@ I'm a salesperson who builds the tools my team uses every day. This repository i
 | **Quote signed online** | PDF ping-pong, signatures that drag on, a CRM never up to date | Customer journey, CRM automation, no duplicate deals |
 | **Prospecting desk** | Mornings spent building call lists, generic follow-ups | AI with guardrails, explainable scoring, sales workflow |
 | **Trade-show app** | Wi-Fi drops, lost business cards, leads reaching the CRM a week late | Offline-first app, data quality, human review |
-| **Sales dashboard** | Recurring revenue rebuilt by hand, CRM and invoicing never matching | Data reconciliation, business rules, dashboards |
+| **Sales dashboard** | Recurring revenue rebuilt by hand, CRM and billing never matching | Data reconciliation, business rules, dashboards |
 | **Living catalogue** | A PDF nobody reads, prices that depend on the delivery area | Front-end craft, animation, lead signals |
 | **One hub for the whole team** | Ten tools, the same number counted four ways | Product thinking, data consistency, change management |
 | **An assistant that learns** | Repeated questions, chatbots that invent answers | Applied AI, human in the loop, guardrails |
 | **From quote to customer account** | Details retyped after every signature, a supplier site with no API | Automation without an API, idempotency, no silent failure |
 | **How I work with AI agents** | Long AI chats that drift, agents that say "fixed" too soon | Agentic workflows, hooks, tests that fail first, audits |
 
-Each demo page has a **“Behind the scenes”** panel showing what the tool does in the background (CRM updates, team chat, tasks), and a **“The story”** section: pain points, why I built it, before / after, how, and the gains.
+Each demo page has a **“Behind the scenes”** panel showing what the tool does in the background (CRM updates, team chat, tasks), and a folded **“Full story, 2 min”** section: why I built it, how, and what it runs on.
 
 ## How I know it works
 The business rules of three demos live in small files that the pages **and** the tests load, so the tests check the code that actually runs:
@@ -57,4 +57,4 @@ demos/<name>/         One self-contained page per demo
 The company in the demos, **Atelier Lumen** (office plants), and all its customers, people and figures are fictional.
 
 ## Contact
-jgoncalves77280 (at) gmail.com · [LinkedIn](https://www.linkedin.com/in/jonathan-goncalves-736919170) — open to AI-related roles and freelance projects, based in Barcelona.
+jgoncalves77280 (at) gmail.com · [LinkedIn](https://www.linkedin.com/in/jonathan-goncalves-736919170) — open to AI enablement and RevOps roles, based in Barcelona.

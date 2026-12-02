@@ -1,0 +1,353 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Onboarding academy · Demo by Jonathan Goncalves</title>
+<meta name="description" content="A five-day onboarding path per role: short lessons, quizzes, objection handling and message templates whose figures come from the tools. Interactive demo on made-up data.">
+<link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/academy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
+<meta property="og:title" content="Learning on the job · Jonathan Goncalves">
+<meta property="og:description" content="A five-day onboarding path per role: short lessons, quizzes, objection handling and message templates whose figures come from the tools. Interactive demo on made-up data.">
+<meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/academy/">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-academy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of the demo: Learning on the job. Made-up data.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-academy.jpg">
+<meta name="author" content="Jonathan Goncalves">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
+<style>
+/* ===== Academy demo (prefix ay-) ===== */
+.ay-poste{display:grid;gap:16px;padding:18px}
+.ay-tete{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ay-tete .grow{flex:1 1 220px;min-width:0;line-height:1.25}
+.ay-tete .grow b{display:block;font:800 19px var(--serif);letter-spacing:-.02em}
+.ay-tete .grow span{font-size:var(--fs2);color:var(--t2)}
+.ay-roles{display:flex;width:100%}
+.ay-roles button{flex:1 1 auto;min-height:44px}
+.ay-prog{display:flex;align-items:center;gap:12px;font-size:var(--fs2);color:var(--t2)}
+.ay-prog .barre{flex:1;height:10px;border-radius:99px;background:var(--track);overflow:hidden}
+.ay-prog .barre i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .4s}
+.ay-jours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ay-jour{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;width:100%;min-height:86px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);cursor:pointer;font:inherit;color:inherit}
+.ay-jour:hover{border-color:var(--line-s)}
+.ay-jour:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.ay-jour .n{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);display:flex;align-items:center;gap:6px}
+.ay-jour .n .ok{display:none;width:18px;height:18px;border-radius:50%;background:var(--brand);color:var(--on-brand);place-items:center}
+.ay-jour .n .ok .i{width:11px;height:11px}
+.ay-jour b{font-size:14px;line-height:1.25}
+.ay-jour.fait{background:var(--ok-bg);border-color:var(--ok-bd)}
+.ay-jour.fait .n .ok{display:grid}
+.ay-jour.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.ay-g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.ay-bloc{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surf);display:flex;flex-direction:column;gap:10px;min-width:0}
+.ay-bloc h3{margin:0;font:800 18px/1.2 var(--serif);letter-spacing:-.01em}
+.ay-bloc .lbl{margin:0}
+.ay-lecon p{margin:0;color:var(--t2)}
+.ay-lecon ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.ay-q{display:grid;gap:8px}
+.ay-q p{margin:0;font-weight:700}
+.ay-opts{display:grid;gap:6px}
+.ay-opt{text-align:left;font:inherit;min-height:44px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surf);cursor:pointer;color:inherit}
+.ay-opt:hover{border-color:var(--line-s)}
+.ay-opt.bon{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-t);font-weight:700}
+.ay-opt.faux{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-t)}
+.ay-opt:disabled{cursor:default}
+.ay-corr{font-size:var(--fs2);border-radius:10px;padding:8px 12px}
+.ay-corr.bon{background:var(--ok-bg);color:var(--ok-t)}
+.ay-corr.faux{background:var(--warn-bg);color:var(--warn-t)}
+.ay-score{font-weight:800;color:var(--brand)}
+.ay-obj{perspective:900px}
+.ay-carte{position:relative;min-height:170px}
+.ay-face{position:absolute;inset:0;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;backface-visibility:hidden;transition:transform .5s}
+.ay-face.recto{background:var(--cta-soft);color:var(--cta-t)}
+.ay-face.verso{background:var(--ok-bg);color:var(--ok-t);transform:rotateY(180deg)}
+.ay-carte.tourne .recto{transform:rotateY(-180deg)}
+.ay-carte.tourne .verso{transform:rotateY(0)}
+.ay-face small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ay-face p{margin:0;font-size:16px;line-height:1.4;font-weight:600}
+.ay-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ay-modele{white-space:pre-wrap;font:15px/1.5 var(--sans);background:var(--surf-2);border-radius:10px;padding:12px 14px;margin:0}
+.ay-modele mark{background:var(--brand-soft);color:var(--brand-soft-t);border-radius:5px;padding:0 4px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.ay-face,.ay-prog .barre i{transition:none}}
+@container app (max-width:760px){
+  .ay-jours{grid-template-columns:1fr;gap:6px}
+  .ay-jour{min-height:48px;flex-direction:row;align-items:center;gap:10px}
+  .ay-g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-page="academy" data-racine="../../" data-titre="Onboarding academy" data-coulisses="colonne"
+  data-coulisses-aide="What the academy does in the background: progress, quiz results, figures read from the tools. The new hire only sees the lessons.">
+<main class="content">
+  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">A first week that <em>teaches</em>, not a pile of documents</h1>
+    <p class="lead">Atelier Lumen's onboarding academy gives every new hire a five-day path for their role: one short lesson a day, a quick quiz, the objections they will hear and the messages they will send, with figures read from the tools.</p></div></div>
+  <div class="pourquoi">
+    <div class="card"><b>The problem</b><p>New hires learned on the job, asked the same questions again and again, and hunted for the right answer in old emails.</p></div>
+    <div class="card"><b>What the tool does</b><p>A path per role over five days: lessons, quizzes with instant feedback, objection cards and message templates whose prices come from the catalogue.</p></div>
+    <div class="card"><b>What it shows</b><p>Teaching as part of the job: knowing each team's routine, turning it into short lessons, and checking what was understood.</p></div>
+  </div>
+  <div class="cols">
+    <div>
+      <section class="card ay-poste" id="ay-poste" data-tour aria-label="Academy demo">
+        <div class="ay-tete">
+          <span class="av" aria-hidden="true">LR</span>
+          <div class="grow"><b>Welcome, Nora</b><span>Atelier Lumen · new hire, first week</span></div>
+          <button class="btn ghost sm" id="ay-raz" type="button"><svg class="i s" aria-hidden="true"><use href="#i-refresh"/></svg>Start over</button>
+        </div>
+        <div class="seg ay-roles" role="group" aria-label="Role">
+          <button type="button" data-role="sales" class="on" aria-pressed="true">Sales</button>
+          <button type="button" data-role="am" aria-pressed="false">Account management</button>
+          <button type="button" data-role="care" aria-pressed="false">Customer care</button>
+        </div>
+        <div class="ay-prog"><span id="ay-prog-t">Day 3 of 5</span><span class="barre" aria-hidden="true"><i id="ay-prog-b"></i></span></div>
+        <ol class="ay-jours" id="ay-jours" aria-label="Five-day path"></ol>
+        <div class="ay-g2">
+          <div class="ay-bloc ay-lecon" aria-live="polite">
+            <span class="lbl" id="ay-lecon-n">Today's lesson</span>
+            <h3 id="ay-lecon-t"></h3>
+            <p id="ay-lecon-p"></p>
+            <ul id="ay-lecon-l"></ul>
+            <div class="ay-acts"><button class="btn primary" type="button" id="ay-fini"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>Lesson done</button></div>
+          </div>
+          <div class="ay-bloc">
+            <span class="lbl">Quick quiz · <span class="ay-score" id="ay-score">0 / 3</span></span>
+            <div id="ay-quiz" class="ay-q" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="ay-g2">
+          <div class="ay-bloc ay-obj">
+            <span class="lbl">Objection you will hear · <span id="ay-obj-n">1 / 3</span></span>
+            <div class="ay-carte" id="ay-carte">
+              <div class="ay-face recto"><small>The customer says</small><p id="ay-obj-q"></p></div>
+              <div class="ay-face verso" aria-hidden="true"><small>A good answer</small><p id="ay-obj-r"></p></div>
+            </div>
+            <div class="ay-acts"><button class="btn sec" type="button" id="ay-tourner">Show the answer</button><button class="btn ghost" type="button" id="ay-suiv">Next objection</button></div>
+          </div>
+          <div class="ay-bloc">
+            <span class="lbl">Message template</span>
+            <h3 id="ay-mod-t"></h3>
+            <pre class="ay-modele" id="ay-modele"></pre>
+            <div class="ay-acts"><button class="btn sec" type="button" id="ay-copier"><svg class="i s" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><span class="small t3" id="ay-copie-t">Highlighted figures come from the catalogue, never typed by hand.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="sticky" data-coulisses-ici></div>
+  </div>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "From learning on the job to a first week that teaches",
+ "douleurs": [
+  "New hires learned by watching, and each one learned something different.",
+  "The same questions came back to the same people every week.",
+  "The right answer to an objection lived in one person's head.",
+  "Prices in old templates were out of date."
+ ],
+ "pourquoi": "I kept answering the same questions for each new colleague. I wanted them to be autonomous in a week, with the answers written down once and checked.",
+ "avant": [
+  [
+   "Learning by shadowing whoever was free",
+   "A five-day path for each role"
+  ],
+  [
+   "Long documents nobody finished",
+   "One short lesson a day"
+  ],
+  [
+   "No way to know what was understood",
+   "A quick quiz with instant feedback"
+  ],
+  [
+   "Objections answered by improvising",
+   "Objection cards with a tested answer"
+  ],
+  [
+   "Templates with old prices",
+   "Templates whose figures come from the tools"
+  ]
+ ],
+ "comment": [
+  [
+   "Listened to each team",
+   "What a new person in sales, account management or customer care really needs in week one."
+  ],
+  [
+   "Wrote short lessons",
+   "One idea per lesson, with the three things to remember."
+  ],
+  [
+   "Added quizzes and objection cards",
+   "To check understanding, not to grade people."
+  ],
+  [
+   "Plugged the templates into the tools",
+   "Prices and plan names are read, never typed."
+  ]
+ ],
+ "dessous": "The academy is a module of the team hub: paths per role, progress saved per person, quizzes with explanations, and message templates that read their figures from the catalogue data.",
+ "pile": [
+  "Team hub module",
+  "Paths per role",
+  "Quizzes with feedback",
+  "Catalogue data in templates"
+ ],
+ "gains": [
+  [
+   "i-clock",
+   "Faster onboarding",
+   "A path to follow from day one, instead of waiting for someone to be free."
+  ],
+  [
+   "i-users",
+   "Fewer repeated questions",
+   "The answers are written once and reused by everyone."
+  ],
+  [
+   "i-check",
+   "Understanding checked",
+   "A quiz shows what to explain again."
+  ],
+  [
+   "i-lock",
+   "No outdated figures",
+   "Templates read prices from the catalogue."
+  ]
+ ],
+ "competences": [
+  "Training design",
+  "AI enablement",
+  "Knowledge management",
+  "Change management"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
+<script>
+(function(){
+'use strict';
+var C = window.Cadre;
+// Made-up company, made-up plants and prices: nothing here comes from a real business.
+var CATALOGUE = { balance:{ nom:'Balance plan', prix:225 }, care:{ nom:'care visit every two weeks', prix:40 } };
+var ROLES = {
+  sales: { nom:'Sales', jours:[
+    { t:'Welcome and the plant range', p:'Who our customers are, the three plans and what a care visit includes.', l:['Essential, Balance, Garden: who each plan is for','What happens during a care visit','Where to find a plant’s light needs'] },
+    { t:'Pricing a quote', p:'Prices come from the catalogue, discounts follow the rules, and the quote is built in the quote tool.', l:['Never type a price by hand','The commitment discount and when it applies','Sending the quote link instead of a PDF'] },
+    { t:'Handling objections', p:'Most objections are questions in disguise. Listen to the end, ask one question back, then answer with a fact.', l:['Listen, then ask “what makes you say that?”','Answer with one fact, not three','Offer a small next step'] },
+    { t:'Trade shows', p:'Capture every contact in the app, even with no network, and follow up within two days.', l:['One card per conversation','Hot, warm or cold: decide on the spot','Review before anything reaches the CRM'] },
+    { t:'Your first week of calls', p:'Your call queue is ranked for you. Prepare each call in two minutes with the account sheet.', l:['Read the last note before calling','One goal per call','Log the outcome right after'] } ],
+    quiz:[
+      { q:'A customer asks for a price over the phone. What do you do?', o:['Give your best estimate','Open the quote tool and send the link','Ask a colleague'], b:1, c:'Prices always come from the catalogue through the quote tool, so the customer and the CRM see the same figure.' },
+      { q:'When does the commitment discount apply?', o:['On any quote','On a 12-month commitment','When the customer insists'], b:1, c:'It rewards a 12-month commitment. Anything else needs a manager’s approval.' },
+      { q:'A contact from a trade show is “warm”. When do you follow up?', o:['Within two days','Next month','Only if they write first'], b:0, c:'Within two days, while the conversation is still fresh.' } ],
+    obj:[ ['It’s too expensive.','Ask what they compare it with. A plan includes the plants, the care visits and replacements: compare the whole service, not the price of a plant.'],
+          ['We already have plants.','Great. Who looks after them today? Offer a care visit for the plants they already have.'],
+          ['Send me an email.','Happily. To send the right thing, can I ask two quick questions about your office?'] ],
+    mod:{ t:'Follow-up after a call', txt:'Hello {name},\n\nThanks for your time today. As promised, here is your proposal for the [[Balance plan]]: [[€225 per month]], care visits included.\n\nYou can adjust it and sign online in two minutes.\n\nSpeak soon,\nLea' } },
+  am: { nom:'Account management', jours:[
+    { t:'Welcome and your portfolio', p:'Your accounts, their plans and their renewal dates, all in one screen.', l:['Who owns which account','Where renewal dates live','The weekly account review'] },
+    { t:'Reading a customer account', p:'Before any call, read the account sheet: plan, last visit, open requests, satisfaction.', l:['Three things to check before calling','Spotting an unhappy customer early','Notes the next person will need'] },
+    { t:'Upselling without pushing', p:'Upsell only what solves a need you heard: a new floor, more staff, a meeting room without light.', l:['Listen for change: moves, hires, new rooms','Suggest one option, not the whole catalogue','Let the customer adjust the quote'] },
+    { t:'Handling objections', p:'Existing customers object differently: budget reviews, a new decision-maker, a bad experience.', l:['Acknowledge the problem first','Bring a fact from the account history','Agree on a next step'] },
+    { t:'Renewal review', p:'Prepare renewals a month ahead, with what went well and what you will improve.', l:['One page per renewal','Start with the customer’s wins','Never surprise a customer with a price'] } ],
+    quiz:[
+      { q:'A customer is moving to a bigger office. What is the best first step?', o:['Send the full catalogue','Ask about the new space and its light','Offer a discount'], b:1, c:'Listen first: the new space decides which plants and how many.' },
+      { q:'When should a renewal be prepared?', o:['The week it expires','About a month ahead','After the customer asks'], b:1, c:'A month ahead leaves time to fix anything and avoid surprises.' },
+      { q:'A new decision-maker questions the contract. You…', o:['Defend the price','Start from what the team gained so far','Wait for them to call'], b:1, c:'Start from the results the team already sees, then answer the questions.' } ],
+    obj:[ ['We’re reviewing all our suppliers.','Of course. Can I send you a one-page summary of what your team got this year, so you have the facts for the review?'],
+          ['The plants on the 3rd floor look tired.','Thanks for telling me. I’ll book a care visit this week and replace what needs replacing, at no cost.'],
+          ['We need to cut the budget.','Let’s look at it together: we can keep the key spaces and adjust the rest, rather than stop everything.'] ],
+    mod:{ t:'Renewal reminder', txt:'Hello {name},\n\nYour [[Balance plan]] renews next month. Over the year, your team had [[26 care visits]] and every replaced plant was free.\n\nShall we review it together in 15 minutes?\n\nBest,\nLea' } },
+  care: { nom:'Customer care', jours:[
+    { t:'Welcome and the customer journey', p:'From signature to first delivery: who does what, and where a customer can get stuck.', l:['The five steps after a signature','Who to ask for each step','Where the customer sees their order'] },
+    { t:'Tracking an order', p:'Every order has a status. Find it in one search instead of asking three colleagues.', l:['Search by company or order number','What each status means','When to warn the customer first'] },
+    { t:'Care visits and replacements', p:'A plant that looks tired is replaced at the next visit. Book it and tell the customer when.', l:['Booking a visit','What counts as a replacement','Confirming the date to the customer'] },
+    { t:'Handling complaints', p:'Thank, acknowledge, fix, follow up. A complaint handled well often makes a loyal customer.', l:['Thank the customer for telling you','Give a date, not a promise','Check it was fixed'] },
+    { t:'Answering with templates', p:'Templates save time, but always read them once more and adjust the first line.', l:['Pick the right template','Personalise the first line','Figures come from the tools'] } ],
+    quiz:[
+      { q:'A customer asks where their order is. First step?', o:['Ask the logistics team in chat','Search the order status yourself','Tell them it’s on its way'], b:1, c:'One search gives the status; you only ask a colleague if something is blocked.' },
+      { q:'A plant arrived damaged. You…', o:['Apologise and wait','Book a replacement and give a date','Ask for photos first, then decide next week'], b:1, c:'Book the replacement and give a date the customer can count on.' },
+      { q:'Before sending a template, you always…', o:['Send it as is','Read it and adjust the first line','Add a discount'], b:1, c:'A quick read and a personal first line make the template feel human.' } ],
+    obj:[ ['Nobody told me about the delivery date.','You’re right, and I’m sorry. Your delivery is booked for Thursday morning; I’ll send you a reminder the day before.'],
+          ['The plant in reception is dying.','Thanks for letting us know. It will be replaced at the next visit, on Tuesday, at no cost.'],
+          ['I want to talk to someone, not a bot.','Of course, I’m a person and I’ll follow your request until it’s solved.'] ],
+    mod:{ t:'Replacement confirmed', txt:'Hello {name},\n\nThanks for your message. The plant will be replaced during your next [[care visit every two weeks]], at no cost.\n\nYou can follow it from your customer page.\n\nBest regards,\nLea' } }
+};
+var etat;
+function neuf(){ etat = { role:'sales', faits:{ sales:[0,1], am:[0,1], care:[0,1] }, jour:{ sales:2, am:2, care:2 }, obj:0, tourne:false, rep:{} }; }
+neuf();
+var $ = function(id){ return document.getElementById(id); };
+function rendre(){
+  var R = ROLES[etat.role], faits = etat.faits[etat.role], j = etat.jour[etat.role];
+  document.querySelectorAll('.ay-roles button').forEach(function(b){ var on = b.dataset.role === etat.role; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  var n = faits.length; $('ay-prog-t').textContent = n >= 5 ? 'Path complete' : 'Day ' + (n + 1) + ' of 5'; $('ay-prog-b').style.width = (n / 5 * 100) + '%';
+  $('ay-jours').innerHTML = R.jours.map(function(d, i){
+    return '<li><button type="button" class="ay-jour' + (faits.indexOf(i) >= 0 ? ' fait' : '') + (i === j ? ' on' : '') + '" data-j="' + i + '" aria-current="' + (i === j ? 'step' : 'false') + '">' +
+      '<span class="n">Day ' + (i + 1) + '<span class="ok">' + C.ico('i-check') + '</span></span><b>' + C.esc(d.t) + '</b></button></li>';
+  }).join('');
+  var d = R.jours[j];
+  $('ay-lecon-n').textContent = 'Day ' + (j + 1) + ' lesson'; $('ay-lecon-t').textContent = d.t; $('ay-lecon-p').textContent = d.p;
+  $('ay-lecon-l').innerHTML = d.l.map(function(x){ return '<li>' + C.esc(x) + '</li>'; }).join('');
+  var fini = faits.indexOf(j) >= 0; $('ay-fini').disabled = fini; $('ay-fini').lastChild.textContent = fini ? 'Lesson done' : 'Mark lesson as done';
+  quiz(); objection(); modele();
+}
+function quiz(){
+  var Q = ROLES[etat.role].quiz, rep = etat.rep[etat.role] || {}, bons = 0;
+  $('ay-quiz').innerHTML = Q.map(function(x, i){
+    var r = rep[i], fait = r !== undefined; if (fait && r === x.b) bons++;
+    return '<div class="ay-q"><p>' + (i + 1) + '. ' + C.esc(x.q) + '</p><div class="ay-opts">' + x.o.map(function(o, k){
+      var cls = fait ? (k === x.b ? ' bon' : (k === r ? ' faux' : '')) : '';
+      return '<button type="button" class="ay-opt' + cls + '" data-q="' + i + '" data-k="' + k + '"' + (fait ? ' disabled' : '') + '>' + C.esc(o) + '</button>';
+    }).join('') + '</div>' + (fait ? '<div class="ay-corr ' + (r === x.b ? 'bon' : 'faux') + '">' + (r === x.b ? 'Right. ' : 'Not quite. ') + C.esc(x.c) + '</div>' : '') + '</div>';
+  }).join('');
+  $('ay-score').textContent = bons + ' / ' + Q.length;
+}
+function objection(){
+  var O = ROLES[etat.role].obj, o = O[etat.obj % O.length];
+  $('ay-obj-n').textContent = (etat.obj % O.length + 1) + ' / ' + O.length;
+  $('ay-obj-q').textContent = '“' + o[0] + '”'; $('ay-obj-r').textContent = o[1];
+  $('ay-carte').classList.toggle('tourne', etat.tourne);
+  $('ay-carte').querySelector('.recto').setAttribute('aria-hidden', etat.tourne); $('ay-carte').querySelector('.verso').setAttribute('aria-hidden', !etat.tourne);
+  $('ay-tourner').textContent = etat.tourne ? 'Show the objection' : 'Show the answer';
+}
+function modele(){
+  var M = ROLES[etat.role].mod;
+  $('ay-mod-t').textContent = M.t;
+  $('ay-modele').innerHTML = C.esc(M.txt).replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
+}
+function texteModele(){ return ROLES[etat.role].mod.txt.replace(/\[\[(.+?)\]\]/g, '$1'); }
+document.querySelector('.ay-roles').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return; etat.role = b.dataset.role; etat.obj = 0; etat.tourne = false; rendre();
+  C.journal('page', 'Path switched to ' + ROLES[etat.role].nom, 'Five days built for this role, with its own lessons, quiz and templates.');
+});
+$('ay-jours').addEventListener('click', function(e){ var b = e.target.closest('.ay-jour'); if (!b) return; etat.jour[etat.role] = +b.dataset.j; rendre(); });
+$('ay-fini').addEventListener('click', function(){
+  var f = etat.faits[etat.role], j = etat.jour[etat.role]; if (f.indexOf(j) < 0) f.push(j);
+  if (j < 4) etat.jour[etat.role] = j + 1;
+  rendre(); C.toast('Day ' + (j + 1) + ' done');
+  C.journal('sync', 'Progress saved: day ' + (j + 1) + ' done', 'The manager sees the path at a glance; no spreadsheet to update.');
+});
+$('ay-quiz').addEventListener('click', function(e){
+  var b = e.target.closest('.ay-opt'); if (!b || b.disabled) return;
+  var i = +b.dataset.q, k = +b.dataset.k, x = ROLES[etat.role].quiz[i];
+  (etat.rep[etat.role] = etat.rep[etat.role] || {})[i] = k; quiz();
+  C.journal(k === x.b ? 'sync' : 'garde', k === x.b ? 'Quiz: right answer' : 'Quiz: answer to review', k === x.b ? 'Counted in the new hire’s progress.' : 'The lesson is suggested again tomorrow, with the explanation.');
+});
+$('ay-tourner').addEventListener('click', function(){ etat.tourne = !etat.tourne; objection(); });
+$('ay-suiv').addEventListener('click', function(){ etat.obj++; etat.tourne = false; objection(); });
+$('ay-copier').addEventListener('click', function(){
+  var t = texteModele(), aide = $('ay-copie-t');
+  function ok(){ aide.textContent = 'Copied. Read it once more and adjust the first line.'; C.toast('Template copied'); }
+  try { navigator.clipboard.writeText(t).then(ok, function(){ selection(); }); } catch(err){ selection(); }
+  function selection(){ var r = document.createRange(); r.selectNodeContents($('ay-modele')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); aide.textContent = 'Selected: press Ctrl+C to copy.'; }
+  C.journal('pdf', 'Template copied', 'Prices and plan names were read from the catalogue (' + CATALOGUE.balance.nom + ', €' + CATALOGUE.balance.prix + '), not typed.');
+});
+$('ay-raz').addEventListener('click', function(){ neuf(); rendre(); C.toast('Back to day 3'); });
+rendre();
+})();
+</script>
+</body></html>

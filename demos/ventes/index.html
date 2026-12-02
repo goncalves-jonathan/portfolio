@@ -1,21 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<title>Sales dashboard: CRM vs invoicing · Demo by Jonathan Goncalves</title><meta name="description" content="Recurring revenue reconciled between the CRM and invoicing, with every gap explained line by line. Interactive demo on made-up data.">
+<title>Sales dashboard: CRM vs billing · Demo by Jonathan Goncalves</title><meta name="description" content="Recurring revenue reconciled between the CRM and billing, with every gap explained line by line. Interactive demo on made-up data.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/ventes/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="Sales dashboard: CRM vs invoicing · Demo by Jonathan Goncalves">
-<meta property="og:description" content="Recurring revenue reconciled between the CRM and invoicing, with every gap explained line by line. Interactive demo on made-up data.">
+<meta property="og:title" content="The monthly recount · Jonathan Goncalves">
+<meta property="og:description" content="Recurring revenue reconciled between the CRM and billing, with every gap explained line by line. Interactive demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/ventes/">
-<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-ventes.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jonathan Goncalves, Sales and AI builder: five sales tools to try">
+<meta property="og:image:alt" content="Screenshot of the demo: The monthly recount. Made-up data.">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-ventes.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
 <style>
 /* Styles specific to the sales dashboard, all prefixed .ve- ; colours only through tokens. */
 .ve-filtres{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:12px 16px;margin-bottom:14px}
@@ -193,11 +195,11 @@
  "titre": "Sales figures everyone finally trusts",
  "douleurs": [
   "Monthly recurring revenue rebuilt by hand in a spreadsheet.",
-  "The CRM and the invoicing tool never gave the same total.",
+  "The CRM and the billing tool never gave the same total.",
   "Nobody could explain the gap, so nobody trusted the number.",
   "Multi-site customers and parent companies counted twice, or not at all."
  ],
- "pourquoi": "Two sources, two totals: every meeting started with “which figure is right?”. I wanted one screen that shows the truth and explains every gap.",
+ "pourquoi": "Two sources, two totals, and a recount every month. I wanted one screen that shows the truth and explains every gap.",
  "avant": [
   [
    "A spreadsheet rebuilt every month",
@@ -234,10 +236,10 @@
    "Until the new figures matched the spreadsheet, or proved it wrong."
   ]
  ],
- "dessous": "Data pulled from the CRM and the invoicing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so they always agree.",
+ "dessous": "Data pulled from the CRM and the billing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so they always agree.",
  "pile": [
   "CRM API",
-  "ERP / invoicing data",
+  "ERP / billing data",
   "Data matching",
   "Business rules",
   "Dashboard design",
@@ -252,7 +254,7 @@
   [
    "i-check",
    "Figures you can trust",
-   "CRM and invoicing reconciled, gaps explained."
+   "CRM and billing reconciled, gaps explained."
   ],
   [
    "i-alert",
@@ -273,7 +275,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js"></script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
 <script>
 (function(){
 'use strict';

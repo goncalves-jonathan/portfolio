@@ -5,18 +5,20 @@
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/salon/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="Offline trade-show lead capture · Demo by Jonathan Goncalves">
+<meta property="og:title" content="The cards lost at the show · Jonathan Goncalves">
 <meta property="og:description" content="Capture trade-show leads even without network: nothing lost, no duplicates, nothing in the CRM without review. Interactive demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/salon/">
-<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-salon.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jonathan Goncalves, Sales and AI builder: five sales tools to try">
+<meta property="og:image:alt" content="Screenshot of the demo: The cards lost at the show. Made-up data.">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-salon.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
 <style>
 /* ===== Demo stage (outside the phone) ===== */
 .sa-regie{display:grid;gap:14px;margin-bottom:18px}
@@ -355,7 +357,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js"></script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
 <script src="logic.js"></script>
 <script>
 /* Trade-show app: offline capture, status queue, review before sending, send key based on the content. */
@@ -382,7 +384,7 @@ var CARTES = [
   { nom:'Nadia Okafor', societe:'Cabinet Ellipse', email:'nadia.okafor@ellipse.example.test', tel:'06 39 98 44 12', titre:'Office manager' },
   { nom:'Claire Martin', societe:'Verdane Conseil', email:'claire.martin@example.test', tel:'06 39 98 56 78', titre:'Workplace manager' },
   { nom:'Thomas Girard', societe:'Hôtel Les Tilleuls', email:'t.girard@tilleuls.example.test', tel:'01 99 00 27 35', titre:'Operations director' },
-  { nom:'Léa Fontaine', societe:'Coworking Canopée', email:'lea.fontaine@canopee.example.test', tel:'06 39 98 11 23', titre:'Founder' }
+  { nom:'Clara Fontaine', societe:'Coworking Canopée', email:'clara.fontaine@canopee.example.test', tel:'06 39 98 11 23', titre:'Founder' }
 ];
 
 var etat;
@@ -398,7 +400,7 @@ function initial(){
     { id:'f3', nom:'Sophie Lambert', societe:'Groupe Arcadie', email:'sophie.lambert@example', tel:'06 39 98 05 41', interets:['plantes','evenement'], temp:'chaud',
       note:'Client evening in June, 300 guests.', ctx:{ auteur:AUTEUR, quand:minutes(40), salon:'bd' }, statut:'echec', motif:'invalid email',
       motifLong:'The CRM rejected “sophie.lambert@example”: the end of the address is missing (.com, .fr…).' },
-    { id:'f4', nom:'Marta Puig', societe:'Taller Nord', email:'marta.puig@tallernord.example.test', tel:'+34 600 00 80 19', interets:['entretien'], temp:'froid',
+    { id:'f4', nom:'Marta Puig', societe:'Taller Nord', email:'marta.puig@tallernord.example.test', tel:'+34 000 00 80 19', interets:['entretien'], temp:'froid',
       note:'Current contract runs until September.', ctx:{ auteur:AUTEUR, quand:hier(), salon:'we' }, statut:'pret' }
   ];
   base.forEach(function(f){ f.cle = cle(f); });

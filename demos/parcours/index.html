@@ -9,19 +9,21 @@
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/parcours/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="From quote to customer account · Demo by Jonathan Goncalves">
+<meta property="og:title" content="Typed twice after every signature · Jonathan Goncalves">
 <meta property="og:description" content="Signature, CRM, customer record and an account on a site with no API, with nothing typed twice. Interactive demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/parcours/">
-<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-parcours.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of the demo: Typed twice after every signature. Made-up data.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-parcours.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css">
-<link rel="stylesheet" href="../../commun/vitrine.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f">
+<link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
 <style>
 /* Page prefix: pc- */
 .cols > div{min-width:0}
@@ -269,7 +271,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js"></script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
 <script>
 (function(){
 'use strict';
@@ -281,8 +283,8 @@ var ANNULE = { annule:true };
 /* ---------- Made-up data (Atelier Lumen universe) ---------- */
 var PLANS = {
   essentiel: { nom:'Essential', mois:119, pipe:'Small offices', suite:'Marc Ferrer keeps the account', tache:'Welcome call in two weeks', qui:'Marc Ferrer' },
-  equilibre: { nom:'Balance', mois:225, pipe:'Subscriptions', suite:'Handed over to Ines Duval, account manager', tache:'Book the installation visit', qui:'Ines Duval' },
-  jardin:    { nom:'Garden', mois:418, pipe:'Key accounts', suite:'Handed over to Ines Duval, Hugo Petit informed', tache:'Site survey, then installation', qui:'Ines Duval' }
+  equilibre: { nom:'Balance', mois:225, pipe:'Subscriptions', suite:'Handed over to Inès Duval, account manager', tache:'Book the installation visit', qui:'Inès Duval' },
+  jardin:    { nom:'Garden', mois:418, pipe:'Key accounts', suite:'Handed over to Inès Duval, Hugo Petit informed', tache:'Site survey, then installation', qui:'Inès Duval' }
 };
 var MARCHES = {
   fr: { nom:'France', code:'FR', rue:'12 rue des Lilas', cp:'75011', ville:'Paris', tva:'FR 00 000000142', hote:'partners.verdant-wholesale.example/fr' },
@@ -589,7 +591,7 @@ async function e5(){
   S.page = 'ok'; rendreNav();
   marquer(4, 'done'); rendreKpis();
   journal('sync', 'Step 5 · Supplier account ' + COMPTE + ' created', 'Key ' + k + ' marked done in the queue');
-  journal('chat', 'Ines Duval is told: Nova Studio can be delivered', 'Account ' + COMPTE + ' on the ' + m.nom + ' extranet');
+  journal('chat', 'Inès Duval is told: Nova Studio can be delivered', 'Account ' + COMPTE + ' on the ' + m.nom + ' extranet');
   return true;
 }
 var FONCTIONS = [e1, e2, e3, e4, e5];

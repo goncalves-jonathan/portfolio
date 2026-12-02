@@ -5,18 +5,20 @@
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/hub/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="One hub for the whole team · Demo by Jonathan Goncalves">
+<meta property="og:title" content="Ten tools, four different numbers · Jonathan Goncalves">
 <meta property="og:description" content="One sales hub instead of ten separate tools: a Today queue per person, a morning message, automatic quote verdicts and an honest usage count. Interactive demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/hub/">
-<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-hub.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jonathan Goncalves, Sales and AI builder: sales tools to try">
+<meta property="og:image:alt" content="Screenshot of the demo: Ten tools, four different numbers. Made-up data.">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-hub.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
 <style>
 /* ===== Before / after: ten tools, four counts, one count ===== */
 .hb-av{margin-bottom:18px;overflow:hidden}
@@ -276,7 +278,7 @@
   "Every morning started with working out what to do first.",
   "Usage was measured in page views, which said nothing about real work."
  ],
- "pourquoi": "Meetings kept starting with a debate about which screen was right. I wanted one place where each person opens the app and sees, in order, what to do today.",
+ "pourquoi": "Ten tools, four answers. I wanted one place where each person opens the app and sees, in order, what to do today.",
  "avant": [
   [
    "About ten tools and logins",
@@ -356,7 +358,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js"></script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
 <script>
 /* One hub for the whole team: role-based spaces, a Today queue sorted by reason to act, a morning message,
    automatic quote verdicts checked against the CRM, and a usage count that only counts real gestures. */
@@ -382,7 +384,7 @@ var ESPACES = [['today','Today','i-home'], ['prospect','Prospecting','i-target']
   ['adv','Sales admin & support','i-inbox'], ['pilotage','Steering','i-chart']];
 var GENS = {
   marc: { nom:'Marc Ferrer', prenom:'Marc', ini:'MF', role:'Sales rep', espaces:['today','prospect','clients'] },
-  ines: { nom:'Ines Duval', prenom:'Ines', ini:'ID', role:'Account manager', espaces:['today','clients','adv'] },
+  ines: { nom:'Inès Duval', prenom:'Inès', ini:'ID', role:'Account manager', espaces:['today','clients','adv'] },
   hugo: { nom:'Hugo Petit', prenom:'Hugo', ini:'HP', role:'Sales lead · admin', espaces:['today','prospect','clients','adv','pilotage'] }
 };
 // Cards: [reason, company, detail, action label, action icon, what gets done]
@@ -415,7 +417,7 @@ var FILES = {
   hugo: [
     ['renew','Renewals this month','Three contracts over ' + eur(1000) + ' a month renew in December.','Review the list','i-layers','List reviewed'],
     ['wait','Discount request from Marc','8% on Verdane Conseil, waiting for your approval.','Approve','i-check','Discount approved'],
-    ['risk','Pépinière Ondine','Quote with no active owner: Ines is on holiday until Monday.','Assign to Marc','i-users','Assigned to Marc'],
+    ['risk','Pépinière Ondine','Quote with no active owner: Inès is on holiday until Monday.','Assign to Marc','i-users','Assigned to Marc'],
     ['follow','Weekly forecast','To confirm by 17:00 today.','Confirm forecast','i-chart','Forecast confirmed'],
     ['risk','Groupe Arcadie','Largest open quote (' + eur(2400) + ' a month) expires on Friday.','Plan it with Marc','i-cal','Planned with Marc'],
     ['hot','Banque Rivage','400-desk company visited the pricing page 4 times.','Assign a rep','i-users','Rep assigned']
@@ -433,8 +435,8 @@ var QUOTES = [
   { id:'Q-2041', co:'Hôtel Les Tilleuls', own:'Marc', m:640,  v:'open' },
   { id:'Q-2038', co:'Verdane Conseil',    own:'Marc', m:1180, v:'open' },
   { id:'Q-2033', co:'Studio Orée',        own:'Marc', m:420,  v:'open' },
-  { id:'Q-2029', co:'Cabinet Nuance',     own:'Ines', m:530,  v:'open' },
-  { id:'Q-2017', co:'Atelier Bruma',      own:'Ines', m:890,  v:'won' },
+  { id:'Q-2029', co:'Cabinet Nuance',     own:'Inès', m:530,  v:'open' },
+  { id:'Q-2017', co:'Atelier Bruma',      own:'Inès', m:890,  v:'won' },
   { id:'Q-2009', co:'Pépinière Ondine',   own:'Hugo', m:760,  v:'quiet' }
 ];
 var VERDICTS = { open:['Open','info'], won:['Won','ok'], lost:['Lost','bad'], quiet:['Gone quiet','warn'] };
@@ -455,7 +457,7 @@ function initial(){
     gestes:[], quotes:QUOTES.map(function(q){ return { id:q.id, co:q.co, own:q.own, m:q.m, v:q.v }; }), synch:0, prochaine:Date.now() + 15 * 60000, derniere:null };
   Object.keys(FILES).forEach(function(k){ etat.files[k] = trier(FILES[k]); });
   etat.gestes = [
-    { t:'Ines · booked a replacement for Librairie Sillage', h:'08:52', ex:false },
+    { t:'Inès · booked a replacement for Librairie Sillage', h:'08:52', ex:false },
     { t:'AI agent · read 40 client files to prepare the morning message', h:'08:29', ex:true },
     { t:'Hugo · approved a discount', h:'08:14', ex:false }
   ];

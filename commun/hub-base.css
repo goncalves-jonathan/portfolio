@@ -1,15 +1,15 @@
 /* Design tokens and components (light theme), adapted to phones with @container app (the container is .cadre). */
 :root{
   /* Surfaces */
-  --page:#FAF6EF; --surf:#FFFFFF; --surf-2:#F6F1E8; --surf-3:#EFE8DC; --veil:rgba(23,21,15,.5);
+  --page:#F6E7CC; --surf:#FFF8EC; --surf-2:#FBEFD9; --surf-3:#E9CFA3; --veil:rgba(23,21,15,.5);
   /* Text */
-  --t1:#17150F; --t2:#57534A; --t3:#6B665C;
+  --t1:#1F1A14; --t2:#5A4632; --t3:#6A5440;
   /* Lines */
-  --line:#ECE8DF; --line-2:#F3F1EC; --line-s:#DCD6CA;
+  --line:#E9CFA3; --line-2:#F1DFC0; --line-s:#D9BC8C;
   /* Brand (green): solid surface + text on top of it (constant); brand text; soft surface */
   --brand:#1D6B45; --brand-h:#145536; --on-brand:#FFFFFF; --brand-t:#1D6B45; --brand-soft:#E3F1E6; --brand-soft-t:#145536; --brand-line:#B9D7C1;
   /* Primary action (orange): constant dark text on top of it */
-  --cta:#FF7A45; --cta-h:#F2662E; --on-cta:#17150F; --cta-soft:#FFF1E8; --cta-t:#B23A12;
+  --cta:#FF7A45; --cta-h:#F2662E; --on-cta:#17150F; --cta-soft:#FFE6D6; --cta-t:#B8400F;
   /* Categories */
   --fruit-bg:#FFE3D3; --fruit-bd:#F2A27E; --fruit-t:#6B3A20; --fruit-i:#D6461B;
   --snack-bg:#FFF0BF; --snack-bd:#E9B93A; --snack-t:#6B4800; --snack-i:#8A5E00;
@@ -17,18 +17,20 @@
   --sec-bg:#F4E9DA; --sec-t:#5E4320;
   --bois-bg:#E1F0F5; --bois-t:#1F4E5F;
   /* States */
-  --ok-bg:#EEF7F0; --ok-t:#145536; --ok-bd:#CFE0D3;
-  --warn-bg:#FFF6E2; --warn-t:#7A4F00; --warn-bd:#E9C77A;
-  --bad-bg:#FDEDE6; --bad-t:#9A2E0C; --bad-bd:#F1CDBF;
-  --info-bg:#EAF2FB; --info-t:#1F4A78; --info-bd:#C9DAEE;
+  --ok-bg:#DDF1E2; --ok-t:#145536; --ok-bd:#CFE0D3;
+  --warn-bg:#FFEFC2; --warn-t:#7A4A00; --warn-bd:#E9C77A;
+  --bad-bg:#FDE2DC; --bad-t:#A3221B; --bad-bd:#F1CDBF;
+  --info-bg:#E2EDFA; --info-t:#1F4A78; --info-bd:#C9DAEE;
   /* Navigation rail */
-  --rail:#FFFFFF; --rail-on:#17150F; --on-rail-on:#FFFFFF;
+  --rail:#FFF8EC; --rail-on:#0F3D27; --on-rail-on:#FFFFFF;
   /* Charts */
   --track:#EDE6DC; --shadow:0 18px 40px -28px rgba(23,21,15,.45);
   /* Type: six sizes */
   --serif:'Bricolage Grotesque',system-ui,sans-serif; --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --fs1:12px; --fs2:13.5px; --fs3:15px; --fs4:19px; --fs5:26px; --fs6:38px;
+  --fs1:12px; --fs2:14px; --fs3:15px; --fs4:19px; --fs5:26px; --fs6:38px;
   --r1:10px; --r2:16px; --r3:24px;
+  /* Cagette du matin */
+  --nuit:#0F3D27; --feuille:#3DAA67; --citron:#FFC83D; --framboise:#C42E57; --encre:#1F1A14; --carton:#E9CFA3;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
@@ -276,3 +278,6 @@ a.row:hover{background:var(--surf-2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* The switch is a touch target of at least 32 px. */
 .sw{min-height:32px}
+/* Skip link: first tab stop, visible only when focused. */
+.skip{position:absolute;left:12px;top:-80px;z-index:200;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:var(--nuit);color:#FFF8EC;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--carton)}
+.skip:focus{top:12px;outline:3px solid var(--cta);outline-offset:2px}

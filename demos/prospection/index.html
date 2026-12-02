@@ -5,18 +5,20 @@
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/prospection/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
-<meta property="og:title" content="AI prospecting desk · Demo by Jonathan Goncalves">
+<meta property="og:title" content="Who do I call today? · Jonathan Goncalves">
 <meta property="og:description" content="Who to call today and why: a call queue ranked by buying signals, with AI-drafted follow-ups reviewed by a human. Interactive demo on made-up data.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/prospection/">
-<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-prospection.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jonathan Goncalves, Sales and AI builder: five sales tools to try">
+<meta property="og:image:alt" content="Screenshot of the demo: Who do I call today?. Made-up data.">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goncalves-jonathan.github.io/portfolio/img/og-prospection.jpg">
 <meta name="author" content="Jonathan Goncalves">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css?v=20261202f"><link rel="stylesheet" href="../../commun/vitrine.css?v=20261202f">
 <style>
 /* ===== Prospecting workstation: page-specific styles, prefixed .pr- ===== */
 .pr-raz{align-self:flex-end}
@@ -237,7 +239,7 @@
   "Follow-up emails written from scratch, all sounding the same.",
   "Call outcomes not logged, so the next step was forgotten."
  ],
- "pourquoi": "I prospect myself. I wanted to open one screen in the morning and know who to call, why now, and what to say next, without spending an hour getting there.",
+ "pourquoi": "I prospect myself, so I know that morning routine. I wanted one screen that shows who to call, why now, and what to say next.",
  "avant": [
   [
    "A call list built by hand from several tools",
@@ -313,7 +315,7 @@
  ]
 }
 </script>
-<script src="../../commun/cadre.js"></script>
+<script src="../../commun/cadre.js?v=20261202f"></script>
 <script src="logic.js"></script>
 <script>
 (function(){
@@ -348,12 +350,12 @@ function base(){
     { id:'verbena', soc:'Maison Verbena', secteur:'Design agency', civ:'Ms', prenom:'Claire', nom:'Aubert', poste:'Managing Director', taille:85, ville:'Paris 11th', tel:'+33 1 99 00 18 37', sig:['tarifs','demenage','mail'],
       pourquoi:'She is comparing offers this week and moves in January: plants get chosen before the move, not after.',
       hist:[ { t:'mail', d:-6, x:'Intro email sent', s:'Opened twice, no reply' }, { t:'web', d:-2, x:'Website visit', s:'Pricing page, then the "Care" page' } ] },
-    { id:'nexo', soc:'Nexo Logística', secteur:'Logistics', civ:'Ms', prenom:'Laia', nom:'Puig', poste:'Facilities Manager', taille:220, ville:'Barcelona', tel:'+34 931 00 42 15', sig:['demenage','recrute','croissance'],
+    { id:'nexo', soc:'Nexo Logística', secteur:'Logistics', civ:'Ms', prenom:'Laia', nom:'Puig', poste:'Facilities Manager', taille:220, ville:'Barcelona', tel:'+34 000 00 42 15', sig:['demenage','recrute','croissance'],
       pourquoi:'New offices and an office manager to hire: plants will land on her desk in the coming weeks.', hist:[] },
     { id:'orbe', soc:'Orbe Energy', secteur:'Solar energy', civ:'Mr', prenom:'Thomas', nom:'Lefort', poste:'Chief Operating Officer', taille:120, ville:'Paris 2nd', tel:'+33 1 99 00 71 22', sig:['levee','recrute','croissance'],
       pourquoi:'The team is growing fast after the funding round; the offices are about to be redesigned.',
       hist:[ { t:'web', d:-9, x:'Website form filled in', s:'"We are thinking about greening our spaces"' } ] },
-    { id:'fabrica', soc:'Fábrica Norte', secteur:'Coworking space', civ:'Ms', prenom:'Marta', nom:'Soler', poste:'Head of Operations', taille:15, ville:'Barcelona', tel:'+34 932 00 66 08', sig:['ouverture','salon'],
+    { id:'fabrica', soc:'Fábrica Norte', secteur:'Coworking space', civ:'Ms', prenom:'Marta', nom:'Soler', poste:'Head of Operations', taille:15, ville:'Barcelona', tel:'+34 000 00 66 08', sig:['ouverture','salon'],
       pourquoi:'A second space opens in March: delivery has to be booked before the finishing works.', hist:[] },
     { id:'morel', soc:'Morel & Partners', secteur:'Law firm', civ:'Ms', prenom:'Sophie', nom:'Garnier', poste:'Partner', taille:60, ville:'Paris 8th', tel:'+33 1 99 00 39 64', sig:['rappel','mail'], relance:true,
       pourquoi:'She asked us to call back in December, once their year-end accounts are closed.',
