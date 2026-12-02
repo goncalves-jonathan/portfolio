@@ -183,12 +183,19 @@
   <section class="ac-contact rev" id="contact">
     <h2 class="h2">An AI role, or a tool your team is missing? Let's talk.</h2>
     <div class="ac-actions" style="margin-top:0">
-      <a class="btn sec" href="#"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span class="a-completer">[E-MAIL TO ADD]</span></a>
-      <a class="btn fantome" href="#"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn <span class="a-completer">[LINK TO ADD]</span></a>
+      <a class="btn sec" id="ac-mail" href="#contact" data-u="jgoncalves77280" data-d="gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span>Email me</span></a>
+      <a class="btn fantome" href="https://www.linkedin.com/in/jonathan-goncalves" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a>
     </div>
   </section>
   <p class="ac-pied">Every demo runs on made-up data. Nothing is collected.</p>
 </main>
 <script src="commun/cadre.js"></script>
+<script>
+// The address is assembled in the browser so that address-harvesting bots do not find it in the page source.
+(function(){ var a = document.getElementById('ac-mail'); if (!a) return;
+  var m = a.dataset.u + '@' + a.dataset.d;
+  a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Hello Jonathan (from your portfolio)');
+  a.querySelector('span').textContent = m; })();
+</script>
 </body>
 </html>
