@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>From quote to customer account · Demo by Jonathan Goncalves</title>
+<meta name="description" content="Signature, CRM, customer record and an account on a site with no API, with nothing typed twice. Interactive demo on made-up data.">
+<link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/parcours/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
+<meta property="og:title" content="From quote to customer account · Demo by Jonathan Goncalves">
+<meta property="og:description" content="Signature, CRM, customer record and an account on a site with no API, with nothing typed twice. Interactive demo on made-up data.">
+<meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/parcours/">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Jonathan Goncalves">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css">
+<link rel="stylesheet" href="../../commun/vitrine.css">
+<style>
+/* Page prefix: pc- */
+.cols > div{min-width:0}
+.pc-kpis{margin-bottom:14px}
+.pc-kpis .card{padding:12px 14px}
+.pc-kpis .kpi b{font-size:24px}
+.pc-kpis .pc-zero{background:var(--brand-soft);border-color:transparent}
+.pc-kpis .pc-zero b,.pc-kpis .pc-zero span{color:var(--brand-soft-t)}
+.pc-etapes{display:grid;gap:12px}
+.pc-e{background:var(--surf);border:1.5px solid var(--line);border-radius:var(--r3);padding:14px 16px;transition:border-color .3s,box-shadow .3s;min-width:0}
+.pc-e:focus{outline:none}
+.pc-e:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.pc-e.run{border-color:var(--cta);box-shadow:0 0 0 4px var(--cta-soft)}
+.pc-e.done{border-color:var(--brand-line)}
+.pc-e.sim{border-color:var(--warn-bd)}
+.pc-e.fail,.pc-e.blocked{border-color:var(--bad-bd);box-shadow:0 0 0 4px var(--bad-bg)}
+.pc-e-h{display:flex;align-items:center;gap:12px;min-width:0}
+.pc-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surf-2);color:var(--t2);font-weight:800;flex:none;transition:background .3s,color .3s}
+.pc-e.run .pc-num{background:var(--cta);color:var(--on-cta);animation:pc-bat 1s ease-in-out infinite}
+.pc-e.done .pc-num{background:var(--brand);color:var(--on-brand)}
+.pc-e.sim .pc-num{background:var(--warn-bg);color:var(--warn-t)}
+.pc-e.fail .pc-num,.pc-e.blocked .pc-num{background:var(--bad-t);color:var(--on-brand)}
+@keyframes pc-bat{50%{transform:scale(1.08)}}
+.pc-e-h .tt{flex:1;min-width:0}
+.pc-e-h .tt b{display:block;font-size:15.5px}
+.pc-e-h .tt span{display:block;font-size:var(--fs2);color:var(--t2)}
+.pc-e-b{margin:10px 0 0 46px;min-width:0}
+.pc-e-b:empty{display:none}
+.pc-e-b .chips{gap:6px}
+.pc-e-b .pill{white-space:normal}
+.pc-donne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:var(--fs2)}
+.pc-donne div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0;min-width:0}
+.pc-donne span{color:var(--t3);flex:none}
+.pc-donne b{text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-passe{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:var(--fs1);color:var(--brand-t);font-weight:700}
+.pc-cle{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--surf-2);border-radius:6px;padding:1px 6px;word-break:break-all}
+.pc-sig{display:block;width:160px;height:46px;margin-top:6px}
+.pc-sig path{fill:none;stroke:var(--brand-t);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:pc-trace 1.1s ease-out forwards}
+@keyframes pc-trace{to{stroke-dashoffset:0}}
+/* Fake browser */
+.pc-nav{border:1.5px solid var(--line-s);border-radius:var(--r2);overflow:hidden;background:var(--surf);margin-top:12px}
+.pc-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surf-2);border-bottom:1px solid var(--line);font-size:var(--fs1);color:var(--t3);min-width:0}
+.pc-bar .pts{display:flex;gap:5px;flex:none}
+.pc-bar .pts i{width:9px;height:9px;border-radius:50%;background:var(--line-s)}
+.pc-url{flex:1;min-width:0;background:var(--surf);border-radius:999px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-ext{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-soft-t);font-weight:700;white-space:nowrap;flex:none}
+.pc-ext.act{background:var(--brand);color:var(--on-brand)}
+.pc-ext.act .i{animation:pc-tourne 1.4s linear infinite}
+@keyframes pc-tourne{to{transform:rotate(360deg)}}
+.pc-page{position:relative;padding:16px;min-height:300px}
+.pc-site-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pc-logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--bois-t)}
+.pc-logo .ic{width:30px;height:30px;border-radius:9px;background:var(--bois-bg);display:grid;place-items:center}
+.pc-pop{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--surf);border:1.5px solid var(--brand-line);border-radius:12px;padding:6px 10px;font-size:12.5px;box-shadow:var(--shadow);min-width:0}
+.pc-pop .gauge{width:70px;height:6px}
+.pc-pop .gauge i{background:var(--brand);transition:width .2s}
+.pc-titre{font:800 var(--fs4)/1.2 var(--serif);letter-spacing:-.02em;margin:4px 0 2px}
+.pc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px}
+.pc-f{display:grid;gap:3px;min-width:0}
+.pc-f .lbl{font-size:12px}
+.pc-v{min-height:36px;border:1.5px solid var(--line-s);border-radius:10px;padding:7px 10px;background:var(--surf);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .2s,box-shadow .2s,background .3s}
+.pc-v.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.pc-v.on::after{content:"";display:inline-block;width:2px;height:1em;background:var(--t1);vertical-align:-2px;margin-left:1px;animation:pc-caret .8s steps(1) infinite}
+@keyframes pc-caret{50%{opacity:0}}
+.pc-v.ok{border-color:var(--brand-line);background:color-mix(in srgb,var(--brand-soft) 45%,var(--surf))}
+.pc-pied{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pc-faux{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;background:var(--bois-t);color:var(--on-brand)}
+.pc-faux.presse{animation:pc-presse .35s ease}
+@keyframes pc-presse{50%{transform:scale(.93)}}
+.pc-roue{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:pc-tourne .8s linear infinite;display:inline-block}
+.pc-attente{display:grid;place-items:center;text-align:center;gap:8px;min-height:200px;color:var(--t2)}
+.pc-attente .ic{width:48px;height:48px;border-radius:50%;background:var(--surf-2);display:grid;place-items:center;color:var(--t3)}
+.pc-flou{opacity:.45;filter:grayscale(.6);pointer-events:none}
+.pc-statut{margin-top:12px}
+.pc-statut .ban{flex-wrap:wrap}
+.pc-statut .ban > div{flex:1 1 220px;min-width:0}
+/* Queue */
+.pc-file .row{flex-wrap:wrap}
+.pc-file .row .grow span{white-space:normal}
+/* Side column */
+.pc-cote{display:flex;flex-direction:column;gap:14px}
+.pc-cote .coulisses{max-height:max(260px,calc(100vh - 600px))}
+.pc-ctl{display:grid;gap:12px}
+.pc-ctl .duo{display:flex;gap:8px}
+.pc-ctl .duo .btn{flex:1}
+.pc-cas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc-cas button{appearance:none;text-align:left;border:1.5px solid var(--line-s);background:var(--surf);border-radius:14px;padding:9px 11px;cursor:pointer;font:inherit;color:var(--t1);display:grid;gap:2px;min-height:44px;transition:border-color .2s,background .2s}
+.pc-cas button:hover{border-color:var(--t3)}
+.pc-cas button b{font-size:13.5px;display:flex;align-items:center;gap:6px}
+.pc-cas button span{font-size:12px;color:var(--t2);line-height:1.35}
+.pc-cas button[aria-pressed="true"]{background:var(--warn-bg);border-color:var(--warn-bd)}
+.pc-cas button:disabled{opacity:.55;cursor:not-allowed}
+.btn.pc-double{animation:pc-presse .18s ease 2}
+.pc-avant{font-size:var(--fs2);color:var(--t2);margin:0}
+@container app (max-width:760px){
+  .pc-cote{order:-1}
+  .pc-e-b{margin-left:0}
+  .pc-form,.pc-donne{grid-template-columns:1fr}
+  .pc-pop{margin-left:0;width:100%}
+  .pc-page{padding:12px}
+}
+@container app (max-width:420px){ .pc-cas button span{display:none} .pc-cas button b{font-size:13px} }
+@media (prefers-reduced-motion:reduce){ .pc-sig path{stroke-dashoffset:0} }
+</style>
+</head>
+<body data-page="parcours" data-racine="../../" data-titre="From quote to customer account" data-coulisses="colonne">
+<main class="content">
+  <div class="ecran-tete">
+    <div>
+      <span class="eyebrow">Demo</span>
+      <h1 class="h1">From quote to <em>customer account</em>, typed once</h1>
+      <p class="lead">Follow one signed quote through five systems. Nothing is typed twice, and the last step happens on a supplier site that has no API.</p>
+    </div>
+  </div>
+  <div class="pourquoi">
+    <div class="card rev"><b>The problem</b><p>After each signature, the same details were retyped into the CRM, the customer record and the supplier's extranet. That site has no API, so the account was created by hand about 85 times in a few months.</p></div>
+    <div class="card rev"><b>What the tool does</b><p>The signed form pre-fills everything downstream. A small serverless service keeps a queue, and a Chrome extension fills the supplier's form in the salesperson's own session, in France and in Spain.</p></div>
+    <div class="card rev"><b>What it shows</b><p>Automation you can trust: the target is checked before any write, a dry run, a key built from the content so a retry never makes a second account, and failures that stay visible.</p></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="grid g4 pc-kpis" aria-live="polite">
+        <div class="card kpi pc-zero"><span>Typed by hand</span><b class="num" id="k-main">0 fields</b></div>
+        <div class="card kpi"><span>Filled from the signed record</span><b class="num" id="k-rempli">0</b></div>
+        <div class="card kpi"><span>Supplier accounts created</span><b class="num" id="k-comptes">0</b></div>
+        <div class="card kpi"><span>Duplicates stopped</span><b class="num" id="k-doublons">0</b></div>
+      </div>
+      <div class="pc-etapes" id="etapes"></div>
+      <div class="card pc-file" style="margin-top:14px">
+        <div class="card-h"><h2 class="h3">Queue</h2><span class="small t2">Kept by the serverless service, read by the extension</span></div>
+        <div class="rows" id="file"></div>
+      </div>
+    </div>
+
+    <div class="sticky pc-cote">
+      <div class="card pc-ctl">
+        <div class="card-h" style="margin:0"><h2 class="h3">Run it</h2><span class="pill" id="p-etat">Ready</span></div>
+        <button class="btn primary lg block" id="lancer" type="button"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span>Run the chain</span></button>
+        <div class="duo">
+          <button class="btn sec" id="suivant" type="button"><svg class="i s" aria-hidden="true"><use href="#i-chevr"/></svg>Next step</button>
+          <button class="btn sec" id="reinit" type="button"><svg class="i s" aria-hidden="true"><use href="#i-refresh"/></svg>Reset</button>
+        </div>
+        <div class="fld"><span class="lbl" id="l-plan">Signed plan</span><div class="seg" role="group" aria-labelledby="l-plan" id="seg-plan"></div></div>
+        <div class="fld"><span class="lbl" id="l-marche">Market (extension language)</span><div class="seg" role="group" aria-labelledby="l-marche" id="seg-marche"></div></div>
+        <div class="fld"><span class="lbl" id="l-cas">Try to break it</span>
+          <div class="pc-cas" role="group" aria-labelledby="l-cas">
+            <button type="button" id="c-double"><b><svg class="i s" aria-hidden="true"><use href="#i-copy"/></svg>Double click</b><span>The same request sent twice</span></button>
+            <button type="button" id="c-coupure"><b><svg class="i s" aria-hidden="true"><use href="#i-alert"/></svg>Network drop</b><span>The supplier never answers</span></button>
+            <button type="button" id="c-mauvais"><b><svg class="i s" aria-hidden="true"><use href="#i-users"/></svg>Wrong customer</b><span>The link opens someone else</span></button>
+            <button type="button" id="c-dry" aria-pressed="false"><b><svg class="i s" aria-hidden="true"><use href="#i-eye"/></svg>Dry run</b><span>Everything simulated, nothing written</span></button>
+          </div>
+        </div>
+        <p class="pc-avant">Before the extension, this account was created by hand about 85 times in a few months.</p>
+      </div>
+      <div data-coulisses-ici></div>
+    </div>
+  </div>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "From signed quote to customer account, nothing typed twice",
+ "douleurs": [
+  "After a signature, the same customer details were typed again in several systems.",
+  "The customer account on the supplier's site was created by hand, about 85 times in a few months.",
+  "That site has no API, so it could not be automated the usual way.",
+  "A retry or a double click risked creating the same account twice."
+ ],
+ "pourquoi": "Every signed deal triggered the same copy-paste chore, and one slip could reach the wrong customer. I wanted the signature to start the whole chain on its own, safely.",
+ "avant": [
+  [
+   "Customer details typed again after signing",
+   "The signed form pre-fills every next step"
+  ],
+  [
+   "Account created by hand on a site with no API",
+   "A Chrome extension does it in the user's own session"
+  ],
+  [
+   "A generic link that could reach the wrong customer",
+   "The target is checked before anything is written"
+  ],
+  [
+   "A failed step lost in an inbox",
+   "A failure stays visible, with its reason and a replay button"
+  ],
+  [
+   "Double clicks creating duplicates",
+   "A content-based key: one deal, one account"
+  ]
+ ],
+ "comment": [
+  [
+   "Mapped the chain",
+   "Quote, signature, CRM, customer record, supplier account."
+  ],
+  [
+   "Removed the retyping",
+   "Each step reads the data from the one before."
+  ],
+  [
+   "Automated a site with no API",
+   "A queue on the server; the extension does the gesture."
+  ],
+  [
+   "Made it safe",
+   "Dry run, target check, idempotency keys, replayable queue."
+  ]
+ ],
+ "dessous": "Serverless functions hold a queue of accounts to create; a Chrome extension (French and Spanish) runs each one in the user's session on the supplier's site; every write is keyed on its content, so it can be replayed safely.",
+ "pile": [
+  "Chrome extension",
+  "Serverless queue",
+  "CRM API",
+  "Idempotency keys",
+  "Dry-run mode"
+ ],
+ "gains": [
+  [
+   "i-clock",
+   "No double entry",
+   "Customer details are typed once, at signature."
+  ],
+  [
+   "i-refresh",
+   "A chore automated",
+   "A manual task done about 85 times becomes a guided click."
+  ],
+  [
+   "i-lock",
+   "Safe writes",
+   "The target is checked before anything is written."
+  ],
+  [
+   "i-alert",
+   "No silent failure",
+   "A failed step stays visible until it is fixed."
+  ]
+ ],
+ "competences": [
+  "Process automation",
+  "Integration without an API",
+  "Reliability",
+  "Data quality"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var esc = Cadre.esc, eur = Cadre.eur, ico = Cadre.ico, journal = Cadre.journal;
+var reduit = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var ANNULE = { annule:true };
+
+/* ---------- Made-up data (Atelier Lumen universe) ---------- */
+var PLANS = {
+  essentiel: { nom:'Essential', mois:119, pipe:'Small offices', suite:'Marc Ferrer keeps the account', tache:'Welcome call in two weeks', qui:'Marc Ferrer' },
+  equilibre: { nom:'Balance', mois:225, pipe:'Subscriptions', suite:'Handed over to Ines Duval, account manager', tache:'Book the installation visit', qui:'Ines Duval' },
+  jardin:    { nom:'Garden', mois:418, pipe:'Key accounts', suite:'Handed over to Ines Duval, Hugo Petit informed', tache:'Site survey, then installation', qui:'Ines Duval' }
+};
+var MARCHES = {
+  fr: { nom:'France', code:'FR', rue:'12 rue des Lilas', cp:'75011', ville:'Paris', tva:'FR 00 000000142', hote:'partners.verdant-wholesale.example/fr' },
+  es: { nom:'Spain', code:'ES', rue:'Carrer de Provença 210', cp:'08036', ville:'Barcelona', tva:'ES B00000142', hote:'partners.verdant-wholesale.example/es' }
+};
+var ETAPES = [
+  { t:'Quote sent', s:'Q-2026-0142, adjusted by the customer online', i:'i-devis' },
+  { t:'Signed online', s:'Name, job title, signature and the signed plan', i:'i-pen' },
+  { t:'CRM updated from the signed plan', s:'Deal, pipeline, handover and task follow the plan', i:'i-chart' },
+  { t:'Customer record', s:'Pre-filled from the signed quote, nothing retyped', i:'i-building' },
+  { t:'Account on the supplier extranet', s:'A site with no API: the Chrome extension does the typing', i:'i-ext' }
+];
+var COMPTE = 'VW-48213';
+
+function donnees(){
+  var m = MARCHES[S.marche], p = PLANS[S.plan];
+  return [
+    ['Company name', 'Nova Studio'], ['Contact', 'Claire Martin'], ['Email', 'claire.martin@example.test'],
+    ['Phone', '01 99 00 42 17'], ['Street', m.rue], ['Postcode', m.cp], ['City', m.ville],
+    ['VAT number', m.tva], ['Delivery day', 'Tuesday'], ['Plan', p.nom + ', 12 months']
+  ];
+}
+/* Idempotency key: a hash of the CONTENT (never of the time), so the same record always gives the same key. */
+function fnv(s, graine){
+  var h = graine >>> 0;
+  for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+}
+function cle(){ var c = donnees().map(function(x){ return x[1]; }).join('|'); return 'k_' + fnv(c, 2166136261) + fnv(c, 2654435761).slice(0, 4); }
+
+/* ---------- State ---------- */
+var S = null;
+function neuf(){
+  var avant = S;
+  S = {
+    gen: avant ? avant.gen + 1 : 1,
+    plan: avant ? avant.plan : 'equilibre', marche: avant ? avant.marche : 'fr', dry: avant ? avant.dry : false,
+    pos: 0, st: ['wait','wait','wait','wait','wait'], occupe: false, cas: null, double: false, rejeu: false,
+    comptes: {}, compte: null, file: [], rempli: 0, ext: 0, doublons: 0, rejeux: 0, heureSig: '',
+    page: 'idle', valeurs: [], champ: -1, motif: ''
+  };
+}
+neuf();
+
+function pause(ms){
+  var g = S.gen;
+  return new Promise(function(ok, ko){
+    setTimeout(function(){ if (S.gen === g) ok(); else ko(ANNULE); }, reduit ? Math.min(ms, 80) : ms);
+  });
+}
+function heure(){ return new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }); }
+
+/* ---------- Rendering ---------- */
+var PILL = { wait:['', 'Waiting'], run:['info', 'Running'], done:['ok', 'Done'], sim:['warn', 'Simulated'], fail:['bad', 'Failed'], blocked:['bad', 'Blocked'] };
+
+function construireEtapes(){
+  $('etapes').innerHTML = ETAPES.map(function(e, i){
+    return '<section class="pc-e" id="e' + i + '" tabindex="-1" aria-labelledby="et' + i + '">' +
+      '<div class="pc-e-h"><span class="pc-num" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<div class="tt"><b id="et' + i + '">' + (i + 1) + '. ' + esc(e.t) + '</b><span>' + esc(e.s) + '</span></div>' +
+      '<span class="pill" id="ep' + i + '"></span></div>' +
+      '<div class="pc-e-b" id="eb' + i + '"></div>' +
+      (i === 4 ? '<div class="pc-statut" id="statut" aria-live="polite"></div>' +
+        '<div class="pc-nav"><div class="pc-bar"><span class="pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="pc-url" id="url"></span>' +
+        '<span class="pc-ext" id="ext">' + ico('i-leaf', 's') + '<span id="ext-t"></span></span></div><div class="pc-page" id="page"></div></div>' : '') +
+      '</section>';
+  }).join('');
+}
+
+function corps(i){
+  var st = S.st[i]; if (st === 'wait' || st === 'run') return '';
+  var p = PLANS[S.plan], m = MARCHES[S.marche], sim = st === 'sim';
+  var si = function(t){ return sim ? 'Would ' + t.charAt(0).toLowerCase() + t.slice(1) : t; };
+  if (i === 0) return '<div class="chips"><span class="pill">Nova Studio</span><span class="pill">' + esc(p.nom) + ' plan</span>' +
+    '<span class="pill brand">' + eur(p.mois) + ' a month, excl. VAT</span><span class="pill">12-month commitment</span></div>';
+  if (i === 1) return '<div class="small">' + (sim ? 'Signature simulated (dry run): ' : 'Signed by ') + '<b>Claire Martin</b>, Office manager, at ' + esc(S.heureSig) + '. Signed plan: <b>' + esc(p.nom) + '</b>.</div>' +
+    '<svg class="pc-sig" viewBox="0 0 160 46" aria-hidden="true"><path d="M6 32c10-20 18-24 20-12s-6 18 2 10 12-22 18-16-2 18 6 14 10-14 16-10 4 10 12 6 8-8 14-6 10 4 20-2 14-4 30-4"/></svg>' +
+    '<div class="pc-passe">' + ico('i-check', 's') + 'The signed form becomes the single source for the next steps</div>';
+  if (i === 2) return '<div class="pc-donne">' +
+    '<div><span>Deal stage</span><b>' + (sim ? 'Won (not saved)' : 'Won') + '</b></div>' +
+    '<div><span>Pipeline</span><b>' + esc(p.pipe) + '</b></div>' +
+    '<div><span>Monthly amount</span><b>' + eur(p.mois) + '</b></div>' +
+    '<div><span>Owner next</span><b>' + esc(p.qui) + '</b></div></div>' +
+    '<div class="pc-passe">' + ico('i-check', 's') + esc(si('Chosen from the signed plan, not from a dropdown someone has to remember')) + '</div>';
+  if (i === 3) return '<div class="pc-donne">' + donnees().map(function(d){ return '<div><span>' + esc(d[0]) + '</span><b title="' + esc(d[1]) + '">' + esc(d[1]) + '</b></div>'; }).join('') + '</div>' +
+    '<div class="pc-passe">' + ico('i-lock', 's') + '<span>Idempotency key <span class="pc-cle">' + cle() + '</span>, built from the content</span></div>';
+  if (i === 4){
+    if (st === 'done') return '<div class="chips"><span class="pill ok">' + ico('i-check', 's') + 'Account ' + COMPTE + '</span><span class="pill">' + esc(m.nom) + ' extranet</span><span class="pill">10 fields, 0 typed by hand</span></div>';
+    return '';
+  }
+  return '';
+}
+
+function rendreEtapes(){
+  for (var i = 0; i < 5; i++){
+    var el = $('e' + i), st = S.st[i], pl = PILL[st];
+    el.className = 'pc-e ' + st;
+    var pe = $('ep' + i); pe.className = 'pill ' + pl[0]; pe.textContent = pl[1];
+    var html = corps(i), b = $('eb' + i);
+    if (b.getAttribute('data-h') !== html){ b.innerHTML = html; b.setAttribute('data-h', html); }
+  }
+  rendreStatut();
+}
+
+function rendreStatut(){
+  var st = S.st[4], h = '';
+  if (st === 'fail') h = '<div class="ban bad">' + ico('i-alert') + '<div><b>Step 5 failed, and it stays here.</b> ' + esc(S.motif) + '</div>' +
+    '<button class="btn brand sm act" type="button" data-rejouer>' + ico('i-refresh', 's') + 'Replay</button></div>';
+  else if (st === 'blocked') h = '<div class="ban bad">' + ico('i-lock') + '<div><b>Stopped before writing.</b> ' + esc(S.motif) + '</div>' +
+    '<button class="btn brand sm act" type="button" data-rejouer>' + ico('i-refresh', 's') + 'Use the dedicated link and replay</button></div>';
+  else if (st === 'sim') h = '<div class="ban warn">' + ico('i-eye') + '<div><b>Dry run.</b> The form was filled to show what would happen, but “Create account” was never clicked. Nothing was written anywhere.</div></div>';
+  else if (st === 'done') h = '<div class="ban ok">' + ico('i-check') + '<div><b>Account ' + COMPTE + ' created for Nova Studio.</b> The account manager can order the first delivery today.</div></div>';
+  var z = $('statut');
+  if (z.getAttribute('data-h') !== h){ z.innerHTML = h; z.setAttribute('data-h', h); }
+}
+
+function rendreNav(){
+  var m = MARCHES[S.marche], url = m.hote + '/home';
+  if (S.page === 'form' || S.page === 'envoi' || S.page === 'echec' || S.page === 'dry') url = m.hote + '/customers/new';
+  if (S.page === 'mauvais') url = m.hote + '/customers/VW-31077';
+  if (S.page === 'ok') url = m.hote + '/customers/' + COMPTE;
+  $('url').textContent = 'https://' + url;
+  $('ext-t').textContent = 'Lumen Sync · ' + m.code;
+  $('ext').classList.toggle('act', S.st[4] === 'run');
+  var tete = '<div class="pc-site-h"><span class="pc-logo"><span class="ic">' + ico('i-truck', 's') + '</span>Verdant Wholesale</span>' +
+    '<span class="pill">Signed in as Marc Ferrer</span>' +
+    (S.page === 'form' ? '<span class="pc-pop">' + ico('i-leaf', 's') + '<span id="pop-t">Lumen Sync filling 0/10</span><span class="gauge"><i id="pop-g" style="width:0%"></i></span></span>' : '') + '</div>';
+  var h;
+  if (S.page === 'idle'){
+    h = tete + '<div class="pc-attente"><span class="ic">' + ico('i-inbox', 'l') + '</span><b>Partner extranet, no API</b>' +
+      '<span class="small">The extension waits for an item from the queue, then works in this page with your own session, like a person would.</span></div>';
+  } else if (S.page === 'mauvais'){
+    h = tete + '<div class="pc-titre">Customer VW-31077 · Bright Dental</div><p class="small t2" style="margin:0">Existing account, opened from a generic link that reused the last customer viewed.</p>' +
+      '<div class="pc-form pc-flou">' + [['Company name','Bright Dental'],['Street','4 avenue des Tilleuls'],['City','Lyon'],['Contact','Paul Renard']].map(function(f){
+        return '<div class="pc-f"><span class="lbl">' + esc(f[0]) + '</span><div class="pc-v">' + esc(f[1]) + '</div></div>'; }).join('') + '</div>';
+  } else {
+    var d = donnees(), fini = S.page === 'ok';
+    h = tete + '<div class="pc-titre">' + (fini ? 'Customer ' + COMPTE + ' · Nova Studio' : 'New customer account') + '</div>' +
+      '<div class="pc-form">' + d.map(function(f, i){
+        var v = S.valeurs[i] || '', cls = 'pc-v' + (i === S.champ ? ' on' : (v === f[1] ? ' ok' : ''));
+        return '<div class="pc-f"><span class="lbl">' + esc(f[0]) + '</span><div class="' + cls + '" id="v' + i + '">' + esc(v) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="pc-pied">' + (fini ? '<span class="pill ok">' + ico('i-check', 's') + 'Saved by the supplier</span>' :
+        '<span class="pc-faux' + (S.page === 'envoi' ? ' presse' : '') + '" id="faux">' + (S.page === 'envoi' ? '<span class="pc-roue" aria-hidden="true"></span>Sending' : 'Create account') + '</span>' +
+        (S.page === 'dry' ? '<span class="pill warn">Not clicked: dry run</span>' : '') +
+        (S.page === 'echec' ? '<span class="pill bad">No answer from the supplier</span>' : '')) + '</div>';
+  }
+  $('page').innerHTML = h;
+}
+
+function rendreFile(){
+  if (!S.file.length){ $('file').innerHTML = '<div class="row"><div class="grow"><span>Empty. An item appears once the customer record exists.</span></div></div>'; return; }
+  var ETAT = { attente:['', 'Waiting'], cours:['info', 'Running'], fait:['ok', 'Done'], simule:['warn', 'Simulated'], echec:['bad', 'Failed'], bloque:['bad', 'Blocked'] };
+  $('file').innerHTML = S.file.map(function(it){
+    var e = ETAT[it.etat];
+    return '<div class="row"><span class="av sm n">' + ico('i-layers', 's') + '</span><div class="grow"><b>Create supplier account · Nova Studio</b>' +
+      '<span>Key <span class="pc-cle">' + esc(it.cle) + '</span> · attempt ' + it.tentative + (it.motif ? ' · ' + esc(it.motif) : '') + '</span></div>' +
+      '<span class="pill ' + e[0] + '">' + e[1] + '</span>' +
+      ((it.etat === 'echec' || it.etat === 'bloque') ? '<button class="btn sec sm" type="button" data-rejouer>' + ico('i-refresh', 's') + 'Replay</button>' : '') + '</div>';
+  }).join('');
+}
+
+function rendreKpis(){
+  $('k-rempli').textContent = S.rempli + S.ext;
+  $('k-comptes').textContent = Object.keys(S.comptes).length;
+  $('k-doublons').textContent = S.doublons;
+}
+
+function bloque(){ return S.st[4] === 'fail' || S.st[4] === 'blocked'; }
+function majBoutons(){
+  var fini = S.pos >= 5;
+  $('lancer').disabled = S.occupe || bloque();
+  $('lancer').querySelector('span').textContent = fini ? 'Run it again' : (S.pos > 0 ? 'Run the rest' : 'Run the chain');
+  $('suivant').disabled = S.occupe || fini || bloque();
+  ['c-double', 'c-coupure', 'c-mauvais', 'c-dry'].forEach(function(id){ $(id).disabled = S.occupe; });
+  $('c-dry').setAttribute('aria-pressed', S.dry ? 'true' : 'false');
+  document.querySelectorAll('#seg-plan button, #seg-marche button').forEach(function(bt){
+    var on = bt.getAttribute('data-plan') === S.plan || bt.getAttribute('data-marche') === S.marche;
+    bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', on ? 'true' : 'false'); bt.disabled = S.occupe;
+  });
+  var p = $('p-etat');
+  if (S.occupe){ p.className = 'pill info'; p.textContent = S.dry ? 'Dry run…' : 'Running…'; }
+  else if (bloque()){ p.className = 'pill bad'; p.textContent = S.st[4] === 'fail' ? 'Failed, replay below' : 'Blocked, replay below'; }
+  else if (fini){ p.className = S.dry ? 'pill warn' : 'pill ok'; p.textContent = S.dry ? 'Dry run done' : 'Account created'; }
+  else { p.className = 'pill'; p.textContent = S.pos ? 'Step ' + S.pos + ' of 5 done' : (S.dry ? 'Ready, dry run' : 'Ready'); }
+}
+
+function tout(){ rendreEtapes(); rendreNav(); rendreFile(); rendreKpis(); majBoutons(); }
+function marquer(i, st){ S.st[i] = st; rendreEtapes(); majBoutons(); }
+
+/* ---------- The five steps ---------- */
+async function e1(){
+  marquer(0, 'run'); await pause(650);
+  marquer(0, S.dry ? 'sim' : 'done');
+  var p = PLANS[S.plan];
+  journal('page', 'Step 1 · Quote Q-2026-0142 ready', 'Nova Studio, ' + p.nom + ' plan, ' + eur(p.mois) + ' a month');
+  return true;
+}
+async function e2(){
+  marquer(1, 'run'); await pause(800);
+  S.heureSig = heure();
+  marquer(1, S.dry ? 'sim' : 'done');
+  journal('page', S.dry ? 'Step 2 · Signature simulated (dry run)' : 'Step 2 · Signed online by Claire Martin', 'Signed plan: ' + PLANS[S.plan].nom + '. This form now feeds every next step.');
+  return true;
+}
+async function e3(){
+  var p = PLANS[S.plan], k = cle();
+  marquer(2, 'run'); await pause(500);
+  if (S.double){
+    S.doublons++; rendreKpis();
+    journal('garde', 'Second CRM update ignored', 'Same key ' + k + ': the deal is moved to Won once, not twice');
+  }
+  await pause(450);
+  S.rempli += 4; rendreKpis();
+  marquer(2, S.dry ? 'sim' : 'done');
+  journal('crm', (S.dry ? 'Step 3 · Would move the deal to Won' : 'Step 3 · Deal won in the ' + p.pipe + ' pipeline'),
+    'Chosen from the signed plan (' + p.nom + ', ' + eur(p.mois) + ' a month). ' + p.suite + (S.dry ? '. Nothing saved.' : '.'));
+  if (!S.dry) journal('tache', 'Task for ' + p.qui + ': ' + p.tache, 'Created from the plan, due in 3 working days');
+  return true;
+}
+async function e4(){
+  marquer(3, 'run'); await pause(700);
+  S.rempli += 10; rendreKpis();
+  marquer(3, S.dry ? 'sim' : 'done');
+  journal('sync', S.dry ? 'Step 4 · Customer record prepared, not saved' : 'Step 4 · Customer record pre-filled from the signed quote',
+    '10 fields, 0 typed by hand. Idempotency key ' + cle() + ', computed from the content, not the time.');
+  return true;
+}
+async function taper(i, v){
+  S.champ = i; S.valeurs[i] = '';
+  var el = $('v' + i);
+  if (el){ el.className = 'pc-v on'; el.textContent = ''; }
+  if (reduit){ S.valeurs[i] = v; if (el) el.textContent = v; await pause(40); }
+  else {
+    for (var c = 0; c < v.length; c += 2){
+      S.valeurs[i] = v.slice(0, c + 2);
+      if (el) el.textContent = S.valeurs[i];
+      await pause(26);
+    }
+  }
+  if (el) el.className = 'pc-v ok';
+  S.champ = -1; S.ext = i + 1; rendreKpis();
+  var t = $('pop-t'), g = $('pop-g');
+  if (t) t.textContent = 'Lumen Sync filling ' + (i + 1) + '/10';
+  if (g) g.style.width = ((i + 1) * 10) + '%';
+}
+async function e5(){
+  var rejeu = S.rejeu; S.rejeu = false;
+  var k = cle(), m = MARCHES[S.marche];
+  marquer(4, 'run'); rendreNav();
+  var it = S.file[0];
+  if (!it){
+    it = { cle:k, tentative:0, etat:'attente', motif:'' }; S.file.push(it); rendreFile();
+    journal('sync', 'Queued for the extension', 'Item ' + k + ' added by the serverless service');
+    await pause(400);
+  }
+  if (S.double && !rejeu){
+    S.doublons++; rendreKpis();
+    journal('garde', 'Second queue item refused', 'Same key ' + k + ' is already in the queue: one account at most');
+  }
+  it.tentative++; it.etat = 'cours'; it.motif = ''; rendreFile();
+  if (rejeu) journal('sync', 'Replay of item ' + k, 'Attempt ' + it.tentative + ', same key, same content');
+  // Safeguard 1: the content key has already been processed, so nothing is written again.
+  if (S.comptes[k]){
+    it.etat = 'fait'; marquer(4, 'done'); S.page = 'ok'; rendreNav(); rendreFile();
+    journal('garde', 'Already done for this key', 'Account ' + S.comptes[k] + ' returned, nothing written twice');
+    return true;
+  }
+  await pause(500);
+  var mauvais = S.cas === 'mauvais' && !rejeu;
+  S.page = mauvais ? 'mauvais' : 'form'; S.valeurs = []; rendreNav();
+  journal('sync', 'Extension picked up item ' + k, 'In Marc\'s own browser session, on the ' + m.nom + ' extranet');
+  await pause(800);
+  // Safeguard 2: the page must be the expected target before anything is typed.
+  if (mauvais){
+    S.motif = 'The page belongs to Bright Dental (VW-31077), the item is for Nova Studio. Nothing was typed or saved.';
+    it.etat = 'bloque'; it.motif = 'wrong target, nothing written';
+    marquer(4, 'blocked'); rendreFile();
+    journal('garde', 'Write blocked: wrong customer', 'Expected a blank form for Nova Studio, found Bright Dental. A generic link is never trusted.');
+    return false;
+  }
+  journal('garde', 'Target checked before writing', 'Blank new-customer form, ' + m.nom + ' extranet, no other customer on the page');
+  var d = donnees(); S.ext = 0;
+  for (var i = 0; i < d.length; i++) await taper(i, d[i][1]);
+  if (S.dry){
+    S.page = 'dry'; rendreNav();
+    it.etat = 'simule'; it.motif = 'dry run, nothing sent'; rendreFile();
+    marquer(4, 'sim');
+    journal('sync', 'Dry run: form filled, not submitted', '10 fields checked against the record. No account created.');
+    return true;
+  }
+  S.page = 'envoi'; rendreNav();
+  await pause(1000);
+  if (S.cas === 'coupure' && it.tentative === 1){
+    S.motif = 'The network dropped before the supplier confirmed. Checked afterwards: no account exists, so a replay is safe.';
+    S.page = 'echec'; rendreNav();
+    it.etat = 'echec'; it.motif = 'network dropped, no answer';
+    marquer(4, 'fail'); rendreFile();
+    journal('garde', 'Step 5 failed, kept in the queue', 'No silent failure: the item stays visible with its reason until it is replayed');
+    return false;
+  }
+  S.comptes[k] = COMPTE; S.compte = COMPTE;
+  it.etat = 'fait'; rendreFile();
+  S.page = 'ok'; rendreNav();
+  marquer(4, 'done'); rendreKpis();
+  journal('sync', 'Step 5 · Supplier account ' + COMPTE + ' created', 'Key ' + k + ' marked done in the queue');
+  journal('chat', 'Ines Duval is told: Nova Studio can be delivered', 'Account ' + COMPTE + ' on the ' + m.nom + ' extranet');
+  return true;
+}
+var FONCTIONS = [e1, e2, e3, e4, e5];
+
+async function derouler(auto){
+  if (S.occupe) return;
+  var moi = S; S.occupe = true; majBoutons();
+  try {
+    while (S.pos < 5){
+      if (auto && S.pos === 4 && !reduit){ var e = $('e4'); if (e && e.getBoundingClientRect().top > window.innerHeight - 120) e.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      var ok = await FONCTIONS[S.pos]();
+      if (!ok) break;
+      S.pos++;
+      if (!auto) break;
+      if (S.pos < 5) await pause(250);
+    }
+    if (S.pos >= 5) Cadre.toast(S.dry ? 'Dry run complete: nothing was written' : 'Chain complete: 0 fields typed by hand');
+  } catch (err){
+    if (err !== ANNULE) throw err;
+  } finally {
+    if (S === moi){ S.occupe = false; majBoutons(); }
+  }
+}
+
+/* ---------- Controls ---------- */
+function reinit(){ neuf(); tout(); }
+
+$('lancer').addEventListener('click', function(){
+  if (S.pos >= 5) reinit();
+  derouler(true);
+});
+$('suivant').addEventListener('click', function(){ derouler(false); });
+$('reinit').addEventListener('click', function(){ reinit(); Cadre.toast('Demo reset'); });
+
+$('c-double').addEventListener('click', function(){
+  var b = $('lancer'); b.classList.remove('pc-double'); void b.offsetWidth; b.classList.add('pc-double');
+  if (S.pos >= 5 && S.compte && !S.dry){
+    // The chain is already done: two more identical requests arrive.
+    var k = cle(); S.doublons += 2; rendreKpis();
+    journal('garde', 'Two identical requests after completion', 'Key ' + k + ' already done: account ' + S.compte + ' returned twice, no second account');
+    Cadre.toast('Same key, same account: still 1 account');
+    return;
+  }
+  reinit(); S.double = true;
+  journal('page', '“Run the chain” clicked twice', 'Both requests carry the same content, so the same key');
+  derouler(true);
+});
+$('c-coupure').addEventListener('click', function(){
+  reinit(); S.cas = 'coupure';
+  journal('hors', 'Network drop armed', 'The supplier site will not answer the first time the form is sent');
+  derouler(true);
+});
+$('c-mauvais').addEventListener('click', function(){
+  reinit(); S.cas = 'mauvais';
+  journal('page', 'Wrong customer armed', 'The extension will be sent to a generic link that opens the last customer viewed');
+  derouler(true);
+});
+$('c-dry').addEventListener('click', function(){
+  S.dry = !S.dry; reinit();
+  if (S.dry){ journal('page', 'Dry run on', 'Every step runs and shows its result, nothing is written'); derouler(true); }
+  else Cadre.toast('Dry run off: the next run writes for real');
+});
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-rejouer]');
+  if (!b || S.occupe || !bloque()) return;
+  S.rejeu = true; S.rejeux++;
+  derouler(true);
+  var c = $('e4'); if (c) c.focus({ preventScroll:true });
+});
+
+$('seg-plan').innerHTML = Object.keys(PLANS).map(function(k){ return '<button type="button" data-plan="' + k + '">' + esc(PLANS[k].nom) + '</button>'; }).join('');
+$('seg-marche').innerHTML = Object.keys(MARCHES).map(function(k){ return '<button type="button" data-marche="' + k + '">' + esc(MARCHES[k].nom) + '</button>'; }).join('');
+$('seg-plan').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b || S.occupe || b.getAttribute('data-plan') === S.plan) return;
+  S.plan = b.getAttribute('data-plan'); reinit();
+  journal('page', 'Signed plan: ' + PLANS[S.plan].nom, 'The CRM step will follow this plan: ' + PLANS[S.plan].pipe + ' pipeline');
+});
+$('seg-marche').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b || S.occupe || b.getAttribute('data-marche') === S.marche) return;
+  S.marche = b.getAttribute('data-marche'); reinit();
+  journal('page', 'Market: ' + MARCHES[S.marche].nom, 'The extension speaks ' + (S.marche === 'fr' ? 'French' : 'Spanish') + '; new address, so a new key ' + cle());
+});
+
+construireEtapes();
+tout();
+})();
+</script>
+</body>
+</html>

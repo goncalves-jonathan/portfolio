@@ -1,0 +1,711 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>How I work with AI agents · Jonathan Goncalves</title>
+<meta name="description" content="A lead session, parallel sessions, hooks that refuse risky commands and tests that fail first. Interactive explainer.">
+<link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/methode/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
+<meta property="og:title" content="How I work with AI agents · Jonathan Goncalves">
+<meta property="og:description" content="A lead session, parallel sessions, hooks that refuse risky commands and tests that fail first. Interactive explainer.">
+<meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/methode/">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Jonathan Goncalves">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<style>
+/* ===== Key facts ===== */
+.me-faits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.me-fait{padding:14px 16px}
+.me-fait b{display:block;font:800 30px/1.05 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--brand-t)}
+.me-fait span{display:block;font-size:var(--fs2);color:var(--t2);margin-top:2px}
+@container app (max-width:1000px){ .me-faits{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container app (max-width:560px){ .me-faits{grid-template-columns:repeat(2,minmax(0,1fr))} .me-fait b{font-size:25px} }
+
+.me-sec{margin-top:34px}
+.me-sec .sec-h{margin-top:0}
+.me-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rail-on);color:var(--on-rail-on);font:800 15px var(--serif);flex:none}
+.me-sec .sec-h .h2{display:flex;align-items:center;gap:10px;font-size:23px}
+
+/* ===== 1. Flow diagram ===== */
+.me-etapes{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.me-etapes li{position:relative;min-width:0}
+.me-noeud{appearance:none;width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:var(--r2);border:1.5px solid var(--line-s);background:var(--surf);cursor:pointer;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.me-noeud:hover{border-color:var(--t3)}
+.me-noeud .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surf-2);color:var(--t2);transition:background .25s,color .25s}
+.me-noeud b{font:800 16px/1.2 var(--serif);letter-spacing:-.01em}
+.me-noeud span.s{font-size:var(--fs1);color:var(--t2)}
+.me-etapes li.passe .me-noeud .ic{background:var(--brand-soft);color:var(--brand-t)}
+.me-noeud[aria-current="step"]{border-color:var(--brand);background:var(--brand-soft);transform:translateY(-3px);box-shadow:var(--shadow)}
+.me-noeud[aria-current="step"] .ic{background:var(--brand);color:var(--on-brand)}
+/* Connector between two steps, with a travelling dot once the step is reached */
+.me-fil{position:absolute;top:32px;right:-24px;width:22px;height:2px;background:var(--line-s);overflow:visible}
+.me-fil::after{content:"";position:absolute;top:-4px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--cta);opacity:0}
+.me-etapes li.passe .me-fil{background:var(--brand)}
+.me-etapes li.passe .me-fil::after{animation:meFil 1.6s ease-in-out infinite}
+@keyframes meFil{0%{left:-5px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:17px;opacity:0}}
+.me-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.me-ctrl .pas{font-size:var(--fs2);color:var(--t2);margin-right:auto}
+.me-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:18px;border-radius:var(--r2);background:var(--surf-2);animation:meEntre .35s ease-out}
+.me-detail .h3{margin-bottom:6px}
+.me-detail p{margin:0 0 10px;color:var(--t1)}
+.me-detail ul{margin:0;padding-left:18px;color:var(--t2);font-size:var(--fs2);display:grid;gap:4px}
+@keyframes meEntre{from{opacity:0;transform:translateY(6px)}}
+.me-vis{background:var(--surf);border:1.5px solid var(--line);border-radius:var(--r2);padding:14px;min-width:0}
+.me-vis .lbl{display:block;margin-bottom:8px}
+.me-skills{display:flex;flex-wrap:wrap;gap:6px}
+.me-skills .pill{animation:meEntre .3s ease-out backwards}
+.me-voies{display:grid;gap:8px}
+.me-voie{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--fs2)}
+.me-voie b{font-size:var(--fs2)}
+.me-voie code{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.me-barre{height:8px;background:var(--track);border-radius:999px;overflow:hidden;grid-column:1/-1}
+.me-barre i{display:block;height:100%;width:0;background:var(--brand);border-radius:inherit}
+.me-voie.go .me-barre i{animation:meRemplit 2.4s ease-in-out infinite}
+.me-voie.attente{opacity:.6}
+@keyframes meRemplit{0%{width:4%}70%{width:100%}100%{width:100%}}
+.me-mini{font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--t1);color:var(--page);border-radius:12px;padding:10px 12px;overflow-x:auto}
+.me-mini .ko{color:var(--fruit-bd)}.me-mini .okk{color:var(--brand-line)}
+.me-check{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:var(--fs2)}
+.me-check li{display:flex;gap:8px;align-items:flex-start}
+.me-check .i{color:var(--brand-t);margin-top:1px}
+@container app (max-width:900px){
+  .me-etapes{grid-template-columns:1fr;gap:14px}
+  .me-noeud{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .me-noeud span.s{flex-basis:100%;padding-left:48px;margin-top:-6px}
+  .me-fil{top:auto;bottom:-14px;right:auto;left:32px;width:2px;height:14px}
+  .me-fil::after{display:none}
+  .me-detail{grid-template-columns:1fr}
+}
+
+/* ===== 2. Risky change simulator ===== */
+.me-risque{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.me-actions{display:grid;gap:8px}
+.me-action{appearance:none;text-align:left;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:var(--r2);border:1.5px solid var(--line-s);background:var(--surf);font:700 14px var(--sans);color:var(--t1);cursor:pointer;min-height:52px;transition:border-color .2s,background .2s}
+.me-action:hover{border-color:var(--t3)}
+.me-action .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cta-soft);color:var(--cta-t);flex:none}
+.me-action[aria-pressed="true"]{border-color:var(--rail-on);background:var(--surf-2)}
+.me-action .etat{margin-left:auto}
+.me-term{background:var(--t1);color:var(--page);border-radius:var(--r2);padding:16px 18px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:248px;overflow-x:auto;box-shadow:var(--shadow)}
+.me-term .tt{display:flex;gap:6px;margin-bottom:12px}
+.me-term .tt i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--page) 30%,transparent)}
+.me-term .ligne{white-space:pre-wrap;word-break:break-word;animation:meEntre .25s ease-out}
+.me-term .p{color:var(--brand-line)}
+.me-term .g{color:color-mix(in srgb,var(--page) 60%,transparent)}
+.me-term .ko{color:var(--fruit-bd);font-weight:700}
+.me-term .curseur::after{content:"_";animation:meClign 1s steps(1) infinite}
+@keyframes meClign{50%{opacity:0}}
+.me-pourquoi{margin-top:12px}
+.me-score{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:var(--fs2);color:var(--t2)}
+.me-pts{display:flex;gap:5px}
+.me-pts i{width:12px;height:12px;border-radius:50%;background:var(--track);transition:background .3s}
+.me-pts i.on{background:var(--cta)}
+@container app (max-width:860px){ .me-risque{grid-template-columns:1fr} }
+
+/* ===== 3. Audit simulator ===== */
+.me-audit-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.me-audit-h .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.me-dims{margin-bottom:16px}
+.me-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.me-col{min-width:0}
+.me-col .lbl{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.me-agents{display:grid;gap:8px}
+.me-agents,.me-trouv{max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
+.me-agent{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surf-2);animation:meEntre .3s ease-out}
+.me-agent .av{width:28px;height:28px;font-size:11px}
+.me-agent.adverse .av{background:var(--cta);color:var(--on-cta)}
+.me-agent b{font-size:var(--fs2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-agent .me-barre{grid-column:2/-1;height:6px}
+.me-agent .me-barre i{transition:width .2s linear}
+.me-trouv{display:grid;gap:8px}
+.me-def{padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);animation:meEntre .3s ease-out;transition:opacity .3s,border-color .3s}
+.me-def .l1{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:var(--fs1);color:var(--t3)}
+.me-def b{display:block;font-size:14px;margin-top:3px}
+.me-def .v{display:block;font-size:var(--fs2);margin-top:4px}
+.me-def.refute{opacity:.62;border-style:dashed}
+.me-def.refute b{text-decoration:line-through;text-decoration-color:var(--t3)}
+.me-def.refute .v{color:var(--t2)}
+.me-def.prouve{border-color:var(--ok-bd)}
+.me-def.prouve .v{color:var(--ok-t);font-weight:700}
+.me-vague{font-size:var(--fs1);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin:4px 0 0}
+.me-bilan{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.me-plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.me-lot{padding:14px;animation:meEntre .4s ease-out backwards}
+.me-lot .card-h{margin-bottom:8px}
+.me-lot ul{margin:0;padding-left:18px;font-size:var(--fs2);display:grid;gap:4px}
+.me-lot ul span{color:var(--t3)}
+.me-vide{color:var(--t3);font-size:var(--fs2);padding:12px;border:1.5px dashed var(--line-s);border-radius:14px}
+@container app (max-width:860px){ .me-run{grid-template-columns:1fr} }
+
+/* ===== 4. Test first ===== */
+.me-tf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.me-tf > div,.me-risque > div,.me-detail > div{min-width:0}
+.me-code{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--surf-2);border:1.5px solid var(--line);border-radius:var(--r2);padding:12px 0;overflow-x:auto;margin:0}
+.me-code span{display:block;padding:0 14px;white-space:pre}
+.me-code .add{background:var(--ok-bg);color:var(--ok-t)}
+.me-code .del{background:var(--bad-bg);color:var(--bad-t);text-decoration:line-through}
+.me-code .cm{color:var(--t3)}
+.me-tf .lbl{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.me-pas{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.me-pas .btn[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-t)}
+.me-sortie{margin-top:12px;min-height:118px}
+@container app (max-width:860px){ .me-tf{grid-template-columns:1fr} }
+
+@media (prefers-reduced-motion:reduce){
+  .me-voie.go .me-barre i{width:70%}
+  .me-noeud[aria-current="step"]{transform:none}
+}
+</style></head>
+<body data-page="methode" data-racine="../../" data-titre="How I work with AI agents" data-coulisses="flottant"
+  data-coulisses-aide="What each agent and safeguard does as you click. Everything here is a made-up replay of the method.">
+<main class="content">
+  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">A small team of AI agents, <em>run like a sales floor</em></h1>
+    <p class="lead">I am not a developer by training. I build my tools by directing Claude Code agents, with the same discipline I use in sales: clear territories, a pipeline, and nothing counted as done until it is proven.</p></div></div>
+  <div class="pourquoi">
+    <div class="card"><b>The problem</b><p>AI agents write code fast, and they can break things just as fast: a wrong account, real data deleted, one session undoing another's fix.</p></div>
+    <div class="card"><b>What the tool does</b><p>A coordinating session hands out batches, safeguards refuse risky commands mechanically, and every fix must be proven by a test.</p></div>
+    <div class="card"><b>What it shows</b><p>How I organise agents, how mistakes are blocked before they happen, and how audits separate real defects from noise.</p></div>
+  </div>
+
+  <div class="me-faits" id="me-faits">
+    <div class="card me-fait"><b data-cible="3">0</b><span>sessions writing at once, at most, on separate files</span></div>
+    <div class="card me-fait"><b data-cible="9">0</b><span>project skills the agents follow</span></div>
+    <div class="card me-fait"><b data-cible="370" data-plus="1">0</b><span>test suites, each fix proven by one</span></div>
+    <div class="card me-fait"><b data-cible="42">0</b><span>dimensions in the end-of-project audit</span></div>
+    <div class="card me-fait"><b data-cible="200" data-plus="1">0</b><span>notes in the shared project memory</span></div>
+  </div>
+
+  <!-- 1. Organisation -->
+  <section class="me-sec" aria-labelledby="me-t1">
+    <div class="sec-h"><h2 class="h2" id="me-t1"><span class="me-num">1</span>From idea to live, step by step</h2><span>Click a step, or play the whole flow.</span></div>
+    <div class="card">
+      <ol class="me-etapes" id="me-etapes"></ol>
+      <div class="me-ctrl">
+        <span class="pas" id="me-pas" aria-live="polite">Step 1 of 5</span>
+        <button class="btn sec sm" type="button" id="me-prec"><svg class="i s" aria-hidden="true"><use href="#i-back"/></svg>Previous</button>
+        <button class="btn brand sm" type="button" id="me-jouer"><svg class="i s" aria-hidden="true"><use href="#i-arrow"/></svg><span>Play the flow</span></button>
+        <button class="btn sec sm" type="button" id="me-suiv">Next<svg class="i s" aria-hidden="true"><use href="#i-chevr"/></svg></button>
+      </div>
+      <div id="me-detail"></div>
+    </div>
+  </section>
+
+  <!-- 2. Risky change -->
+  <section class="me-sec" aria-labelledby="me-t2">
+    <div class="sec-h"><h2 class="h2" id="me-t2"><span class="me-num">2</span>Try to ship a risky change</h2><span>Pick a mistake an agent could make. A safeguard refuses it.</span></div>
+    <div class="card">
+      <div class="me-risque">
+        <div>
+          <div class="me-actions" id="me-actions"></div>
+          <div class="me-score"><div class="me-pts" id="me-pts" aria-hidden="true"></div><span id="me-score-t">0 of 5 tried</span></div>
+        </div>
+        <div>
+          <div class="me-term" id="me-term" aria-live="polite"><div class="tt"><i></i><i></i><i></i></div><div class="ligne g">Pick an action on the left to see what happens.</div><div class="ligne p curseur">$ </div></div>
+          <div id="me-pourquoi"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Audit -->
+  <section class="me-sec" aria-labelledby="me-t3">
+    <div class="sec-h"><h2 class="h2" id="me-t3"><span class="me-num">3</span>Run an end-of-project audit</h2><span>On Atelier Lumen's made-up tools. Some findings will not survive.</span></div>
+    <div class="card">
+      <div class="me-audit-h">
+        <span class="lbl">Dimensions to audit <span class="t3" id="me-nbdims"></span></span>
+        <div class="act">
+          <button class="btn ghost sm" type="button" id="me-tout">Select all</button>
+          <button class="btn primary" type="button" id="me-lancer"><svg class="i s" aria-hidden="true"><use href="#i-spark"/></svg><span>Launch the audit</span></button>
+        </div>
+      </div>
+      <div class="chips me-dims" id="me-dims"></div>
+      <div class="me-run">
+        <div class="me-col"><span class="lbl"><svg class="i s" aria-hidden="true"><use href="#i-users"/></svg>Agents at work</span><div class="me-agents" id="me-agents"><div class="me-vide">Agents start in waves of four, one per dimension, then a refuting agent challenges every finding.</div></div></div>
+        <div class="me-col"><span class="lbl"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg>Findings</span><div class="me-trouv" id="me-trouv"><div class="me-vide">Nothing yet.</div></div></div>
+      </div>
+      <div id="me-bilan"></div>
+      <div class="me-plan" id="me-plan"></div>
+    </div>
+  </section>
+
+  <!-- 4. Test first -->
+  <section class="me-sec" aria-labelledby="me-t4">
+    <div class="sec-h"><h2 class="h2" id="me-t4"><span class="me-num">4</span>Test first: prove the bug, then the fix</h2><span>A real pattern, on made-up code.</span></div>
+    <div class="card">
+      <p class="small t2" style="margin:0 0 12px">The bug: when the network flickers, the trade-show app retries a send, and the CRM gets the same lead twice. The send key changes every time, so the CRM cannot spot the repeat.</p>
+      <ol class="me-pas" id="me-tf-pas"></ol>
+      <div class="me-tf">
+        <div><span class="lbl"><svg class="i s" aria-hidden="true"><use href="#i-file"/></svg>send-key.js <span class="pill" id="me-tf-ver">old code</span></span><pre class="me-code" id="me-tf-code"></pre></div>
+        <div><span class="lbl"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>send-key.test.js</span><pre class="me-code" id="me-tf-test"></pre>
+          <div class="me-mini me-sortie" id="me-tf-sortie" aria-live="polite"><span class="g">Test output appears here.</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "Working with AI agents like a team, with guardrails",
+ "douleurs": [
+  "One long AI conversation gets slow and forgets the details.",
+  "An AI agent can confidently say a bug is fixed when it isn't.",
+  "A risky command (wrong account, deleting real data) is one slip away.",
+  "Several sessions writing the same files overwrite each other."
+ ],
+ "pourquoi": "AI made me fast, but speed without proof breaks things in production. I built a way of working where the AI does the work, and the guardrails, the tests and the reviews keep it honest.",
+ "avant": [
+  [
+   "One endless conversation",
+   "One session per batch of work, coordinated by a lead session"
+  ],
+  [
+   "“Fixed” because the agent says so",
+   "Fixed when a test fails on the old code and passes on the new"
+  ],
+  [
+   "Risky commands typed by hand",
+   "Hooks that refuse them mechanically"
+  ],
+  [
+   "Reviews by majority vote of agents",
+   "Every defect proven, then challenged by an agent trying to refute it"
+  ],
+  [
+   "Knowledge lost between conversations",
+   "A shared project memory of 200+ notes"
+  ]
+ ],
+ "comment": [
+  [
+   "Split the work",
+   "A lead session hands batches to parallel sessions, on separate files."
+  ],
+  [
+   "Encoded the rules",
+   "9 reusable skills and mechanical hooks."
+  ],
+  [
+   "Proved every change",
+   "370+ test suites run before every release."
+  ],
+  [
+   "Audited at the end",
+   "Up to 42 dimensions, every finding proven then challenged."
+  ]
+ ],
+ "dessous": "Claude Code with project instructions, skills, hooks and sub-agents; workflows that fan audits out to parallel agents; test benches in Node; a release checklist with a noted rollback for every deployment.",
+ "pile": [
+  "Claude Code",
+  "Sub-agents and workflows",
+  "Hooks",
+  "Skills",
+  "Node test benches",
+  "Shared memory"
+ ],
+ "gains": [
+  [
+   "i-check",
+   "Changes you can trust",
+   "Nothing ships without a test that failed first."
+  ],
+  [
+   "i-lock",
+   "Mistakes blocked early",
+   "Hooks refuse risky commands before they run."
+  ],
+  [
+   "i-refresh",
+   "Fast and parallel",
+   "Several sessions work at once, on separate files."
+  ],
+  [
+   "i-history",
+   "Nothing forgotten",
+   "Decisions live in a shared memory, not in one chat."
+  ]
+ ],
+ "competences": [
+  "Agentic workflows",
+  "AI engineering practices",
+  "Testing",
+  "Risk management"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js"></script>
+<script>
+/* How I work with AI agents: flow diagram, safeguard simulator, audit simulator, test-first example. All data is made up. */
+(function(){
+'use strict';
+var C = window.Cadre, ico = C.ico, esc = C.esc;
+var lent = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var $ = function(id){ return document.getElementById(id); };
+function dodo(ms){ return new Promise(function(r){ setTimeout(r, lent ? ms : Math.min(ms, 60)); }); }
+
+/* ---------- Key facts: count up once visible ---------- */
+(function(){
+  var els = document.querySelectorAll('#me-faits b');
+  function compter(){
+    els.forEach(function(b){
+      var cible = +b.dataset.cible, plus = b.dataset.plus ? '+' : '';
+      if (!lent){ b.textContent = cible + plus; return; }
+      var t0 = null;
+      function pas(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(cible * (1 - Math.pow(1 - k, 3))) + (k === 1 ? plus : ''); if (k < 1) requestAnimationFrame(pas); }
+      requestAnimationFrame(pas);
+    });
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ if (es.some(function(e){ return e.isIntersecting; })){ compter(); io.disconnect(); } });
+    io.observe($('me-faits'));
+  } else compter();
+})();
+
+/* ---------- 1. Flow diagram ---------- */
+var SKILLS = ['Audit', 'Test bench', 'Model choice', 'Batch close-out', 'Deploy', 'Clean-up', 'Commands for the human', 'Fix propagation', 'Screen check'];
+var ETAPES = [
+  { t:'Coordination', s:'Splits the work into batches', ic:'i-layers',
+    p:'One coordinating session reads the backlog, cuts it into batches and hands each batch to a fresh session. One conversation is one batch: a very long conversation gets slow and loses detail, so a fresh session per batch stays fast and focused.',
+    l:['The coordinator writes the brief, the fresh session does the work.', 'Every session follows the same project skills.', 'When a batch is committed, its conversation is closed.'],
+    j:['ia', 'Coordinator: backlog split into 3 batches', '"Quote follow-up", "Catalogue photos" and "Lead sync" go to three new sessions.'] },
+  { t:'Parallel sessions', s:'Three at most, on separate files', ic:'i-users',
+    p:'At most three sessions write at the same time, and never on the same files. Two sessions saving the same file would silently undo each other, so the rest wait in the coordinator\'s queue.',
+    l:['Each batch declares the files it will touch.', 'Commits only include that batch\'s own files.', 'A read-only audit can run alongside.'],
+    j:['tache', 'Three sessions writing, one waiting', 'Session D waits: its files overlap with session A.'] },
+  { t:'Test bench', s:'Fails on old code, then passes', ic:'i-check',
+    p:'A fix is not done because it looks right. It comes with a test that fails on the old code and passes on the new one. And no "vote" between agents decides that a defect is real: a test does.',
+    l:['Write the test first, watch it fail.', 'Apply the fix, watch it pass.', 'Put the old code back: the test must fail again.'],
+    j:['ia', 'Test bench: red, then green', 'send-key.test.js fails on the old code, passes on the fix.'] },
+  { t:'Independent check', s:'Someone else tries to break it', ic:'i-eye',
+    p:'The work is checked by a different agent from the one who did it: the real screen, every button, at phone width. At the end of a project, audit agents work in waves and a refuting agent challenges every finding before it counts.',
+    l:['Every screen opened in a real browser, phone and desktop.', 'Each finding proven, then challenged by an agent paid to refute it.', 'What survives becomes a correction plan, in batches.'],
+    j:['ia', 'Independent check: 4 screens, 2 widths', 'No console error, no sideways scroll, every button used.'] },
+  { t:'Live, with a way back', s:'Checked, rollback noted', ic:'i-send',
+    p:'Mechanical safeguards refuse risky commands before they run. Each release is verified on its own after going live, with its rollback written down first. Lessons go into a shared project memory that the next conversation reads.',
+    l:['Commit before deploying, so what runs is always in the history.', 'Release checked independently once live.', 'The memory has more than 200 notes, shared across conversations.'],
+    j:['sync', 'Release r-142 live and verified', 'Rollback noted: r-141. Lesson saved to the project memory.'] }
+];
+var etape = 0, lecture = null;
+function rendreEtapes(){
+  $('me-etapes').innerHTML = ETAPES.map(function(e, i){
+    return '<li class="' + (i <= etape ? 'passe' : '') + '"><button class="me-noeud" type="button" data-i="' + i + '"' + (i === etape ? ' aria-current="step"' : '') + '>' +
+      '<span class="ic">' + ico(e.ic) + '</span><b>' + esc(e.t) + '</b><span class="s">' + esc(e.s) + '</span></button>' +
+      (i < ETAPES.length - 1 ? '<span class="me-fil" aria-hidden="true"></span>' : '') + '</li>';
+  }).join('');
+}
+function visuel(i){
+  if (i === 0) return '<span class="lbl">The 9 project skills</span><div class="me-skills">' + SKILLS.map(function(s, k){ return '<span class="pill brand" style="animation-delay:' + (k * 50) + 'ms">' + esc(s) + '</span>'; }).join('') + '</div>';
+  if (i === 1) return '<span class="lbl">Who writes what, right now</span><div class="me-voies">' +
+    [['Session A', 'quotes/follow-up.js', 1], ['Session B', 'catalogue/photos.css', 1], ['Session C', 'workers/lead-sync.js', 1], ['Session D', 'quotes/follow-up.js', 0]].map(function(v){
+      return '<div class="me-voie ' + (v[2] ? 'go' : 'attente') + '"><b>' + v[0] + '</b><code>' + esc(v[1]) + '</code>' +
+        (v[2] ? '<span class="pill ok">writing</span>' : '<span class="pill warn">' + ico('i-clock', 's') + 'queued</span>') +
+        '<div class="me-barre"><i></i></div></div>';
+    }).join('') + '</div>';
+  if (i === 2) return '<span class="lbl">Same test, two versions of the code</span><div class="me-mini"><div><span class="ko">FAIL</span> old code: same lead sent twice gives one record</div><div><span class="okk">PASS</span> new code: same lead sent twice gives one record</div><div><span class="ko">FAIL</span> old code put back: the test catches it again</div></div><p class="small t2" style="margin:10px 0 0">More than 370 suites in the project, run before anything ships.</p>';
+  if (i === 3) return '<span class="lbl">The checklist of the checking agent</span><ul class="me-check">' +
+    ['Open the page in its own browser tab', 'Use every button, read the console', 'Desktop width and phone width, no sideways scroll', 'Try to refute each finding before reporting it'].map(function(t){ return '<li>' + ico('i-check', 's') + esc(t) + '</li>'; }).join('') + '</ul>';
+  return '<span class="lbl">Release log</span><ul class="tl"><li><b>r-142 · live</b><span>Checked on its own after going live</span></li><li class="wait"><b>r-141 · rollback ready</b><span>Noted before the release, one command away</span></li><li class="wait"><b>Memory note added</b><span>Read by the next conversation</span></li></ul>';
+}
+function rendreDetail(){
+  var e = ETAPES[etape];
+  $('me-detail').innerHTML = '<div class="me-detail"><div><div class="h3">' + esc(e.t) + '</div><p>' + esc(e.p) + '</p><ul>' +
+    e.l.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="me-vis">' + visuel(etape) + '</div></div>';
+  $('me-pas').textContent = 'Step ' + (etape + 1) + ' of ' + ETAPES.length;
+  $('me-prec').disabled = etape === 0;
+  $('me-suiv').disabled = etape === ETAPES.length - 1;
+}
+function aller(i, parClic){
+  etape = Math.max(0, Math.min(ETAPES.length - 1, i));
+  var focusNoeud = parClic && document.activeElement && document.activeElement.classList.contains('me-noeud');
+  rendreEtapes(); rendreDetail();
+  if (focusNoeud){ var n = document.querySelector('.me-noeud[data-i="' + etape + '"]'); if (n) n.focus(); }
+  var j = ETAPES[etape].j; C.journal(j[0], j[1], j[2]);
+}
+function arreterLecture(){
+  if (!lecture) return;
+  clearInterval(lecture); lecture = null;
+  $('me-jouer').querySelector('span').textContent = 'Play the flow';
+}
+$('me-etapes').addEventListener('click', function(ev){ var b = ev.target.closest('.me-noeud'); if (!b) return; arreterLecture(); aller(+b.dataset.i, true); });
+$('me-prec').addEventListener('click', function(){ arreterLecture(); aller(etape - 1); if (this.disabled) $('me-suiv').focus(); });
+$('me-suiv').addEventListener('click', function(){ arreterLecture(); aller(etape + 1); if (this.disabled) $('me-prec').focus(); });
+$('me-jouer').addEventListener('click', function(){
+  if (lecture){ arreterLecture(); return; }
+  this.querySelector('span').textContent = 'Pause';
+  aller(0);
+  lecture = setInterval(function(){
+    aller(etape + 1);
+    if (etape >= ETAPES.length - 1){ arreterLecture(); C.toast('From idea to live: five steps, each one checked'); }
+  }, lent ? 3200 : 1800);
+});
+rendreEtapes(); rendreDetail();
+
+/* ---------- 2. Risky change simulator ---------- */
+var RISQUES = [
+  { id:'compte', lib:'Deploy to the wrong account', ic:'i-building', hook:'guard hook · deploy',
+    cmd:'deploy quotes-page --project lumen-quotes',
+    ko:'REFUSED: no account id in this command. Two cloud accounts exist; every deploy must name the right one explicitly.',
+    why:'A deploy that lands on the wrong account looks like a success. Nothing breaks on screen until a customer notices. The guard makes the account part of the command, every time.' },
+  { id:'donnees', lib:'Delete "test" data that is real', ic:'i-x', hook:'guard hook · data',
+    cmd:'store delete --prefix trial: --remote',
+    ko:'REFUSED: keys starting with "trial:" are real customer requests (the trial-box feature), not test data. Our own test artefacts start with "zz".',
+    why:'A name can lie. "trial" sounds disposable, yet it holds real people\'s requests. The guard knows which prefixes are real, so an agent cleaning up cannot get it wrong.' },
+  { id:'revert', lib:'Commit that brings back an old version', ic:'i-history', hook:'pre-commit hook',
+    cmd:'git commit -m "pause: save my work"',
+    ko:'REFUSED: quote-builder.js would go back to one of its 10 previous versions, undoing a later fix. A deliberate rollback must be declared as one.',
+    why:'Two sessions can hold different copies of the same file. The one that saves last wins, silently. The hook spots a file travelling back in time.' },
+  { id:'js', lib:'Save broken JavaScript', ic:'i-alert', hook:'syntax check hook',
+    cmd:'edit catalogue/index.html  (one closing brace too many)',
+    ko:'REFUSED: syntax check failed at line 412: Unexpected token "}". The file is parsed right after every write.',
+    why:'One stray brace takes a whole page down. The check runs on every save, long before anyone thinks about deploying.' },
+  { id:'test', lib:'Call a fix "done" without a failing test', ic:'i-check', hook:'test-bench rule',
+    cmd:'status: "fixed, looks good to me"',
+    ko:'REFUSED: no test that fails on the old code. "Looks good" is not proof, and another agent agreeing is not proof either.',
+    why:'A test that passes on both versions proves nothing about the fix. The method asks for red first, then green.' }
+];
+var essayes = {}, enCours = 0;
+function rendreActions(){
+  $('me-actions').innerHTML = RISQUES.map(function(r){
+    return '<button class="me-action" type="button" data-id="' + r.id + '" aria-pressed="false"><span class="ic">' + ico(r.ic, 's') + '</span><span>' + esc(r.lib) + '</span><span class="etat"></span></button>';
+  }).join('');
+  $('me-pts').innerHTML = RISQUES.map(function(){ return '<i></i>'; }).join('');
+}
+function majScore(){
+  var n = Object.keys(essayes).length;
+  $('me-score-t').textContent = n + ' of ' + RISQUES.length + ' tried, ' + n + ' blocked';
+  $('me-pts').querySelectorAll('i').forEach(function(p, k){ p.classList.toggle('on', k < n); });
+  RISQUES.forEach(function(r){
+    var b = document.querySelector('.me-action[data-id="' + r.id + '"] .etat');
+    if (b) b.innerHTML = essayes[r.id] ? '<span class="pill bad">blocked</span>' : '';
+  });
+  if (n === RISQUES.length) C.toast('5 of 5 risky changes blocked before they ran');
+}
+async function tenter(r){
+  var jeton = ++enCours, t = $('me-term');
+  document.querySelectorAll('.me-action').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.id === r.id ? 'true' : 'false'); });
+  t.innerHTML = '<div class="tt"><i></i><i></i><i></i></div>';
+  $('me-pourquoi').innerHTML = '';
+  function ligne(cls, txt){ var d = document.createElement('div'); d.className = 'ligne ' + cls; d.textContent = txt; t.appendChild(d); return d; }
+  var l = ligne('p curseur', '$ ');
+  C.journal('ia', 'Agent tries: ' + r.lib, r.cmd);
+  for (var k = 0; k < r.cmd.length; k++){
+    if (jeton !== enCours) return;
+    l.textContent = '$ ' + r.cmd.slice(0, k + 1);
+    if (lent) await dodo(18);
+  }
+  l.classList.remove('curseur');
+  await dodo(300); if (jeton !== enCours) return;
+  ligne('g', '> ' + r.hook + ': checking...');
+  await dodo(650); if (jeton !== enCours) return;
+  ligne('ko', r.ko);
+  ligne('g', '> exit 2 · nothing was changed');
+  $('me-pourquoi').innerHTML = '<div class="ban info me-pourquoi">' + ico('i-lock') + '<div><b>Why this rule exists.</b> ' + esc(r.why) + ' A refusal is not a bug to work around: it is the rule speaking.</div></div>';
+  C.journal('garde', 'Refused by the ' + r.hook, r.ko);
+  essayes[r.id] = 1; majScore();
+}
+$('me-actions').addEventListener('click', function(ev){
+  var b = ev.target.closest('.me-action'); if (!b) return;
+  var r = RISQUES.filter(function(x){ return x.id === b.dataset.id; })[0]; if (r) tenter(r);
+});
+rendreActions(); majScore();
+
+/* ---------- 3. Audit simulator ---------- */
+/* Made-up findings on Atelier Lumen's tools: [title, where, severity 1-3, refutation or ''] */
+var DIMS = [
+  { id:'bugs', lib:'Bugs', f:[['Quote total keeps a removed plant until reload', 'Quote builder', 1, ''], ['Search fails on an apostrophe in a company name', 'Client list', 2, '']] },
+  { id:'ergo', lib:'Ergonomics', f:[['"Save" and "Send" look identical on the quote screen', 'Quote builder', 2, ''], ['Date picker opens behind the keyboard on phones', 'Visit planner', 3, 'Only in an outdated browser build; cannot reproduce on current versions.']] },
+  { id:'a11y', lib:'Accessibility', f:[['Plant photos have no text alternative', 'Catalogue', 2, ''], ['Focus is lost after adding a plant', 'Quote builder', 2, '']] },
+  { id:'secu', lib:'Security', f:[['Preview links stay valid after a quote is withdrawn', 'Signature page', 1, ''], ['A cookie is readable by page scripts', 'Hub', 2, 'The cookie only stores a display preference, nothing personal.']] },
+  { id:'perf', lib:'Performance', f:[['Client list draws 2,000 rows at once', 'Client list', 3, ''], ['Catalogue images not resized for phones', 'Catalogue', 3, '']] },
+  { id:'rgpd', lib:'Personal data', f:[['Phone numbers kept after a lead is deleted', 'Trade-show app', 1, ''], ['Email shown in the page title', 'Signature page', 2, 'The title shows the company name, not the email.']] },
+  { id:'save', lib:'Backups', f:[['Nightly export never restored as a test', 'Backups', 2, ''], ['Nobody watches the backup log', 'Backups', 3, 'An alert already fires when an export is missing.']] },
+  { id:'annee', lib:'Year change', f:[['Next year\'s price table falls back to this year\'s', 'Quote builder', 1, ''], ['Week numbers restart wrongly in January', 'Visit planner', 2, '']] },
+  { id:'tiers', lib:'Writes to other systems', f:[['CRM sync can overwrite a contact edited by hand', 'CRM sync', 1, ''], ['Retrying a sync creates a second deal', 'CRM sync', 1, 'The send key is built from the content, so the retry is ignored (see the test below).']] },
+  { id:'textes', lib:'Texts and tone', f:[['Two names for the same maintenance service', 'Quote PDF', 3, ''], ['A joke shown on an error screen', 'Hub', 3, '']] },
+  { id:'coh', lib:'Consistency', f:[['Minimum order stated differently on two pages', 'Catalogue', 2, ''], ['"excl. VAT" and "ex. VAT" both used', 'Quote PDF', 3, 'Deliberate: each document follows its own style guide.']] },
+  { id:'resil', lib:'Resilience', f:[['Two people edit a quote: the last save wins silently', 'Quote builder', 1, ''], ['Offline queue drops a card when the app updates', 'Trade-show app', 1, '']] }
+];
+var choix = { bugs:1, a11y:1, secu:1, rgpd:1, tiers:1, resil:1 }, audit = 0;
+function rendreDims(){
+  $('me-dims').innerHTML = DIMS.map(function(d){
+    return '<button class="chip" type="button" data-id="' + d.id + '" aria-pressed="' + (choix[d.id] ? 'true' : 'false') + '">' + esc(d.lib) + '</button>';
+  }).join('');
+  majDims();
+}
+function majDims(){
+  var n = Object.keys(choix).length;
+  $('me-nbdims').textContent = '(' + n + ' of ' + DIMS.length + ' here; the real suite has 42)';
+  $('me-tout').textContent = n === DIMS.length ? 'Clear all' : 'Select all';
+}
+$('me-dims').addEventListener('click', function(ev){
+  var b = ev.target.closest('.chip'); if (!b) return;
+  if (choix[b.dataset.id]) delete choix[b.dataset.id]; else choix[b.dataset.id] = 1;
+  b.setAttribute('aria-pressed', choix[b.dataset.id] ? 'true' : 'false');
+  majDims();
+});
+$('me-tout').addEventListener('click', function(){
+  var tous = Object.keys(choix).length !== DIMS.length;
+  choix = {}; if (tous) DIMS.forEach(function(d){ choix[d.id] = 1; });
+  document.querySelectorAll('#me-dims .chip').forEach(function(b){ b.setAttribute('aria-pressed', choix[b.dataset.id] ? 'true' : 'false'); });
+  majDims();
+});
+var SEV = { 1:['High', 'bad'], 2:['Medium', 'warn'], 3:['Low', 'info'] };
+function el(html){ var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
+async function lancerAudit(){
+  var dims = DIMS.filter(function(d){ return choix[d.id]; });
+  if (!dims.length){ C.toast('Pick at least one dimension'); return; }
+  var jeton = ++audit, ag = $('me-agents'), tr = $('me-trouv');
+  $('me-lancer').querySelector('span').textContent = 'Restart the audit';
+  ag.innerHTML = ''; tr.innerHTML = ''; $('me-bilan').innerHTML = ''; $('me-plan').innerHTML = '';
+  C.journal('ia', 'Audit launched on ' + dims.length + ' dimension' + (dims.length > 1 ? 's' : ''), 'Agents start in waves of four, one per dimension.');
+  var trouves = [];
+  for (var v = 0; v * 4 < dims.length; v++){
+    var vague = dims.slice(v * 4, v * 4 + 4);
+    ag.appendChild(el('<p class="me-vague">Wave ' + (v + 1) + '</p>'));
+    var cartes = vague.map(function(d){
+      var c = el('<div class="me-agent"><span class="av n">' + esc(d.lib.slice(0, 2)) + '</span><b>Auditor · ' + esc(d.lib) + '</b><span class="pill info">reading</span><div class="me-barre"><i></i></div></div>');
+      ag.appendChild(c); ag.scrollTop = ag.scrollHeight; return c;
+    });
+    C.journal('tache', 'Wave ' + (v + 1) + ': ' + vague.length + ' auditors at work', vague.map(function(d){ return d.lib; }).join(', '));
+    for (var p = 1; p <= 10; p++){
+      await dodo(110); if (jeton !== audit) return;
+      cartes.forEach(function(c, k){ c.querySelector('.me-barre i').style.width = Math.min(100, p * (10 + k * 2)) + '%'; });
+    }
+    for (var k = 0; k < vague.length; k++){
+      var d = vague[k];
+      cartes[k].querySelector('.me-barre i').style.width = '100%';
+      cartes[k].querySelector('.pill').outerHTML = '<span class="pill ok">' + d.f.length + ' found</span>';
+      for (var q = 0; q < d.f.length; q++){
+        var f = d.f[q];
+        var carte = el('<div class="me-def"><div class="l1"><span class="pill ' + SEV[f[2]][1] + '">' + SEV[f[2]][0] + '</span>' + esc(d.lib) + ' · ' + esc(f[1]) + '</div><b>' + esc(f[0]) + '</b><span class="v t3">Candidate, waiting for the refuting agent</span></div>');
+        tr.appendChild(carte); tr.scrollTop = tr.scrollHeight;
+        trouves.push({ d:d, f:f, el:carte });
+        await dodo(160); if (jeton !== audit) return;
+      }
+      C.journal('ia', 'Auditor · ' + d.lib + ': ' + d.f.length + ' candidate findings', d.f.map(function(f){ return f[0]; }).join(' / '));
+    }
+  }
+  /* Adversarial pass: one agent tries to refute every finding. */
+  var adv = el('<div class="me-agent adverse"><span class="av">R</span><b>Refuting agent</b><span class="pill cta">challenging</span><div class="me-barre"><i></i></div></div>');
+  ag.appendChild(el('<p class="me-vague">Counter-check</p>')); ag.appendChild(adv); ag.scrollTop = ag.scrollHeight; tr.scrollTop = 0;
+  C.journal('garde', 'Refuting agent starts', 'Its only job: prove each finding wrong. What survives needs a failing test.');
+  var refutes = 0;
+  for (var i = 0; i < trouves.length; i++){
+    var x = trouves[i];
+    await dodo(260); if (jeton !== audit) return;
+    adv.querySelector('.me-barre i').style.width = Math.round((i + 1) / trouves.length * 100) + '%';
+    var v2 = x.el.querySelector('.v');
+    tr.scrollTop = Math.max(0, x.el.offsetTop - tr.offsetTop - 120);
+    if (x.f[3]){
+      refutes++; x.el.classList.add('refute');
+      v2.className = 'v'; v2.textContent = 'Refuted: ' + x.f[3];
+      C.journal('garde', 'Refuted: ' + x.f[0], x.f[3]);
+    } else {
+      x.el.classList.add('prouve');
+      v2.className = 'v'; v2.innerHTML = ico('i-check', 's') + ' Confirmed: a test fails on the current code';
+    }
+  }
+  adv.querySelector('.pill').outerHTML = '<span class="pill ok">done</span>';
+  var gardes = trouves.filter(function(x){ return !x.f[3]; });
+  $('me-bilan').innerHTML = '<div class="me-bilan"><span class="pill">' + trouves.length + ' candidates</span><span class="pill bad">' + refutes + ' refuted</span><span class="pill ok">' + gardes.length + ' proven</span></div>' +
+    '<div class="sec-h" style="margin:6px 0 10px"><h3 class="h3">Correction plan, in batches</h3><span>Most serious first; each batch fits one session.</span></div>';
+  /* Plan: sorted by severity, then cut into batches of at most four findings. */
+  gardes.sort(function(a, b){ return a.f[2] - b.f[2]; });
+  var lots = [];
+  for (var n = 0; n < gardes.length; n += 4) lots.push(gardes.slice(n, n + 4));
+  $('me-plan').innerHTML = lots.length ? lots.map(function(lot, k){
+    var sev = SEV[lot[0].f[2]];
+    return '<div class="card me-lot" style="animation-delay:' + (k * 120) + 'ms"><div class="card-h"><span class="pill ' + sev[1] + '">Batch ' + (k + 1) + '</span><b>' + sev[0] + ' priority</b><span class="small t3">' + lot.length + ' fix' + (lot.length > 1 ? 'es' : '') + '</span></div><ul>' +
+      lot.map(function(x){ return '<li>' + esc(x.f[0]) + ' <span>· ' + esc(x.f[1]) + '</span></li>'; }).join('') + '</ul></div>';
+  }).join('') : '<div class="me-vide">Every finding was refuted: nothing to fix.</div>';
+  C.journal('tache', 'Correction plan: ' + lots.length + ' batch' + (lots.length > 1 ? 'es' : ''), gardes.length + ' proven defects, ' + refutes + ' refuted and dropped.');
+  C.toast(gardes.length + ' proven, ' + refutes + ' refuted, ' + lots.length + ' batch' + (lots.length > 1 ? 'es' : '') + ' planned');
+}
+$('me-lancer').addEventListener('click', lancerAudit);
+rendreDims();
+
+/* ---------- 4. Test first ---------- */
+var ANCIEN = [
+  ['', 'function sendKey(lead) {'],
+  ['cm', '  // a new key on every call'],
+  ['', '  return \'lead-\' + Date.now();'],
+  ['', '}']
+];
+var DIFF = [
+  ['', 'function sendKey(lead) {'],
+  ['del', '  // a new key on every call'],
+  ['del', '  return \'lead-\' + Date.now();'],
+  ['add', '  // same content, same key'],
+  ['add', '  const id = lead.email.trim().toLowerCase()'],
+  ['add', '    + \'|\' + lead.event;'],
+  ['add', '  return \'lead-\' + hash(id);'],
+  ['', '}']
+];
+var TEST = [
+  ['', 'test(\'a retried lead keeps its key\', () => {'],
+  ['', '  const lead = { email: \'ana.ruiz@example.test\','],
+  ['', '                 event: \'Workplace Expo\' };'],
+  ['', '  const first = sendKey(lead);'],
+  ['cm', '  // the retry, a moment later, typed slightly differently'],
+  ['', '  const retry = sendKey({ ...lead,'],
+  ['', '                 email: \' Ana.Ruiz@example.test \' });'],
+  ['', '  assert.equal(first, retry);'],
+  ['', '});']
+];
+function code(lignes){ return lignes.map(function(l){ return '<span class="' + l[0] + '">' + esc(l[1]) + '</span>'; }).join(''); }
+var PAS = [
+  { lib:'1 · Run the test on the old code' },
+  { lib:'2 · Apply the fix' },
+  { lib:'3 · Run it on the new code' },
+  { lib:'4 · Put the old code back' }
+];
+var tfPas = 0;
+function rendreTf(){
+  $('me-tf-pas').innerHTML = PAS.map(function(p, i){
+    return '<li><button class="btn ' + (i === tfPas ? 'primary' : 'sec') + ' sm" type="button" data-i="' + i + '"' + (i > tfPas ? ' disabled' : '') +
+      ' aria-pressed="' + (i < tfPas ? 'true' : 'false') + '">' + (i < tfPas ? ico('i-check', 's') : '') + esc(p.lib) + '</button></li>';
+  }).join('') + '<li><button class="btn ghost sm" type="button" id="me-tf-raz">' + ico('i-refresh', 's') + 'Start over</button></li>';
+}
+function sortie(html){ $('me-tf-sortie').innerHTML = html; }
+var horloge = 1764673200000;
+function faireTf(i){
+  if (i === 0){
+    var a = horloge + 4, b2 = horloge + 6;
+    sortie('<div><span class="ko">FAIL</span> a retried lead keeps its key</div><div class="g">  expected \'lead-' + b2 + '\'</div><div class="g">  to equal  \'lead-' + a + '\'</div><div style="margin-top:6px">Good: the test reproduces the bug. Two keys, so two CRM records.</div>');
+    C.journal('ia', 'Test bench: red on the old code', 'The bug is now proven, not just described.');
+  } else if (i === 1){
+    $('me-tf-code').innerHTML = code(DIFF); $('me-tf-ver').textContent = 'fix applied'; $('me-tf-ver').className = 'pill ok';
+    sortie('<span class="g">Fix applied: the key now comes from the content (email + event), not from the clock. Run the test again.</span>');
+    C.journal('ia', 'Fix applied to send-key.js', 'Key built from email + event, cleaned of spaces and capitals.');
+  } else if (i === 2){
+    sortie('<div><span class="okk">PASS</span> a retried lead keeps its key</div><div class="g">  1 passing · 0 failing</div><div style="margin-top:6px">Green. But is the test really watching the fix?</div>');
+    C.journal('ia', 'Test bench: green on the new code', 'Same lead, same key: the CRM keeps one record.');
+  } else if (i === 3){
+    $('me-tf-code').innerHTML = code(ANCIEN); $('me-tf-ver').textContent = 'old code put back'; $('me-tf-ver').className = 'pill bad';
+    sortie('<div><span class="ko">FAIL</span> a retried lead keeps its key</div><div style="margin-top:6px">The test fails again on the old code: it really guards this bug. Fix restored, proof kept with the fix.</div>');
+    C.journal('garde', 'Mutation check passed', 'With the old code back, the test fails again. Only then does the fix count.');
+    C.toast('Red, green, red again: the fix is proven');
+    setTimeout(function(){ $('me-tf-code').innerHTML = code(DIFF); $('me-tf-ver').textContent = 'fix applied'; $('me-tf-ver').className = 'pill ok'; }, lent ? 1800 : 50);
+  }
+}
+function razTf(){
+  tfPas = 0; $('me-tf-code').innerHTML = code(ANCIEN); $('me-tf-ver').textContent = 'old code'; $('me-tf-ver').className = 'pill';
+  sortie('<span class="g">Test output appears here.</span>'); rendreTf();
+}
+$('me-tf-pas').addEventListener('click', function(ev){
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'me-tf-raz'){ razTf(); var p0 = document.querySelector('#me-tf-pas button[data-i="0"]'); if (p0) p0.focus(); return; }
+  var i = +b.dataset.i;
+  if (i !== tfPas) return;
+  faireTf(i);
+  tfPas = Math.min(PAS.length, i + 1);
+  rendreTf();
+  var suivant = document.querySelector('#me-tf-pas button[data-i="' + tfPas + '"]') || $('me-tf-raz');
+  suivant.focus();
+});
+$('me-tf-test').innerHTML = code(TEST);
+razTf();
+})();
+</script>
+</body></html>

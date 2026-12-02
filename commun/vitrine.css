@@ -17,7 +17,8 @@ html{color-scheme:light;scroll-behavior:smooth}
 .bar-top .btn-coulisses{position:relative}
 .bar-top .btn-coulisses .cnt{background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:11.5px;padding:1px 8px;font-weight:700;min-width:22px;text-align:center}
 .content{max-width:1240px;width:100%}
-.tabbar{grid-template-columns:repeat(6,1fr)!important}
+.tabbar{grid-template-columns:repeat(10,minmax(64px,1fr))!important;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
 
 /* Shared screen header */
 .ecran-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}

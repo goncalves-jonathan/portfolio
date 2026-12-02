@@ -420,5 +420,351 @@
       "Pricing logic",
       "Lead signals"
     ]
+  },
+  "hub": {
+    "titre": "Ten tools, four different counts: one hub instead",
+    "douleurs": [
+      "About ten separate tools, each with its own login and its own numbers.",
+      "The same figure (quotes to follow up) counted 9, 11, 15 or 19 depending on the screen.",
+      "Every morning started with working out what to do first.",
+      "Usage was measured in page views, which said nothing about real work."
+    ],
+    "pourquoi": "Meetings kept starting with a debate about which screen was right. I wanted one place where each person opens the app and sees, in order, what to do today.",
+    "avant": [
+      [
+        "About ten tools and logins",
+        "One app behind company sign-in, installable"
+      ],
+      [
+        "Four different counts for the same thing",
+        "One definition, one count, everywhere"
+      ],
+      [
+        "Mornings spent deciding what to do",
+        "A queue of at most 10 cards per person, ranked by reason to act"
+      ],
+      [
+        "Quote status checked by hand in the CRM",
+        "A verdict on every quote, cross-checked with the CRM every 15 minutes"
+      ],
+      [
+        "Page views as a proxy for use",
+        "Real actions counted, AI agents excluded"
+      ]
+    ],
+    "comment": [
+      [
+        "Listed every screen and every count",
+        "And agreed on one definition per number."
+      ],
+      [
+        "Merged screen by screen",
+        "Each tool moved into the hub without stopping the team's work."
+      ],
+      [
+        "Gave each role its view",
+        "Sales, account management and admin each see what they need."
+      ],
+      [
+        "Measured real use",
+        "And trimmed what nobody needed."
+      ]
+    ],
+    "dessous": "One installable web app behind single sign-on, around 85 screen modules, serverless functions for the CRM and the team chat, and scheduled jobs for the morning message and the CRM checks.",
+    "pile": [
+      "Installable web app",
+      "Single sign-on",
+      "Role-based access",
+      "Serverless functions",
+      "CRM API",
+      "Scheduled jobs"
+    ],
+    "gains": [
+      [
+        "i-grid",
+        "One place",
+        "One login and one count instead of ten tools."
+      ],
+      [
+        "i-target",
+        "A clear morning",
+        "Each person starts with a short, ranked queue."
+      ],
+      [
+        "i-check",
+        "No forgotten quotes",
+        "Every quote gets a verdict, checked against the CRM."
+      ],
+      [
+        "i-eye",
+        "Honest adoption figures",
+        "Real actions counted, not page views."
+      ]
+    ],
+    "competences": [
+      "Product thinking",
+      "Data consistency",
+      "Change management",
+      "Automation"
+    ]
+  },
+  "assistant": {
+    "titre": "An assistant that says “I don't know”, then learns",
+    "douleurs": [
+      "The same questions asked again and again in the team chat.",
+      "Answers scattered across documents and people's heads.",
+      "A generic chatbot invents answers, prices included.",
+      "Customers stuck with a bot that cannot hand over to a person."
+    ],
+    "pourquoi": "I wanted the team to get fast, reliable answers without me being the bottleneck, and I refused an assistant that makes things up.",
+    "avant": [
+      [
+        "Questions answered when someone has time",
+        "An instant answer, with its source cited"
+      ],
+      [
+        "Unknown questions answered with a guess",
+        "Kept in a review queue instead of invented"
+      ],
+      [
+        "Knowledge stuck in people's heads",
+        "A validated answer is reused by the whole team"
+      ],
+      [
+        "Prices quoted from memory",
+        "Prices read from the catalogue, never generated"
+      ],
+      [
+        "A bot customers cannot escape",
+        "A “talk to a person” button that hands over to a human"
+      ]
+    ],
+    "comment": [
+      [
+        "Started from real questions",
+        "The ones the team actually asked."
+      ],
+      [
+        "Wrote short knowledge sheets",
+        "The assistant has to cite them."
+      ],
+      [
+        "Added a review loop",
+        "A person validates, then the answer goes live."
+      ],
+      [
+        "Locked the risky parts",
+        "Prices from the catalogue; instructions to ignore the rules are refused."
+      ]
+    ],
+    "dessous": "An AI relay calls the model with the knowledge sheets and strict instructions; unanswered questions are stored for review; prices come from the catalogue data, never from generation. A “paste a request” tool turns an e-mail into a quote draft to review.",
+    "pile": [
+      "LLM relay (Claude and open models)",
+      "Knowledge sheets",
+      "Human review queue",
+      "Prompt guardrails",
+      "Serverless storage"
+    ],
+    "gains": [
+      [
+        "i-clock",
+        "Faster answers",
+        "The team gets an answer in seconds, with its source."
+      ],
+      [
+        "i-check",
+        "No invented answers",
+        "Unknown questions wait for a person instead of a guess."
+      ],
+      [
+        "i-book",
+        "Knowledge that grows",
+        "Every validated answer helps the next person."
+      ],
+      [
+        "i-lock",
+        "Safe by design",
+        "Prices and discounts never come from the AI."
+      ]
+    ],
+    "competences": [
+      "Applied AI",
+      "Prompt design",
+      "Human in the loop",
+      "Knowledge management"
+    ]
+  },
+  "parcours": {
+    "titre": "From signed quote to customer account, nothing typed twice",
+    "douleurs": [
+      "After a signature, the same customer details were typed again in several systems.",
+      "The customer account on the supplier's site was created by hand, about 85 times in a few months.",
+      "That site has no API, so it could not be automated the usual way.",
+      "A retry or a double click risked creating the same account twice."
+    ],
+    "pourquoi": "Every signed deal triggered the same copy-paste chore, and one slip could reach the wrong customer. I wanted the signature to start the whole chain on its own, safely.",
+    "avant": [
+      [
+        "Customer details typed again after signing",
+        "The signed form pre-fills every next step"
+      ],
+      [
+        "Account created by hand on a site with no API",
+        "A Chrome extension does it in the user's own session"
+      ],
+      [
+        "A generic link that could reach the wrong customer",
+        "The target is checked before anything is written"
+      ],
+      [
+        "A failed step lost in an inbox",
+        "A failure stays visible, with its reason and a replay button"
+      ],
+      [
+        "Double clicks creating duplicates",
+        "A content-based key: one deal, one account"
+      ]
+    ],
+    "comment": [
+      [
+        "Mapped the chain",
+        "Quote, signature, CRM, customer record, supplier account."
+      ],
+      [
+        "Removed the retyping",
+        "Each step reads the data from the one before."
+      ],
+      [
+        "Automated a site with no API",
+        "A queue on the server; the extension does the gesture."
+      ],
+      [
+        "Made it safe",
+        "Dry run, target check, idempotency keys, replayable queue."
+      ]
+    ],
+    "dessous": "Serverless functions hold a queue of accounts to create; a Chrome extension (French and Spanish) runs each one in the user's session on the supplier's site; every write is keyed on its content, so it can be replayed safely.",
+    "pile": [
+      "Chrome extension",
+      "Serverless queue",
+      "CRM API",
+      "Idempotency keys",
+      "Dry-run mode"
+    ],
+    "gains": [
+      [
+        "i-clock",
+        "No double entry",
+        "Customer details are typed once, at signature."
+      ],
+      [
+        "i-refresh",
+        "A chore automated",
+        "A manual task done about 85 times becomes a guided click."
+      ],
+      [
+        "i-lock",
+        "Safe writes",
+        "The target is checked before anything is written."
+      ],
+      [
+        "i-alert",
+        "No silent failure",
+        "A failed step stays visible until it is fixed."
+      ]
+    ],
+    "competences": [
+      "Process automation",
+      "Integration without an API",
+      "Reliability",
+      "Data quality"
+    ]
+  },
+  "methode": {
+    "titre": "Working with AI agents like a team, with guardrails",
+    "douleurs": [
+      "One long AI conversation gets slow and forgets the details.",
+      "An AI agent can confidently say a bug is fixed when it isn't.",
+      "A risky command (wrong account, deleting real data) is one slip away.",
+      "Several sessions writing the same files overwrite each other."
+    ],
+    "pourquoi": "AI made me fast, but speed without proof breaks things in production. I built a way of working where the AI does the work, and the guardrails, the tests and the reviews keep it honest.",
+    "avant": [
+      [
+        "One endless conversation",
+        "One session per batch of work, coordinated by a lead session"
+      ],
+      [
+        "“Fixed” because the agent says so",
+        "Fixed when a test fails on the old code and passes on the new"
+      ],
+      [
+        "Risky commands typed by hand",
+        "Hooks that refuse them mechanically"
+      ],
+      [
+        "Reviews by majority vote of agents",
+        "Every defect proven, then challenged by an agent trying to refute it"
+      ],
+      [
+        "Knowledge lost between conversations",
+        "A shared project memory of 200+ notes"
+      ]
+    ],
+    "comment": [
+      [
+        "Split the work",
+        "A lead session hands batches to parallel sessions, on separate files."
+      ],
+      [
+        "Encoded the rules",
+        "9 reusable skills and mechanical hooks."
+      ],
+      [
+        "Proved every change",
+        "370+ test suites run before every release."
+      ],
+      [
+        "Audited at the end",
+        "Up to 42 dimensions, every finding proven then challenged."
+      ]
+    ],
+    "dessous": "Claude Code with project instructions, skills, hooks and sub-agents; workflows that fan audits out to parallel agents; test benches in Node; a release checklist with a noted rollback for every deployment.",
+    "pile": [
+      "Claude Code",
+      "Sub-agents and workflows",
+      "Hooks",
+      "Skills",
+      "Node test benches",
+      "Shared memory"
+    ],
+    "gains": [
+      [
+        "i-check",
+        "Changes you can trust",
+        "Nothing ships without a test that failed first."
+      ],
+      [
+        "i-lock",
+        "Mistakes blocked early",
+        "Hooks refuse risky commands before they run."
+      ],
+      [
+        "i-refresh",
+        "Fast and parallel",
+        "Several sessions work at once, on separate files."
+      ],
+      [
+        "i-history",
+        "Nothing forgotten",
+        "Decisions live in a shared memory, not in one chat."
+      ]
+    ],
+    "competences": [
+      "Agentic workflows",
+      "AI engineering practices",
+      "Testing",
+      "Risk management"
+    ]
   }
 }

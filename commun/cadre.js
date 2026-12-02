@@ -15,9 +15,13 @@ var PAGES = [
   { id:'salon',       lib:'Trade-show app',       ico:'i-tent',   href:'demos/salon/index.html' },
   { id:'prospection', lib:'Prospecting desk',     ico:'i-target', href:'demos/prospection/index.html' },
   { id:'ventes',      lib:'Sales dashboard',      ico:'i-chart',  href:'demos/ventes/index.html' },
-  { id:'catalogue',   lib:'Living catalogue',     ico:'i-leaf',   href:'demos/catalogue/index.html' }
+  { id:'catalogue',   lib:'Living catalogue',     ico:'i-leaf',   href:'demos/catalogue/index.html' },
+  { id:'hub',         lib:'One hub for the team',  ico:'i-grid',   href:'demos/hub/index.html' },
+  { id:'assistant',   lib:'Assistant that learns', ico:'i-spark',  href:'demos/assistant/index.html' },
+  { id:'parcours',    lib:'Quote to account',      ico:'i-refresh', href:'demos/parcours/index.html' },
+  { id:'methode',     lib:'How I work with AI',    ico:'i-layers', href:'demos/methode/index.html' }
 ];
-var COURT = { accueil:'Home', devis:'Quote', salon:'Show', prospection:'Prospect', ventes:'Sales', catalogue:'Catalogue' };
+var COURT = { accueil:'Home', devis:'Quote', salon:'Show', prospection:'Prospect', ventes:'Sales', catalogue:'Catalogue', hub:'Hub', assistant:'Assistant', parcours:'Chain', methode:'Method' };
 var SRC = {
   page:['info','Customer page'], crm:['cta','CRM'], chat:['brand','Team chat'], pdf:['fruit','PDF'], tache:['snack','Task'],
   garde:['bad','Safeguard'], ia:['cafe','AI'], hors:['warn','Offline'], sync:['ok','Sync'], mail:['info','Email']
@@ -56,9 +60,11 @@ var onglets = document.createElement('nav'); onglets.className = 'tabbar'; ongle
 
 rail.innerHTML = '<a class="word" href="' + racine + 'index.html">Jonathan<span>.</span></a>' +
   '<div class="groupe">Portfolio</div>' +
-  PAGES.slice(0, 1).map(lien).join('') +
-  '<div class="groupe">Demos to try</div>' +
-  PAGES.slice(1).map(lien).join('') +
+  [PAGES[0], PAGES[9]].map(lien).join('') +
+  '<div class="groupe">Sales tools</div>' +
+  PAGES.slice(1, 6).map(lien).join('') +
+  '<div class="groupe">Beyond sales</div>' +
+  PAGES.slice(6, 9).map(lien).join('') +
   '<div class="rail-foot">' +
     '<div class="me"><img class="av" src="' + racine + 'photo.jpg" alt="" width="38" height="38" style="object-fit:cover"><div><b>Jonathan Goncalves</b><span>Sales pro &amp; tool builder</span></div></div>' +
     '<a class="btn sec sm" href="' + racine + 'index.html#contact">' + ico('i-mail', 's') + 'Get in touch</a>' +
@@ -209,6 +215,7 @@ var ETAPES = [
   { page:'salon', cible:'[data-tour]', t:'Trade-show capture, even offline', p:'Turn the network off, capture a contact, turn it back on. Nothing is lost, nothing goes to the CRM without a review, and a double send never creates a duplicate.', comp:['Offline-first','Data quality','Reliability'] },
   { page:'ventes', cible:'[data-tour]', t:'Sales numbers you can trust', p:'The dashboard compares the CRM with invoicing and explains every gap, line by line, down to zero. Try the filters.', comp:['Data reconciliation','Dashboards','Business sense'] },
   { page:'catalogue', cible:'[data-tour]', t:'A catalogue people actually read', p:'Pick a city, take the quiz, add plants. The mascot reacts to what you do, and the salesperson is told when the visitor is ready.', comp:['UX & animation','Lead signals','Front-end craft'] },
+  { page:'methode', t:'How it is all built: AI agents with guardrails', p:'One lead session hands batches to parallel sessions, hooks refuse risky commands, and every fix is proven by a test that fails on the old code. Try to ship a risky change and watch it get blocked.', comp:['Agentic workflows','Testing','Guardrails'] },
   { page:'accueil', cible:'#contact', ancre:'#contact', t:'That\'s the tour', p:'Every tool on this page is a version of something I built and use at work. If you\'re hiring for an AI role or need a tool like these, let\'s talk.', comp:['Open to AI roles','Freelance'] }
 ];
 function hrefEtape(i){

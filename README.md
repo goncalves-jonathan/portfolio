@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/goncalves-jonathan/portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/goncalves-jonathan/portfolio/actions/workflows/tests.yml)
 
-I'm a salesperson who builds the tools my team uses every day. This repository is a portfolio of **five interactive demos** that mirror tools I designed, built and run in production — rebuilt here on **made-up data** so anyone can click around safely.
+I'm a salesperson who builds the tools my team uses every day. This repository is a portfolio of **interactive demos** that mirror tools I designed, built and run in production — rebuilt here on **made-up data** so anyone can click around safely.
 
 **▶ Live site:** [goncalves-jonathan.github.io/portfolio](https://goncalves-jonathan.github.io/portfolio/) · **Start with the 2-minute guided tour** on the home page.
 
@@ -13,6 +13,10 @@ I'm a salesperson who builds the tools my team uses every day. This repository i
 | **Trade-show app** | Wi-Fi drops, lost business cards, leads reaching the CRM a week late | Offline-first app, data quality, human review |
 | **Sales dashboard** | Recurring revenue rebuilt by hand, CRM and invoicing never matching | Data reconciliation, business rules, dashboards |
 | **Living catalogue** | A PDF nobody reads, prices that depend on the delivery area | Front-end craft, animation, lead signals |
+| **One hub for the whole team** | Ten tools, the same number counted four ways | Product thinking, data consistency, change management |
+| **An assistant that learns** | Repeated questions, chatbots that invent answers | Applied AI, human in the loop, guardrails |
+| **From quote to customer account** | Details retyped after every signature, a supplier site with no API | Automation without an API, idempotency, no silent failure |
+| **How I work with AI agents** | Long AI chats that drift, agents that say "fixed" too soon | Agentic workflows, hooks, tests that fail first, audits |
 
 Each demo page has a **“Behind the scenes”** panel showing what the tool does in the background (CRM updates, team chat, tasks), and a **“The story”** section: pain points, why I built it, before / after, how, and the gains.
 

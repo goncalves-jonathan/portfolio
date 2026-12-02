@@ -1,0 +1,780 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>One hub for the whole team · Demo by Jonathan Goncalves</title>
+<meta name="description" content="One sales hub instead of ten separate tools: a Today queue per person, a morning message, automatic quote verdicts checked against the CRM, and an honest usage count. Interactive demo on made-up data.">
+<link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/demos/hub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
+<meta property="og:title" content="One hub for the whole team · Demo by Jonathan Goncalves">
+<meta property="og:description" content="One sales hub instead of ten separate tools: a Today queue per person, a morning message, automatic quote verdicts and an honest usage count. Interactive demo on made-up data.">
+<meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/demos/hub/">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jonathan Goncalves, Sales and AI builder: sales tools to try">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Jonathan Goncalves">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<style>
+/* ===== Before / after: ten tools, four counts, one count ===== */
+.hb-av{margin-bottom:18px;overflow:hidden}
+.hb-av-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.hb-av-h .h3{transition:color .3s}
+.hb-av-h .btn{margin-left:auto}
+.hb-av.apres .hb-av-h .h3{color:var(--brand-t)}
+.hb-outils{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;min-height:30px}
+.hb-outils .pill{transition:transform .45s ease,opacity .45s ease}
+.hb-av.apres .hb-outils .pill.o{transform:scale(.4);opacity:0;pointer-events:none}
+.hb-outils .pill.un{display:none}
+.hb-av.fini .hb-outils .pill.un{display:inline-flex;animation:hbPop .45s ease-out}
+.hb-q{font-size:var(--fs2);color:var(--t2);margin:0 0 10px}
+.hb-scene{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:126px}
+.hb-compte{background:var(--surf-2);border:1.5px solid var(--line);border-radius:var(--r2);padding:12px 14px;display:flex;flex-direction:column;gap:2px;transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .4s ease .7s}
+.hb-compte b{font:800 40px/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--bad-t)}
+.hb-compte span{font-size:var(--fs2);font-weight:700}
+.hb-compte small{font-size:var(--fs1);color:var(--t3)}
+.hb-av.apres .hb-compte{opacity:0}
+.hb-av.fini .hb-compte{visibility:hidden}
+.hb-av.fini .hb-outils .pill.o{display:none}
+.hb-un{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:18px;padding:12px 18px;border-radius:var(--r2);background:var(--brand-soft);color:var(--brand-soft-t);flex-wrap:wrap}
+.hb-av.fini .hb-un{display:flex;animation:hbPop .5s ease-out}
+.hb-un b{font:800 56px/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hb-un p{margin:0;max-width:52ch;font-size:var(--fs2)}
+.hb-un p strong{display:block;font-size:var(--fs3)}
+@keyframes hbPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+
+/* ===== Hub mock-up ===== */
+.hb-app{padding:0;overflow:hidden;box-shadow:var(--shadow)}
+.hb-app-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-bottom:1.5px solid var(--line);background:var(--surf-2)}
+.hb-logo{display:flex;align-items:center;gap:8px;font:800 18px var(--serif);letter-spacing:-.02em}
+.hb-logo .m{width:30px;height:30px;border-radius:9px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center}
+.hb-qui{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hb-app-h .hb-inst{margin-left:auto}
+.hb-sso{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:var(--fs1);color:var(--t2);border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.hb-sso .i{color:var(--brand-t)}
+.hb-app-b{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:520px}
+.hb-nav{border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:3px;background:var(--surf)}
+.hb-nav button{appearance:none;border:0;background:none;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;font:700 13.5px var(--sans);color:var(--t2);cursor:pointer;text-align:left;width:100%;min-height:40px}
+.hb-nav button:hover{background:var(--surf-2);color:var(--t1)}
+.hb-nav button[aria-current="page"]{background:var(--rail-on);color:var(--on-rail-on)}
+.hb-nav button.verrou{color:var(--t3)}
+.hb-nav button .c{margin-left:auto;background:var(--cta);color:var(--on-cta);border-radius:999px;font-size:11px;padding:0 7px;min-width:20px;text-align:center}
+.hb-nav button .lk{margin-left:auto}
+.hb-vue{padding:16px 18px 20px;min-width:0}
+.hb-vue-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.hb-vue-h .h3{font-size:18px}
+.hb-vue-h .r{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hb-jauge{display:flex;align-items:center;gap:8px;font-size:var(--fs1);color:var(--t2);font-weight:700}
+.hb-jauge .gauge{width:90px}
+.hb-jauge .gauge i{transition:width .4s ease}
+
+/* Today cards */
+.hb-file{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hb-carte{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--surf);overflow:hidden;
+  transition:max-height .4s ease,opacity .35s ease,padding .4s ease,margin .4s ease,border-width .4s,background .25s,transform .35s ease}
+.hb-carte .rk{font:800 14px var(--serif);color:var(--t3);text-align:center;font-variant-numeric:tabular-nums}
+.hb-carte .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.hb-carte .bd{min-width:0}
+.hb-carte .bd b{display:block;font-size:14.5px}
+.hb-carte .bd p{margin:2px 0 0;font-size:var(--fs2);color:var(--t2)}
+.hb-carte .bd .pill{margin-right:6px;vertical-align:1px}
+.hb-carte .btn{white-space:nowrap}
+.hb-carte.g-wait .ic{background:var(--cta-soft);color:var(--cta-t)}
+.hb-carte.g-risk .ic{background:var(--bad-bg);color:var(--bad-t)}
+.hb-carte.g-hot .ic{background:var(--warn-bg);color:var(--warn-t)}
+.hb-carte.g-renew .ic{background:var(--info-bg);color:var(--info-t)}
+.hb-carte.g-follow .ic{background:var(--brand-soft);color:var(--brand-soft-t)}
+.hb-carte.fait{background:var(--ok-bg);border-color:var(--ok-bd);transform:translateX(14px)}
+.hb-carte.fait .btn{visibility:hidden}
+.hb-carte .tampon{display:none}
+.hb-carte.fait .tampon{display:inline-flex;grid-column:4;grid-row:1;justify-self:end;animation:hbPop .3s ease-out}
+.hb-carte.part{max-height:0!important;opacity:0;padding-top:0;padding-bottom:0;margin-top:-8px;border-width:0}
+.hb-encore{font-size:var(--fs2);color:var(--t3);margin:10px 2px 0;display:flex;gap:6px;align-items:center}
+.hb-vide{text-align:center;padding:34px 16px;display:grid;gap:10px;justify-items:center}
+.hb-vide .ic{width:56px;height:56px;border-radius:50%;background:var(--brand-soft);color:var(--brand-t);display:grid;place-items:center;animation:hbPop .5s ease-out}
+
+/* Other spaces */
+.hb-grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hb-grp .card{padding:14px}
+.hb-grp .card b.n{font:800 28px/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block}
+.hb-grp .card .lb{font-weight:700;font-size:var(--fs2);display:flex;align-items:center;gap:6px;margin:4px 0}
+.hb-grp .card p{margin:0;font-size:var(--fs1);color:var(--t2)}
+.hb-verrou{text-align:center;padding:40px 16px;display:grid;gap:10px;justify-items:center;color:var(--t2)}
+.hb-verrou .ic{width:56px;height:56px;border-radius:50%;background:var(--surf-2);display:grid;place-items:center;color:var(--t3)}
+.hb-verrou p{margin:0;max-width:44ch}
+
+/* ===== Morning message + quote verdicts ===== */
+.hb-bas{margin-top:18px;align-items:start}
+.hb-chat{padding:0;overflow:hidden}
+.hb-chat-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1.5px solid var(--line);font-weight:700}
+.hb-chat-h .t3{font-weight:500;font-size:var(--fs2)}
+.hb-chat-h .pill{margin-left:auto}
+.hb-msg{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:16px}
+.hb-msg .av{background:var(--brand)}
+.hb-msg .qui{font-size:var(--fs2)}
+.hb-msg .qui b{margin-right:6px}
+.hb-msg .qui .pill{font-size:10.5px;padding:1px 7px;margin-right:6px}
+.hb-msg .txt{font-size:14.5px;line-height:1.55;margin-top:4px}
+.hb-msg .txt p{margin:0 0 8px}
+.hb-msg .txt ul{margin:0 0 8px;padding-left:18px}
+.hb-msg .txt li{margin:2px 0}
+.hb-msg.neuf{animation:hbMsg .5s ease-out}
+@keyframes hbMsg{from{opacity:0;transform:translateY(10px)}}
+.hb-chat-b{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px 66px}
+.hb-verd-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.hb-verd-h .h3{font-size:18px}
+.hb-tot{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.hb-verd .row .grow b{font-size:14px}
+.hb-verd .row .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:var(--fs2)}
+.hb-verd .row .pill{min-width:84px;justify-content:center}
+.hb-verd .row.bouge{animation:hbBouge 1.2s ease-out}
+@keyframes hbBouge{0%{background:var(--cta-soft)}100%{background:transparent}}
+.hb-synch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line-2);font-size:var(--fs2);color:var(--t2)}
+.hb-synch .btn{margin-left:auto}
+.hb-synch .num{font-weight:700;color:var(--t1)}
+.hb-tourne{width:14px;height:14px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:hbTourne .7s linear infinite;display:inline-block}
+@keyframes hbTourne{to{transform:rotate(360deg)}}
+
+/* ===== Honest usage ===== */
+.hb-usage{margin-top:18px}
+.hb-usage-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.hb-usage-h .h3{font-size:18px}
+.hb-usage-h .seg{margin-left:auto}
+.hb-usage-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:10px}
+.hb-usage-g > *{min-width:0}
+.hb-tblw{overflow-x:auto}
+.hb-usage .tbl th,.hb-usage .tbl td{padding-left:8px;padding-right:8px}
+.hb-usage .tbl td.cpt{font:800 20px var(--serif);letter-spacing:-.02em}
+.hb-usage .tbl td.ex{color:var(--t3);text-decoration:line-through;text-decoration-color:var(--line-s)}
+.hb-usage.naif .tbl td.ex{text-decoration:none;color:var(--t1)}
+.hb-usage .tbl tr.moi td:first-child{font-weight:700}
+.hb-usage .tbl td.flash{animation:flash .6s}
+.hb-gestes{list-style:none;margin:0;padding:0}
+.hb-gestes li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line-2);font-size:var(--fs2)}
+.hb-gestes li:first-child{border-top:0}
+.hb-gestes li .i{margin-top:2px;color:var(--brand-t)}
+.hb-gestes li.ex .i{color:var(--t3)}
+.hb-gestes li.ex{color:var(--t3)}
+.hb-gestes li .h{margin-left:auto;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb-gestes li.neuf{animation:hbMsg .4s ease-out}
+.hb-usage-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* ===== Phone ===== */
+@container app (max-width:900px){
+  .hb-app-b{grid-template-columns:1fr}
+  .hb-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;scrollbar-width:thin}
+  .hb-nav button{width:auto;flex:none;white-space:nowrap}
+  .hb-usage-g{grid-template-columns:minmax(0,1fr)}
+}
+@container app (max-width:760px){
+  .hb-scene{grid-template-columns:repeat(2,minmax(0,1fr));min-height:220px}
+  .hb-compte b{font-size:32px}
+  .hb-un{gap:6px 14px}
+  .hb-un b{font-size:46px}
+  .hb-av-h .btn{margin-left:0}
+  .hb-app-h .hb-inst{margin-left:0}
+  .hb-vue{padding:14px 12px 16px}
+  .hb-carte{grid-template-columns:40px minmax(0,1fr);gap:8px 12px}
+  .hb-carte .rk{display:none}
+  .hb-carte .btn{grid-column:1 / -1;justify-self:start}
+  .hb-carte.fait .tampon{grid-column:1 / -1;grid-row:auto;justify-self:start}
+  .hb-carte.fait .btn{display:none}
+  .hb-grp{grid-template-columns:1fr}
+  .hb-chat-b{padding-left:16px}
+  .hb-usage-h .seg{margin-left:0}
+  .hb-usage .tbl{font-size:13px}
+  .hb-usage .tbl th{letter-spacing:0}
+  .hb-usage .tbl th,.hb-usage .tbl td{padding-left:5px;padding-right:5px}
+}
+@media (prefers-reduced-motion:reduce){ .hb-carte.fait{transform:none} }
+</style></head>
+<body data-page="hub" data-racine="../../" data-titre="One hub for the whole team" data-coulisses="flottant"
+  data-coulisses-aide="What the hub does in the background: CRM checks, quote verdicts, the morning message, the usage count. The team only sees their Today queue.">
+<main class="content">
+  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">Ten tools became <em>one hub</em></h1>
+    <p class="lead">The single app Atelier Lumen's sales team opens every morning: one sign-in, one queue of what to do today, and the same number on every screen.</p></div></div>
+  <div class="pourquoi">
+    <div class="card"><b>The problem</b><p>About ten separate tools, and the same figure counted differently on each screen: quotes to follow up came out as 9, 11, 15 or 19.</p></div>
+    <div class="card"><b>What the tool does</b><p>One app behind the company sign-in, with rights per role, a Today queue of ten cards at most, a morning message and an automatic verdict on every quote.</p></div>
+    <div class="card"><b>What it shows</b><p>One definition per number, prioritising by reason to act, cross-checking with the CRM every 15 minutes, and a usage count that only counts real work.</p></div>
+  </div>
+
+  <section class="card hb-av" id="hb-av" aria-labelledby="hb-av-t">
+    <div class="hb-av-h">
+      <h2 class="h3" id="hb-av-t">Before: 10 tools, 4 different counts</h2>
+      <button class="btn brand sm" id="hb-fusion" type="button"><svg class="i s" aria-hidden="true"><use href="#i-layers"/></svg><span>Merge into one hub</span></button>
+    </div>
+    <div class="hb-outils" id="hb-outils" aria-label="Tools"></div>
+    <p class="hb-q">Question asked every Monday: <b>how many quotes need a follow-up?</b></p>
+    <div class="hb-scene" id="hb-scene" aria-live="polite"></div>
+  </section>
+
+  <section class="card hb-app" data-tour aria-label="Atelier Lumen hub, interactive mock-up">
+    <div class="hb-app-h">
+      <div class="hb-logo"><span class="m"><svg class="i s" aria-hidden="true"><use href="#i-leaf"/></svg></span>Lumen hub</div>
+      <div class="hb-qui"><span class="small t2">View as</span>
+        <div class="seg" id="hb-pers" role="group" aria-label="Person"></div></div>
+      <button class="btn sec sm hb-inst" id="hb-inst" type="button"><svg class="i s" aria-hidden="true"><use href="#i-down"/></svg>Install the app</button>
+    </div>
+    <div class="hb-sso" id="hb-sso"></div>
+    <div class="hb-app-b">
+      <nav class="hb-nav" id="hb-nav" aria-label="Hub spaces"></nav>
+      <div class="hb-vue" id="hb-vue" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <div class="grid g2 hb-bas">
+    <section class="card hb-chat" aria-labelledby="hb-chat-t">
+      <div class="hb-chat-h"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg><span id="hb-chat-t">Morning message</span><span class="t3"># team-lumen</span><span class="pill" id="hb-chat-pour"></span></div>
+      <div id="hb-msg"></div>
+      <div class="hb-chat-b">
+        <button class="btn sec sm" id="hb-repost" type="button"><svg class="i s" aria-hidden="true"><use href="#i-send"/></svg>Post it again</button>
+        <button class="btn ghost sm" id="hb-ouvrir" type="button">Open Today<svg class="i s" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="card hb-verd" aria-labelledby="hb-verd-t">
+      <div class="hb-verd-h"><svg class="i" aria-hidden="true"><use href="#i-devis"/></svg><h2 class="h3" id="hb-verd-t">Quote verdicts</h2></div>
+      <p class="small t2" style="margin:0 0 10px">Every quote gets a verdict on its own: open, won, lost or gone quiet, cross-checked with the CRM.</p>
+      <div class="hb-tot" id="hb-tot"></div>
+      <div class="rows" id="hb-verd"></div>
+      <div class="hb-synch">
+        <span id="hb-synch-t"></span>
+        <button class="btn sec sm" id="hb-synch" type="button"><svg class="i s" aria-hidden="true"><use href="#i-refresh"/></svg><span>Check the CRM now</span></button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card hb-usage" id="hb-usage" aria-labelledby="hb-usage-t">
+    <div class="hb-usage-h">
+      <svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><h2 class="h3" id="hb-usage-t">Honest usage</h2>
+      <div class="seg" id="hb-mode" role="group" aria-label="Counting method">
+        <button type="button" class="on" data-m="honnete" aria-pressed="true">Real gestures</button>
+        <button type="button" data-m="naif" aria-pressed="false">Count everything</button>
+      </div>
+    </div>
+    <p class="small t2" id="hb-usage-aide" style="margin:0"></p>
+    <div class="hb-usage-g">
+      <div>
+        <div class="hb-tblw"><table class="tbl"><thead><tr><th>Week</th><th class="r">Counted</th><th class="r">Gestures</th><th class="r">Opens</th><th class="r">AI agents</th></tr></thead><tbody id="hb-tbl"></tbody></table></div>
+        <div class="hb-usage-b">
+          <button class="btn sec sm" id="hb-agent" type="button"><svg class="i s" aria-hidden="true"><use href="#i-spark"/></svg>Simulate an AI agent pass</button>
+          <button class="btn sec sm" id="hb-ouvre" type="button"><svg class="i s" aria-hidden="true"><use href="#i-eye"/></svg>Just open a screen</button>
+        </div>
+      </div>
+      <div><div class="lbl" style="margin-bottom:4px">Latest events</div><ul class="hb-gestes" id="hb-gestes" aria-live="polite"></ul></div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "Ten tools, four different counts: one hub instead",
+ "douleurs": [
+  "About ten separate tools, each with its own login and its own numbers.",
+  "The same figure (quotes to follow up) counted 9, 11, 15 or 19 depending on the screen.",
+  "Every morning started with working out what to do first.",
+  "Usage was measured in page views, which said nothing about real work."
+ ],
+ "pourquoi": "Meetings kept starting with a debate about which screen was right. I wanted one place where each person opens the app and sees, in order, what to do today.",
+ "avant": [
+  [
+   "About ten tools and logins",
+   "One app behind company sign-in, installable"
+  ],
+  [
+   "Four different counts for the same thing",
+   "One definition, one count, everywhere"
+  ],
+  [
+   "Mornings spent deciding what to do",
+   "A queue of at most 10 cards per person, ranked by reason to act"
+  ],
+  [
+   "Quote status checked by hand in the CRM",
+   "A verdict on every quote, cross-checked with the CRM every 15 minutes"
+  ],
+  [
+   "Page views as a proxy for use",
+   "Real actions counted, AI agents excluded"
+  ]
+ ],
+ "comment": [
+  [
+   "Listed every screen and every count",
+   "And agreed on one definition per number."
+  ],
+  [
+   "Merged screen by screen",
+   "Each tool moved into the hub without stopping the team's work."
+  ],
+  [
+   "Gave each role its view",
+   "Sales, account management and admin each see what they need."
+  ],
+  [
+   "Measured real use",
+   "And trimmed what nobody needed."
+  ]
+ ],
+ "dessous": "One installable web app behind single sign-on, around 85 screen modules, serverless functions for the CRM and the team chat, and scheduled jobs for the morning message and the CRM checks.",
+ "pile": [
+  "Installable web app",
+  "Single sign-on",
+  "Role-based access",
+  "Serverless functions",
+  "CRM API",
+  "Scheduled jobs"
+ ],
+ "gains": [
+  [
+   "i-grid",
+   "One place",
+   "One login and one count instead of ten tools."
+  ],
+  [
+   "i-target",
+   "A clear morning",
+   "Each person starts with a short, ranked queue."
+  ],
+  [
+   "i-check",
+   "No forgotten quotes",
+   "Every quote gets a verdict, checked against the CRM."
+  ],
+  [
+   "i-eye",
+   "Honest adoption figures",
+   "Real actions counted, not page views."
+  ]
+ ],
+ "competences": [
+  "Product thinking",
+  "Data consistency",
+  "Change management",
+  "Automation"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js"></script>
+<script>
+/* One hub for the whole team: role-based spaces, a Today queue sorted by reason to act, a morning message,
+   automatic quote verdicts checked against the CRM, and a usage count that only counts real gestures. */
+(function(){
+'use strict';
+var C = window.Cadre, ico = C.ico, esc = C.esc, eur = C.eur;
+var $ = function(id){ return document.getElementById(id); };
+var lent = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var fH = new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit' });
+function maintenant(){ return fH.format(new Date()); }
+
+/* ---------- Made-up data ---------- */
+var MAX = 10;
+// Reasons to act, most urgent first: the queue is sorted by this rank.
+var RAISONS = {
+  wait:  { rang:1, lib:'Someone is waiting', court:'waiting for you', pill:'cta',   ico:'i-inbox' },
+  risk:  { rang:2, lib:'Deal at risk',       court:'at risk',         pill:'bad',   ico:'i-alert' },
+  hot:   { rang:3, lib:'Buying signal',      court:'buying signals',  pill:'warn',  ico:'i-spark' },
+  renew: { rang:4, lib:'Renewal coming',     court:'renewals',        pill:'info',  ico:'i-refresh' },
+  follow:{ rang:5, lib:'Follow-up due',      court:'follow-ups',      pill:'brand', ico:'i-clock' }
+};
+var ESPACES = [['today','Today','i-home'], ['prospect','Prospecting','i-target'], ['clients','Clients','i-users'],
+  ['adv','Sales admin & support','i-inbox'], ['pilotage','Steering','i-chart']];
+var GENS = {
+  marc: { nom:'Marc Ferrer', prenom:'Marc', ini:'MF', role:'Sales rep', espaces:['today','prospect','clients'] },
+  ines: { nom:'Ines Duval', prenom:'Ines', ini:'ID', role:'Account manager', espaces:['today','clients','adv'] },
+  hugo: { nom:'Hugo Petit', prenom:'Hugo', ini:'HP', role:'Sales lead · admin', espaces:['today','prospect','clients','adv','pilotage'] }
+};
+// Cards: [reason, company, detail, action label, action icon, what gets done]
+var FILES = {
+  marc: [
+    ['follow','Studio Orée','Quote sent 7 days ago, no answer yet.','Send follow-up','i-send','Follow-up sent'],
+    ['hot','Verdane Conseil','Opened your quote 3 times since last night.','Call now','i-phone','Call logged'],
+    ['wait','Cabinet Ellipse','Asked for a green-wall quote yesterday at 16:40. No reply yet.','Reply','i-mail','Reply sent'],
+    ['risk','Groupe Arcadie','Quote expires on Friday. Opened once, never signed.','Call','i-phone','Call logged'],
+    ['follow','Maison Pivoine','You promised a call back on Tuesday.','Call back','i-phone','Call logged'],
+    ['hot','Hôtel Les Tilleuls','Visited the maintenance page twice this week.','Send the offer','i-send','Offer sent'],
+    ['wait','Coworking Canopée','Asked for a call back through the website form.','Call back','i-phone','Call logged'],
+    ['hot','Brique et Cie','Your quote was forwarded to a new reader.','Add the contact','i-users','Contact added'],
+    ['follow','Taller Nord','Trial plants installed two weeks ago: ask how it went.','Ask for feedback','i-mail','Message sent'],
+    ['follow','Agence Boréal','Meeting on Monday, notes not logged yet.','Log the notes','i-pen','Notes logged'],
+    ['follow','Cabinet Nuance','First contact at the trade show, no follow-up yet.','Send follow-up','i-send','Follow-up sent'],
+    ['follow','Atelier Sève','Asked to be called back in December.','Plan the call','i-cal','Call planned'],
+    ['follow','Studio Kalo','Downloaded the brochure last week.','Send follow-up','i-send','Follow-up sent']
+  ],
+  ines: [
+    ['renew','Atelier Bruma','Renewal in 30 days. Happy customer, no open ticket.','Send the renewal','i-devis','Renewal sent'],
+    ['wait','Librairie Sillage','Support request: one plant needs replacing.','Book a replacement','i-truck','Replacement booked'],
+    ['risk','Fondation Arbre Clair','Contract ends in 12 days and has not been renewed.','Call','i-phone','Call logged'],
+    ['follow','Studio Kalo','No order in six weeks.','Check in','i-mail','Message sent'],
+    ['risk','Mutuelle Horizon','Two maintenance visits were late this month.','Reschedule','i-cal','Visits rescheduled'],
+    ['hot','Delta Avocats','Asked about plants for their new floor.','Propose an extension','i-plus','Extension proposed'],
+    ['renew','Clinique du Parc','Renewal in 45 days, price review needed.','Prepare the review','i-file','Review prepared'],
+    ['follow','École Lumière','Quarterly review is due.','Book the review','i-cal','Review booked']
+  ],
+  hugo: [
+    ['renew','Renewals this month','Three contracts over ' + eur(1000) + ' a month renew in December.','Review the list','i-layers','List reviewed'],
+    ['wait','Discount request from Marc','8% on Verdane Conseil, waiting for your approval.','Approve','i-check','Discount approved'],
+    ['risk','Pépinière Ondine','Quote with no active owner: Ines is on holiday until Monday.','Assign to Marc','i-users','Assigned to Marc'],
+    ['follow','Weekly forecast','To confirm by 17:00 today.','Confirm forecast','i-chart','Forecast confirmed'],
+    ['risk','Groupe Arcadie','Largest open quote (' + eur(2400) + ' a month) expires on Friday.','Plan it with Marc','i-cal','Planned with Marc'],
+    ['hot','Banque Rivage','400-desk company visited the pricing page 4 times.','Assign a rep','i-users','Rep assigned']
+  ]
+};
+var CLIENTS = {
+  marc: [['i-refresh','Renewal in under 60 days',3,'Verdane Conseil, Taller Nord'], ['i-clock','No order in 6 weeks',2,'Maison Pivoine, Studio Kalo'],
+         ['i-spark','Growing (new desks)',2,'Brique et Cie, Agence Boréal'], ['i-check','All good, nothing to do',17,'Left alone on purpose']],
+  ines: [['i-refresh','Renewal in under 60 days',6,'Atelier Bruma, Clinique du Parc'], ['i-alert','Service issue open',2,'Librairie Sillage, Mutuelle Horizon'],
+         ['i-clock','No order in 6 weeks',4,'Studio Kalo, École Lumière'], ['i-check','All good, nothing to do',38,'Left alone on purpose']],
+  hugo: [['i-refresh','Renewal in under 60 days',9,'Across the whole team'], ['i-alert','At risk',4,'Fondation Arbre Clair, Mutuelle Horizon'],
+         ['i-spark','Growing (new desks)',5,'Brique et Cie, Delta Avocats'], ['i-check','All good, nothing to do',61,'Left alone on purpose']]
+};
+var QUOTES = [
+  { id:'Q-2041', co:'Hôtel Les Tilleuls', own:'Marc', m:640,  v:'open' },
+  { id:'Q-2038', co:'Verdane Conseil',    own:'Marc', m:1180, v:'open' },
+  { id:'Q-2033', co:'Studio Orée',        own:'Marc', m:420,  v:'open' },
+  { id:'Q-2029', co:'Cabinet Nuance',     own:'Ines', m:530,  v:'open' },
+  { id:'Q-2017', co:'Atelier Bruma',      own:'Ines', m:890,  v:'won' },
+  { id:'Q-2009', co:'Pépinière Ondine',   own:'Hugo', m:760,  v:'quiet' }
+];
+var VERDICTS = { open:['Open','info'], won:['Won','ok'], lost:['Lost','bad'], quiet:['Gone quiet','warn'] };
+// What the next CRM checks will find, in order (then nothing new).
+var CHANGEMENTS = [
+  { id:'Q-2041', v:'won',   why:'CRM: deal marked won this morning.' },
+  { id:'Q-2033', v:'quiet', why:'Sent 25 days ago, never reopened, no CRM activity since.' },
+  { id:'Q-2029', v:'lost',  why:'CRM: deal marked lost, reason “budget frozen”.' }
+];
+var OUTILS = ['Quote builder','CRM','Shared spreadsheet','Email reminders','Team chat','Signature page','Trade-show app','Prospecting desk','Sales dashboard','Support inbox'];
+var COMPTES = [['CRM view',9,'open deals only'], ['Spreadsheet',11,'updated by hand'], ['Quote builder',15,'counts expired quotes'], ['Email reminders',19,'one per contact, duplicates included']];
+var UN = 12;
+
+var etat;
+function initial(){
+  etat = { qui:'marc', espace:'today', fusion:false, mode:'honnete', fait:{ marc:0, ines:0, hugo:0 }, files:{},
+    usage:{ marc:{ g:46, o:218, a:34 }, ines:{ g:39, o:164, a:21 }, hugo:{ g:27, o:131, a:52 } },
+    gestes:[], quotes:QUOTES.map(function(q){ return { id:q.id, co:q.co, own:q.own, m:q.m, v:q.v }; }), synch:0, prochaine:Date.now() + 15 * 60000, derniere:null };
+  Object.keys(FILES).forEach(function(k){ etat.files[k] = trier(FILES[k]); });
+  etat.gestes = [
+    { t:'Ines · booked a replacement for Librairie Sillage', h:'08:52', ex:false },
+    { t:'AI agent · read 40 client files to prepare the morning message', h:'08:29', ex:true },
+    { t:'Hugo · approved a discount', h:'08:14', ex:false }
+  ];
+}
+// Sorting by reason to act; within a reason, the order the data came in.
+function trier(liste){
+  return liste.map(function(c, i){ return { i:i, r:c[0], co:c[1], d:c[2], a:c[3], ic:c[4], ok:c[5], id:c[1].replace(/\W+/g, '-').toLowerCase() }; })
+    .sort(function(a, b){ return RAISONS[a.r].rang - RAISONS[b.r].rang || a.i - b.i; });
+}
+function gens(){ return GENS[etat.qui]; }
+function file(){ return etat.files[etat.qui]; }
+
+/* ---------- Before / after ---------- */
+function rendreAvant(){
+  $('hb-outils').innerHTML = OUTILS.map(function(o){ return '<span class="pill o">' + esc(o) + '</span>'; }).join('') +
+    '<span class="pill brand un">' + ico('i-leaf', 's') + 'Lumen hub</span>';
+  $('hb-scene').innerHTML = COMPTES.map(function(c){
+    return '<div class="hb-compte"><small>' + esc(c[0]) + '</small><b class="num" data-n="' + c[1] + '">' + c[1] + '</b><span>quotes to follow up</span><small>' + esc(c[2]) + '</small></div>';
+  }).join('') +
+    '<div class="hb-un"><b class="num">' + UN + '</b><p><strong>quotes to follow up, the same on every screen</strong>' +
+    'One definition: sent, not signed, not expired, and no answer for 7 days. Today, Steering and the morning message all read it.</p></div>';
+}
+function fusionner(){
+  var av = $('hb-av'), btn = $('hb-fusion');
+  if (etat.fusion){
+    etat.fusion = false;
+    av.classList.remove('apres', 'fini');
+    rendreAvant();
+    $('hb-av-t').textContent = 'Before: 10 tools, 4 different counts';
+    btn.querySelector('span').textContent = 'Merge into one hub';
+    return;
+  }
+  etat.fusion = true;
+  var scene = $('hb-scene'), r = scene.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var boites = scene.querySelectorAll('.hb-compte');
+  boites.forEach(function(bx){
+    var b = bx.getBoundingClientRect();
+    bx.style.transform = 'translate(' + Math.round(cx - (b.left + b.width / 2)) + 'px,' + Math.round(cy - (b.top + b.height / 2)) + 'px) scale(.8)';
+    var n = bx.querySelector('b'), de = +n.dataset.n;
+    animerNombre(n, de, UN, lent ? 900 : 0);
+  });
+  av.classList.add('apres');
+  $('hb-av-t').textContent = 'After: one hub, one count';
+  btn.querySelector('span').textContent = 'Show the before again';
+  setTimeout(function(){ av.classList.add('fini'); }, lent ? 1000 : 0);
+  C.journal('sync', 'One definition for “quotes to follow up”', '10 tools merged: every screen now reads the same count (' + UN + ').');
+}
+function animerNombre(el, de, a, ms){
+  if (!ms){ el.textContent = a; return; }
+  var t0 = performance.now();
+  (function pas(t){
+    var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(de + (a - de) * e);
+    if (p < 1) requestAnimationFrame(pas);
+  })(t0);
+}
+
+/* ---------- Hub: person, rights, spaces ---------- */
+function rendrePersonnes(){
+  $('hb-pers').innerHTML = Object.keys(GENS).map(function(k){
+    var g = GENS[k];
+    return '<button type="button" data-p="' + k + '" class="' + (k === etat.qui ? 'on' : '') + '" aria-pressed="' + (k === etat.qui) + '">' +
+      esc(g.prenom) + ' <span class="small" style="opacity:.75;font-weight:500">· ' + esc(g.role.split(' ·')[0]) + '</span></button>';
+  }).join('');
+}
+function majPersonnes(){
+  $('hb-pers').querySelectorAll('button').forEach(function(b){ var on = b.dataset.p === etat.qui; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+function rendreSso(){
+  var g = gens();
+  $('hb-sso').innerHTML = ico('i-lock', 's') + '<span>Signed in with the company account as <b>' + esc(g.nom) + '</b></span>' +
+    '<span class="pill">' + esc(g.role) + '</span><span class="t3">Rights come from the role: ' + g.espaces.length + ' of ' + ESPACES.length + ' spaces.</span>';
+}
+function rendreNav(){
+  var g = gens(), focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.e : null;
+  $('hb-nav').innerHTML = ESPACES.map(function(e){
+    var ok = g.espaces.indexOf(e[0]) >= 0, cur = e[0] === etat.espace;
+    var cnt = e[0] === 'today' && file().length ? '<span class="c">' + Math.min(MAX, file().length) + '</span>' : '';
+    return '<button type="button" data-e="' + e[0] + '" class="' + (ok ? '' : 'verrou') + '"' + (cur ? ' aria-current="page"' : '') +
+      (ok ? '' : ' aria-label="' + esc(e[1]) + ' (not in your role)"') + '>' + ico(e[2], 's') + '<span>' + esc(e[1]) + '</span>' +
+      (ok ? cnt : '<span class="lk">' + ico('i-lock', 's') + '</span>') + '</button>';
+  }).join('');
+  if (focus){ var b = $('hb-nav').querySelector('[data-e="' + focus + '"]'); if (b) b.focus(); }
+}
+function rendreVue(){
+  var g = gens(), v = $('hb-vue');
+  if (g.espaces.indexOf(etat.espace) < 0){ v.innerHTML = vueVerrou(); return; }
+  v.innerHTML = ({ today:vueToday, prospect:vueProspect, clients:vueClients, adv:vueAdv, pilotage:vuePilotage })[etat.espace]();
+}
+function vueToday(){
+  var g = gens(), f = file(), vus = f.slice(0, MAX), reste = f.length - vus.length;
+  var h = '<div class="hb-vue-h"><h3 class="h3">Today · ' + esc(g.prenom) + '</h3><div class="r">' +
+    '<span class="hb-jauge" title="The queue never shows more than ' + MAX + ' cards"><span class="gauge"><i style="width:' + (vus.length / MAX * 100) + '%"></i></span>' + vus.length + ' / ' + MAX + ' max</span>' +
+    '<span class="pill ok">' + ico('i-check', 's') + etat.fait[etat.qui] + ' done today</span></div></div>';
+  if (!vus.length){
+    return h + '<div class="hb-vide"><div class="ic">' + ico('i-check', 'l') + '</div><div class="h3">Queue clear</div>' +
+      '<p class="t2" style="margin:0">Nothing else needs you today. The hub refills the queue tomorrow at 08:30.</p>' +
+      '<button class="btn sec sm" type="button" data-refill>' + ico('i-refresh', 's') + 'Refill the queue (demo)</button></div>';
+  }
+  h += '<ol class="hb-file" aria-label="Today queue, most urgent first">' + vus.map(function(c, i){
+    var r = RAISONS[c.r];
+    return '<li class="hb-carte g-' + c.r + '" data-id="' + c.id + '"><span class="rk">' + (i + 1) + '</span>' +
+      '<span class="ic">' + ico(r.ico) + '</span>' +
+      '<div class="bd"><b>' + esc(c.co) + '</b><p><span class="pill ' + r.pill + '">' + esc(r.lib) + '</span>' + esc(c.d) + '</p></div>' +
+      '<button class="btn brand sm" type="button" data-act="' + c.id + '">' + ico(c.ic, 's') + esc(c.a) + '</button>' +
+      '<span class="pill ok tampon">' + ico('i-check', 's') + esc(c.ok) + '</span></li>';
+  }).join('') + '</ol>';
+  if (reste > 0) h += '<p class="hb-encore">' + ico('i-clock', 's') + reste + ' more, lower priority, wait for a free slot: the queue never shows more than ' + MAX + '.</p>';
+  return h;
+}
+function vueProspect(){
+  var rows = [['i-eye','Agence Boréal','Visited the pricing page this morning.','warn','Signal'], ['i-building','Cabinet Nuance','Announced a move to a bigger office.','info','News'],
+    ['i-tent','Workplace Expo','4 trade-show contacts waiting for review.','cta','To review']];
+  return '<div class="hb-vue-h"><h3 class="h3">Prospecting</h3><span class="t3 small">Who to contact, and why</span></div><div class="rows">' +
+    rows.map(function(r){ return '<div class="row"><span class="av n sm">' + ico(r[0], 's') + '</span><div class="grow"><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></div><span class="pill ' + r[3] + '">' + r[4] + '</span></div>'; }).join('') +
+    '</div><p class="small t3" style="margin:10px 0 0">Prospects that need action today also appear in Today, ranked with everything else.</p>';
+}
+function vueClients(){
+  var g = gens(), l = CLIENTS[etat.qui];
+  return '<div class="hb-vue-h"><h3 class="h3">' + (etat.qui === 'hugo' ? 'Team portfolio' : 'Your portfolio') + '</h3><span class="t3 small">Sorted by reason to act, not by name</span></div>' +
+    '<div class="hb-grp">' + l.map(function(x){
+      return '<div class="card"><b class="n">' + x[2] + '</b><div class="lb">' + ico(x[0], 's') + esc(x[1]) + '</div><p>' + esc(x[3]) + '</p></div>';
+    }).join('') + '</div><p class="small t3" style="margin:10px 0 0">' + esc(g.prenom) + ' sees ' + (etat.qui === 'hugo' ? 'every account in the team.' : 'their own accounts first; anyone can open any account when a colleague is away.') + '</p>';
+}
+function vueAdv(){
+  var rows = [['Librairie Sillage','Replacement plant','warn','In progress'], ['Clinique du Parc','Invoice question','ok','Answered'], ['Atelier Bruma','Delivery slot change','info','New']];
+  return '<div class="hb-vue-h"><h3 class="h3">Sales admin &amp; support</h3><span class="t3 small">Orders, invoices, customer requests</span></div>' +
+    '<table class="tbl"><thead><tr><th>Customer</th><th>Request</th><th>Status</th></tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td><span class="pill ' + r[2] + '">' + r[3] + '</span></td></tr>'; }).join('') + '</tbody></table>';
+}
+function vuePilotage(){
+  var ouverts = etat.quotes.filter(function(q){ return q.v === 'open'; }).length;
+  var k = [[UN, 'Quotes to follow up', 'Same number as the morning message'], [ouverts, 'Open quotes in the verdict list', 'Updated by the CRM check'],
+    [eur(etat.quotes.filter(function(q){ return q.v === 'won'; }).reduce(function(s, q){ return s + q.m; }, 0)), 'Won, per month', 'From verdicts, not typed in'], ['3 h', 'Median reply time', 'To customer requests']];
+  return '<div class="hb-vue-h"><h3 class="h3">Steering</h3><span class="t3 small">Team figures, one definition each</span></div>' +
+    '<div class="grid g2">' + k.map(function(x){ return '<div class="card flat kpi"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + '</small></div>'; }).join('') + '</div>';
+}
+function vueVerrou(){
+  var e = ESPACES.filter(function(x){ return x[0] === etat.espace; })[0], g = gens();
+  return '<div class="hb-verrou"><div class="ic">' + ico('i-lock', 'l') + '</div><div class="h3">' + esc(e[1]) + ' is not part of the ' + esc(g.role) + ' role</div>' +
+    '<p>Rights are set once per role by the admin, not screen by screen. ' + esc(g.prenom) + ' still sees every figure that concerns them in Today.</p></div>';
+}
+
+function choisirPersonne(k){
+  if (k === etat.qui) return;
+  etat.qui = k;
+  if (gens().espaces.indexOf(etat.espace) < 0) etat.espace = 'today';
+  majPersonnes(); rendreSso(); rendreNav(); rendreVue(); rendreMessage(true); rendreUsage();
+  var g = gens();
+  C.journal('garde', 'Rights applied: ' + g.role, g.nom + ' sees ' + g.espaces.map(function(id){ return ESPACES.filter(function(e){ return e[0] === id; })[0][1]; }).join(', ') + '.');
+}
+function choisirEspace(id){
+  etat.espace = id; rendreNav(); rendreVue();
+  if (gens().espaces.indexOf(id) < 0) C.journal('garde', 'Access refused by role', gens().role + ' cannot open ' + ESPACES.filter(function(e){ return e[0] === id; })[0][1] + '.');
+}
+
+/* Treat a card: stamp, slide, collapse, then the next card moves up. */
+function traiter(id){
+  var f = file(), c = f.filter(function(x){ return x.id === id; })[0]; if (!c) return;
+  var li = $('hb-vue').querySelector('.hb-carte[data-id="' + id + '"]');
+  var idx = f.indexOf(c), qui = etat.qui;
+  function fin(){
+    var i = etat.files[qui].indexOf(c); if (i >= 0) etat.files[qui].splice(i, 1);
+    if (etat.qui !== qui) return;
+    rendreNav(); rendreVue();
+    var suivant = $('hb-vue').querySelectorAll('[data-act]')[Math.min(idx, file().length - 1)] || $('hb-vue').querySelector('[data-refill]');
+    if (suivant) suivant.focus(); else $('hb-vue').focus();
+  }
+  etat.fait[qui]++;
+  compterGeste(qui, gens().prenom + ' · ' + c.ok.toLowerCase() + ' (' + c.co + ')');
+  C.journal('tache', c.ok + ': ' + c.co, 'Done from Today by ' + gens().nom + '. The CRM gets the activity; the card leaves the queue.');
+  C.journal('crm', 'Activity written to the CRM', c.co + ' · ' + c.ok + ' · ' + maintenant());
+  if (!li || !lent){ fin(); return; }
+  li.style.maxHeight = li.offsetHeight + 'px';
+  li.classList.add('fait');
+  // Keep focus inside the queue while the card animates out.
+  var btn = li.querySelector('[data-act]'); if (btn) btn.blur(); $('hb-vue').focus({ preventScroll:true });
+  setTimeout(function(){ li.classList.add('part'); }, 650);
+  setTimeout(fin, 1080);
+}
+
+/* ---------- Morning message ---------- */
+function rendreMessage(neuf){
+  // Built from the queue as it stood at 08:30, not from what has been done since.
+  var g = gens(), f = trier(FILES[etat.qui]).slice(0, MAX), parRaison = {};
+  f.forEach(function(c){ parRaison[c.r] = (parRaison[c.r] || 0) + 1; });
+  var lignes = Object.keys(RAISONS).filter(function(r){ return parRaison[r]; }).map(function(r){
+    return '<li><b>' + parRaison[r] + '</b> ' + RAISONS[r].court + '</li>';
+  }).join('');
+  var premier = f[0];
+  var corps = f.length ?
+    '<p>Good morning ' + esc(g.prenom) + '. Your Today queue has <b>' + f.length + ' thing' + (f.length > 1 ? 's' : '') + '</b>, most urgent first:</p><ul>' + lignes + '</ul>' +
+    '<p>Start with <b>' + esc(premier.co) + '</b>: ' + esc(premier.d.charAt(0).toLowerCase() + premier.d.slice(1)) + '</p>' +
+    '<p class="t2" style="margin:0">Team yesterday: 2 quotes won, ' + UN + ' quotes to follow up.</p>'
+    : '<p>Good morning ' + esc(g.prenom) + '. Your Today queue is empty: nothing needs you.</p>';
+  $('hb-chat-pour').textContent = 'For ' + g.prenom;
+  $('hb-msg').innerHTML = '<div class="hb-msg' + (neuf ? ' neuf' : '') + '"><span class="av">' + ico('i-leaf', 's') + '</span><div>' +
+    '<div class="qui"><b>Lumen hub</b><span class="pill">BOT</span><span class="t3">08:30 · to ' + esc(g.nom) + ' only</span></div>' +
+    '<div class="txt">' + corps + '</div></div></div>';
+}
+
+/* ---------- Quote verdicts and the CRM check ---------- */
+function rendreVerdicts(bouge){
+  var n = { open:0, won:0, lost:0, quiet:0 };
+  etat.quotes.forEach(function(q){ n[q.v]++; });
+  $('hb-tot').innerHTML = Object.keys(VERDICTS).map(function(v){ return '<span class="pill ' + VERDICTS[v][1] + '">' + VERDICTS[v][0] + ' · ' + n[v] + '</span>'; }).join('');
+  $('hb-verd').innerHTML = etat.quotes.map(function(q){
+    var v = VERDICTS[q.v];
+    return '<div class="row' + (q.id === bouge ? ' bouge' : '') + '"><div class="grow"><b>' + esc(q.co) + '</b><span>' + q.id + ' · ' + esc(q.own) + '</span></div>' +
+      '<span class="amt">' + eur(q.m) + '/mo</span><span class="pill ' + v[1] + '">' + v[0] + '</span></div>';
+  }).join('');
+}
+function rendreSynch(){
+  var s = Math.max(0, Math.round((etat.prochaine - Date.now()) / 1000));
+  var mm = Math.floor(s / 60), ss = s % 60;
+  $('hb-synch-t').innerHTML = ico('i-clock', 's') + ' Next automatic check in <span class="num">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</span>' +
+    (etat.derniere ? ' · last at ' + etat.derniere : '');
+  if (s === 0) synchroniser(true);
+}
+var enCours = false;
+function synchroniser(auto){
+  if (enCours) return; enCours = true;
+  var b = $('hb-synch'); b.disabled = true; b.querySelector('span').innerHTML = '<span class="hb-tourne" aria-hidden="true"></span> Checking…';
+  setTimeout(function(){
+    var ch = CHANGEMENTS[etat.synch], q = ch ? etat.quotes.filter(function(x){ return x.id === ch.id; })[0] : null;
+    etat.synch++;
+    etat.derniere = maintenant(); etat.prochaine = Date.now() + 15 * 60000;
+    C.journal('sync', 'CRM check' + (auto ? ' (every 15 min)' : ' (run now)'), etat.quotes.length + ' quotes compared with the CRM · ' + (q ? '1 verdict changed' : 'nothing new'));
+    if (q){
+      var avant = VERDICTS[q.v][0]; q.v = ch.v;
+      C.journal('crm', 'Verdict: ' + q.co + ' → ' + VERDICTS[q.v][0], 'Was ' + avant + '. ' + ch.why);
+      C.toast(q.co + ': ' + VERDICTS[q.v][0]);
+    } else C.toast('CRM checked: nothing new');
+    rendreVerdicts(q ? q.id : null); rendreSynch();
+    if (etat.espace === 'pilotage') rendreVue();
+    b.disabled = false; b.querySelector('span').textContent = 'Check the CRM now';
+    if (document.activeElement === document.body) b.focus();
+    enCours = false;
+  }, lent ? 900 : 50);
+}
+
+/* ---------- Honest usage ---------- */
+function compterGeste(qui, texte){
+  etat.usage[qui].g++;
+  etat.gestes.unshift({ t:texte, h:maintenant(), ex:false, neuf:true });
+  rendreUsage(qui, 'g');
+}
+function rendreUsage(flash, col){
+  var naif = etat.mode === 'naif';
+  $('hb-usage').classList.toggle('naif', naif);
+  $('hb-usage-aide').textContent = naif ?
+    'Counting every screen open and every AI agent pass inflates the figures and hides who really works in the hub.' :
+    'Only real gestures count: a call logged, a quote sent, a card treated. Opening a screen does not count, and passes by AI agents are excluded.';
+  $('hb-tbl').innerHTML = Object.keys(GENS).map(function(k){
+    var u = etat.usage[k], tot = naif ? u.g + u.o + u.a : u.g;
+    function td(v, c, cls){ return '<td class="r num ' + (cls || '') + (flash === k && col === c ? ' flash' : '') + '">' + v + '</td>'; }
+    return '<tr class="' + (k === etat.qui ? 'moi' : '') + '"><td>' + esc(GENS[k].prenom) + '</td>' + td(tot, 't', 'cpt') + td(u.g, 'g') + td(u.o, 'o', 'ex') + td(u.a, 'a', 'ex') + '</tr>';
+  }).join('');
+  etat.gestes = etat.gestes.slice(0, 6);
+  $('hb-gestes').innerHTML = etat.gestes.map(function(x){
+    var h = '<li class="' + (x.ex ? 'ex' : '') + (x.neuf ? ' neuf' : '') + '">' + ico(x.ex ? 'i-x' : 'i-check', 's') + '<span>' + esc(x.t) + (x.ex ? ' <i>(not counted)</i>' : '') + '</span><span class="h">' + x.h + '</span></li>';
+    x.neuf = false; return h;
+  }).join('');
+}
+
+/* ---------- Events ---------- */
+$('hb-fusion').addEventListener('click', fusionner);
+$('hb-pers').addEventListener('click', function(e){ var b = e.target.closest('[data-p]'); if (b) choisirPersonne(b.dataset.p); });
+$('hb-nav').addEventListener('click', function(e){ var b = e.target.closest('[data-e]'); if (b) choisirEspace(b.dataset.e); });
+$('hb-vue').addEventListener('click', function(e){
+  var a = e.target.closest('[data-act]'); if (a){ a.disabled = true; traiter(a.dataset.act); return; }
+  if (e.target.closest('[data-refill]')){
+    etat.files[etat.qui] = trier(FILES[etat.qui]);
+    rendreNav(); rendreVue();
+    var p =$('hb-vue').querySelector('[data-act]'); if (p) p.focus();
+    C.journal('tache', 'Today queue rebuilt for ' + gens().prenom, FILES[etat.qui].length + ' candidates ranked by reason to act; the top ' + Math.min(MAX, FILES[etat.qui].length) + ' are shown.');
+  }
+});
+$('hb-inst').addEventListener('click', function(){
+  C.toast('Installed: the hub now opens like an app (demo)');
+  C.journal('page', 'Hub installed on this device', 'Same app on laptop and phone, its own icon and window, behind the company sign-in.');
+});
+$('hb-repost').addEventListener('click', function(){
+  rendreMessage(true);
+  C.journal('chat', 'Morning message posted to ' + gens().prenom, 'Built from their Today queue at 08:30: ' + Math.min(MAX, FILES[etat.qui].length) + ' cards, most urgent first. Sent to them only.');
+});
+$('hb-ouvrir').addEventListener('click', function(){
+  if (etat.espace !== 'today') choisirEspace('today');
+  var app = document.querySelector('.hb-app'); app.scrollIntoView({ behavior: lent ? 'smooth' : 'auto', block:'start' });
+  var p = $('hb-vue').querySelector('[data-act]') || $('hb-vue'); p.focus({ preventScroll:true });
+});
+$('hb-synch').addEventListener('click', function(){ synchroniser(false); });
+$('hb-mode').addEventListener('click', function(e){
+  var b = e.target.closest('[data-m]'); if (!b) return;
+  etat.mode = b.dataset.m;
+  $('hb-mode').querySelectorAll('button').forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  rendreUsage();
+});
+$('hb-agent').addEventListener('click', function(){
+  var q = etat.qui; etat.usage[q].a++;
+  etat.gestes.unshift({ t:'AI agent · drafted follow-ups for ' + GENS[q].prenom, h:maintenant(), ex:true, neuf:true });
+  rendreUsage(q, 'a');
+  C.journal('garde', 'AI agent pass excluded from usage', 'An agent working for ' + GENS[q].nom + ' is not a person using the hub: logged, never counted.');
+});
+$('hb-ouvre').addEventListener('click', function(){
+  var q = etat.qui; etat.usage[q].o++;
+  etat.gestes.unshift({ t:GENS[q].prenom + ' · opened a screen', h:maintenant(), ex:true, neuf:true });
+  rendreUsage(q, 'o');
+  C.toast('Opening a screen is not a gesture');
+});
+
+/* ---------- Start ---------- */
+initial();
+rendreAvant(); rendrePersonnes(); rendreSso(); rendreNav(); rendreVue(); rendreMessage(false); rendreVerdicts(); rendreUsage(); rendreSynch();
+setInterval(rendreSynch, 1000);
+setTimeout(function(){
+  C.journal('chat', 'Morning message posted at 08:30', 'One message per person in #team-lumen, built from their own Today queue.');
+  C.journal('sync', 'CRM check (every 15 min)', etat.quotes.length + ' quotes compared with the CRM · nothing new');
+}, 300);
+})();
+</script>
+</body></html>
