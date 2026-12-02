@@ -208,7 +208,7 @@
    "Stable send keys, a queue that can be replayed, nothing deleted silently."
   ]
  ],
- "dessous": "Static pages served from a CDN, small serverless functions for the CRM and the team chat, and a key-value store for quotes. AI helped write and review the code; every rule is checked by a test.",
+ "dessous": "Static pages served from a CDN, small serverless functions for the CRM and the team chat, and a key-value store for quotes. AI helped write and review the code; the pricing and send-key rules are covered by automated tests in this repo.",
  "pile": [
   "Static pages",
   "Serverless functions",
@@ -248,6 +248,7 @@
 }
 </script>
 <script src="../../commun/cadre.js"></script>
+<script src="logic.js"></script>
 <script>
 (function(){
 'use strict';
@@ -255,12 +256,6 @@ var $ = function(id){ return document.getElementById(id); };
 var eur = Cadre.eur, esc = Cadre.esc, journal = Cadre.journal;
 
 /* ---------- fictional data ---------- */
-var PRIX = { moyenne:9, grande:15, pot:3, kit:180, installation:250 };
-var ENTRETIEN = {
-  mensuel:{ lib:'Once a month', prix:0 },
-  quinze:{ lib:'Every two weeks', prix:40 },
-  hebdo:{ lib:'Every week', prix:110 }
-};
 var FORMULES = [
   { id:'essentiel', em:'🌱', nom:'Essential', txt:'A few plants for a small office.', p:{ moyenne:6, grande:2, entretien:'mensuel', pots:false, kit:false } },
   { id:'equilibre', em:'🪴', nom:'Balance', txt:'Just right for an open-plan office.', reco:true, p:{ moyenne:10, grande:5, entretien:'quinze', pots:true, kit:false } },
@@ -268,15 +263,6 @@ var FORMULES = [
 ];
 var etat = { formule:'equilibre', moyenne:10, grande:5, entretien:'quinze', pots:true, kit:false, engagement:true };
 
-function calcul(e){
-  var plantes = e.moyenne * PRIX.moyenne + e.grande * PRIX.grande;
-  var pots = e.pots ? (e.moyenne + e.grande) * PRIX.pot : 0;
-  var brut = plantes + pots + ENTRETIEN[e.entretien].prix;
-  var remise = e.engagement ? Math.round(brut * 0.10) : 0;
-  var mois = brut - remise;
-  var uneFois = (e.kit ? PRIX.kit : 0) + (e.engagement ? 0 : PRIX.installation);
-  return { pots:pots, brut:brut, remise:remise, mois:mois, uneFois:uneFois, ttc:Math.round(mois * 1.2) };
-}
 
 /* Basket log: a single message after a series of clicks. */
 var minuteur = null, dernier = '';
@@ -420,12 +406,6 @@ $('nom').addEventListener('input', verifier);
 $('accord').addEventListener('change', verifier);
 
 /* ---------- send ---------- */
-// Stable key computed from the CONTENT: a double click or a replay never creates two deals.
-function cle(e){
-  var s = JSON.stringify(['Q-2026-0142', e.moyenne, e.grande, e.entretien, e.pots, e.kit, e.engagement]), h = 0;
-  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return h.toString(16);
-}
 var envoyees = {};
 function signer(){
   var k = cle(etat);

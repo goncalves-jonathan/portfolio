@@ -158,6 +158,12 @@
 .pr-envoi .sp{flex:1}
 .pr-case{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
 .pr-case input{width:20px;height:20px;accent-color:var(--brand);margin:0}
+.pr-vraie-ia{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:var(--fs2)}
+.pr-vraie-ia summary{cursor:pointer;font-weight:700;color:var(--brand-t);display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.pr-vraie-ia ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--t2)}
+.pr-vraie-ia ul b{color:var(--t1)}
+.pr-vraie-ia-t{margin:12px 0 4px;font-weight:700;color:var(--t2)}
+.pr-vraie-ia pre{margin:0;padding:12px;border-radius:12px;background:var(--surf-2);font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--t1)}
 .pr-aide{font-size:var(--fs1);color:var(--t3);margin:8px 0 0}
 
 /* History + notes */
@@ -264,7 +270,7 @@
    "Drafts with a tone check, never sent without a human."
   ],
   [
-   "Used it every day",
+   "Used it on real calls",
    "And removed everything that slowed me down."
   ]
  ],
@@ -308,6 +314,7 @@
 }
 </script>
 <script src="../../commun/cadre.js"></script>
+<script src="logic.js"></script>
 <script>
 (function(){
 'use strict';
@@ -333,35 +340,6 @@ function quand(d){
 function heure(){ return new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }); }
 function duree(s){ var m = Math.floor(s / 60), r = s % 60; return (m ? m + ' min ' : '') + r + ' s'; }
 
-/* ---------- Signals: what counts, and how much ---------- */
-var SIG = {
-  tarifs:   { court:'Pricing page ×2', lib:'Viewed the pricing page twice this week', pts:30, ton:'cta' },
-  tarifs1:  { court:'Pricing page', lib:'Viewed the pricing page once this month', pts:15, ton:'cta' },
-  demenage: { court:'Moving offices', lib:'Moving into new offices in January', pts:25, ton:'cta' },
-  ouverture:{ court:'New space', lib:'Opening a second space in March', pts:25, ton:'cta' },
-  recrute:  { court:'Hiring an office manager', lib:'Hiring an office manager (job ad posted 5 days ago)', pts:20, ton:'info' },
-  rappel:   { court:'Asked for a call', lib:'Asked to be called back in December', pts:20, ton:'warn' },
-  concurrent:{ court:'Contract ending', lib:'Contract with another supplier ends in January', pts:20, ton:'warn' },
-  ancien:   { court:'Former client', lib:'Former client, left a year ago', pts:15, ton:'brand' },
-  levee:    { court:'Funding round', lib:'Just announced a funding round', pts:15, ton:'info' },
-  nouvelom: { court:'New office manager', lib:'New office manager, in the role for two weeks', pts:15, ton:'info' },
-  salon:    { court:'Met at trade show', lib:'Met at the Workplace & Wellbeing show last month', pts:15, ton:'brand' },
-  croissance:{ court:'Headcount +20%', lib:'Headcount up 20% over the year', pts:10, ton:'info' },
-  mail:     { court:'Opened the e-mail', lib:'Opened the last e-mail (twice)', pts:10, ton:'brand' }
-};
-function fit(p){
-  var l = [];
-  if (p.taille >= 30 && p.taille <= 500) l.push({ lib:'Size in target range (30 to 500 staff)', pts:10, fit:true });
-  else if (p.taille > 500) l.push({ lib:'Large account: slower decision', pts:5, fit:true });
-  else l.push({ lib:'Small team: modest order size', pts:0, fit:true });
-  l.push({ lib:'In an area we deliver to every week', pts:5, fit:true });
-  return l;
-}
-function decompo(p){
-  return p.sig.map(function(k){ return { lib:SIG[k].lib, pts:SIG[k].pts }; }).concat(fit(p));
-}
-function score(p){ return Math.min(99, decompo(p).reduce(function(a, x){ return a + x.pts; }, 0)); }
-function niveau(s){ return s >= 60 ? 'chaud' : s >= 45 ? 'tiede' : 'froid'; }
 function civ(p){ return p.civ + ' ' + p.nom; }
 
 /* ---------- Fictional prospects ---------- */
@@ -757,24 +735,6 @@ function compose(p, variante){
   return { texte:t, signaux:tri.slice(0, 2) };
 }
 
-/* Tone guard: English phrases to avoid, and what to put instead */
-var GARDE = [
-  { re:/just\s+checking\s+in/giu, lib:'just checking in', conseil:'Give a reason to reply: a fact, a date or a question.' },
-  { re:/(?:i\s+)?hope\s+(?:this|that|the)\s+(?:e-?mail|message|note)\s+finds\s+you\s+well/giu, lib:'I hope this email finds you well', conseil:'Cut it and open with what matters to them.' },
-  { re:/(?<!\p{L})quick\s+(?:question|call|chat)(?!\p{L})/giu, lib:'quick question', conseil:'State the length instead: "fifteen minutes".' },
-  { re:/(?<!\p{L})touch(?:ing)?\s+base(?!\p{L})/giu, lib:'touch base', conseil:'Say what you want to discuss, and when.' },
-  { re:/(?<!\p{L})sorry\s+to\s+(?:bother|disturb)(?!\p{L})/giu, lib:'sorry to bother you', conseil:'No need to apologise: your message is useful.' },
-  { re:/(?<!\p{L})just(?!\p{L})(?!\s+checking)/giu, lib:'just', conseil:'Remove "just": it weakens the request.' }
-];
-function analyse(t){
-  var marques = [], trouves = {};
-  GARDE.forEach(function(g, gi){
-    g.re.lastIndex = 0; var m;
-    while ((m = g.re.exec(t))){ marques.push([m.index, m.index + m[0].length]); trouves[gi] = (trouves[gi] || 0) + 1; if (!m[0].length) g.re.lastIndex++; }
-  });
-  marques.sort(function(a, b){ return a[0] - b[0]; });
-  return { marques:marques, trouves:trouves };
-}
 function miroirHtml(t, marques){
   var h = '', pos = 0;
   marques.forEach(function(m){ if (m[0] < pos) return; h += esc(t.slice(pos, m[0])) + '<mark>' + esc(t.slice(m[0], m[1])) + '</mark>'; pos = m[1]; });
@@ -788,14 +748,14 @@ function zoneIA(p){
   if (!b){
     h += '<div class="pr-ia-base">Built from: ' + bases.map(function(k){ return '<span class="pill ' + SIG[k].ton + '">' + esc(SIG[k].court) + '</span>'; }).join('') +
       (p.issue === 'repondeur' ? '<span class="pill warn">Voicemail today</span>' : '') + '</div>' +
-      '<button class="btn brand" type="button" data-k="ia" id="pr-ia-go">' + ico('i-spark', 's') + 'Draft the follow-up with AI</button>' +
+      '<button class="btn brand" type="button" data-k="ia" id="pr-ia-go">' + ico('i-spark', 's') + 'Draft the follow-up (simulated AI)</button>' +
       '<p class="pr-aide">A short, professional draft. Nothing goes out until you have reviewed it.</p>';
   } else if (b.envoye){
     h += '<div class="ban ok">' + ico('i-check') + '<div><b>E-mail sent at ' + esc(b.envoyeA) + '.</b> Attached to the record; a follow-up task is set in case there is no reply.</div></div>' +
       '<div class="pr-envoi"><button class="btn sec sm" type="button" data-k="ia-neuf" id="pr-ia-neuf">' + ico('i-refresh', 's') + 'Draft another follow-up</button></div>';
   } else {
     var enCours = S.frappe && S.frappe.id === p.id;
-    h += (enCours ? '<div class="pr-ecrit" aria-live="polite">' + ico('i-spark', 's') + 'AI is writing from ' + bases.length + ' signals…</div>' : '') +
+    h += (enCours ? '<div class="pr-ecrit" aria-live="polite">' + ico('i-spark', 's') + 'Drafting from ' + bases.length + ' signals (simulated AI)…</div>' : '') +
       '<div class="pr-redac"><div class="pr-miroir" aria-hidden="true" id="pr-miroir"></div>' +
       '<label for="pr-ta" class="sr">E-mail draft</label><textarea id="pr-ta" data-k="ta" spellcheck="false"' + (enCours ? ' readonly' : '') + '></textarea></div>' +
       '<div class="pr-garde" id="pr-garde" aria-live="polite"></div>' +
@@ -805,7 +765,7 @@ function zoneIA(p){
         '<button class="btn primary" type="button" data-k="envoyer" id="pr-envoyer">' + ico('i-send', 's') + '<span>Send</span></button></div>' +
       '<p class="pr-aide" id="pr-envoi-aide"></p>');
   }
-  return h + '</section>';
+  return h + '<details class="pr-vraie-ia"><summary>' + ico('i-eye', 's') + 'How it works in my real tool</summary><ul><li><b>Here, the AI is simulated.</b> The draft is assembled from pre-written sentences in the page: no model is called, so the demo works offline and costs nothing.</li><li><b>In production,</b> the same button sends the prospect’s signals to Claude through my own AI relay: access control, per-user usage caps, and a fallback model if one is down.</li><li><b>No invented facts:</b> the model only receives what is on the record (signals, notes, last contact). Prices and discounts never come from the AI.</li><li><b>Guardrails after the model:</b> the same tone check as here, then a human reads and clicks Send. Nothing leaves on its own.</li></ul><p class="pr-vraie-ia-t">Illustrative prompt (simplified, not the production text)</p><pre>SYSTEM  You write short B2B follow-up e-mails for {rep} at {company}.\n        Use only the facts provided. 90 words max, one clear question.\n        No apologies, no &quot;just checking in&quot;. Never mention prices.\nUSER    Prospect: {name}, {role} at {account} ({size} staff, {city}).\n        Signals: {top_signals}. Last contact: {last_touch}.</pre></details></section>';
 }
 function majRedac(p){
   var ta = document.getElementById('pr-ta'); if (!ta) return;

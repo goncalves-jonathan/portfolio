@@ -1,5 +1,7 @@
 # Sales tools, built in the field with AI
 
+[![tests](https://github.com/goncalves-jonathan/portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/goncalves-jonathan/portfolio/actions/workflows/tests.yml)
+
 I'm a salesperson who builds the tools my team uses every day. This repository is a portfolio of **five interactive demos** that mirror tools I designed, built and run in production — rebuilt here on **made-up data** so anyone can click around safely.
 
 **▶ Live site:** [goncalves-jonathan.github.io/portfolio](https://goncalves-jonathan.github.io/portfolio/) · **Start with the 2-minute guided tour** on the home page.
@@ -13,6 +15,23 @@ I'm a salesperson who builds the tools my team uses every day. This repository i
 | **Living catalogue** | A PDF nobody reads, prices that depend on the delivery area | Front-end craft, animation, lead signals |
 
 Each demo page has a **“Behind the scenes”** panel showing what the tool does in the background (CRM updates, team chat, tasks), and a **“The story”** section: pain points, why I built it, before / after, how, and the gains.
+
+## How I know it works
+The business rules of three demos live in small files that the pages **and** the tests load, so the tests check the code that actually runs:
+
+| Demo | File | What the tests prove |
+|---|---|---|
+| Quote signed online | `demos/devis/logic.js` | the price shown is right (plans, commitment discount, VAT, installation); a double click or a replay never creates a second deal |
+| Trade-show app | `demos/salon/logic.js` | the same contact typed differently is recognised as a duplicate; the send key depends on the content, never on the time |
+| Prospecting desk | `demos/prospection/logic.js` | the priority score is exactly the sum of the reasons shown; the tone guard flags weak openers and nothing else |
+
+```
+node --test "tests/*.test.js"
+```
+
+They run on every push (badge above). Each test was also checked against deliberately broken code: a wrong discount, a time-based key, a case-sensitive duplicate check, an uncapped score... every break makes at least one test fail.
+
+In the demos, the AI is **simulated** (pre-written sentences, no model called) so the site works offline and costs nothing; the prospecting demo explains how the real tool calls Claude through an AI relay with usage caps and human review.
 
 ## How I work
 1. **Observe** where the team loses time or deals, on real cases.
