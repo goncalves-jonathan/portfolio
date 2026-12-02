@@ -127,8 +127,8 @@
         "Drafts with a tone check, never sent without a human."
       ],
       [
-        "Used it on real calls",
-        "And removed everything that slowed me down."
+        "Kept it lean",
+        "Every extra click was removed before any new feature was added."
       ]
     ],
     "dessous": "A private page behind single sign-on, a serverless API for calls, tasks and queues, and an AI relay that can switch between models. No message leaves without a person clicking send.",

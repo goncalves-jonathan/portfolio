@@ -53,4 +53,4 @@ demos/<name>/         One self-contained page per demo
 The company in the demos, **Atelier Lumen** (office plants), and all its customers, people and figures are fictional.
 
 ## Contact
-jgoncalves77280 (at) gmail.com · [LinkedIn](https://www.linkedin.com/in/jonathan-goncalves) — open to AI-related roles and freelance projects, based in Barcelona.
+jgoncalves77280 (at) gmail.com · [LinkedIn](https://www.linkedin.com/in/jonathan-goncalves-736919170) — open to AI-related roles and freelance projects, based in Barcelona.
