@@ -129,8 +129,10 @@
 .sec-h{margin-top:52px}
 
 @container app (max-width:980px){
-  .ac-ouv{grid-template-columns:1fr;padding:30px 26px}
-  .ac-portrait{grid-row:1;width:min(240px,70%);margin:0 0 4px;justify-self:start}
+  .ac-ouv{grid-template-columns:1fr;padding:30px 26px;position:relative}
+  /* the polaroid sits top right, beside the text, instead of alone above it */
+  .ac-portrait{position:absolute!important;grid-row:auto;right:26px;top:-12px;width:min(210px,30%);margin:0}
+  .ac-ouv > div:first-child{padding-right:min(240px,33%)}
   .ac-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ac-methode{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ac-dessous{grid-template-columns:1fr}
@@ -140,6 +142,7 @@
 }
 @container app (max-width:760px){
   .ac-ouv{padding:22px 18px 24px}
+  .ac-ouv > div:first-child{padding-right:0}
   .ac-ouv .ac-dispo{max-width:calc(100% - 118px)}
   .ac-portrait{position:absolute!important;grid-row:auto;right:12px;top:-14px;margin:0}
   .ac-portrait .legende{display:none}
@@ -190,15 +193,13 @@
 .ac-film .sec-h{margin-top:0}
 .ac-film-cadre{position:relative;border-radius:var(--r3);overflow:hidden;background:var(--nuit);box-shadow:6px 9px 0 var(--carton);aspect-ratio:16/9}
 .ac-video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;background:var(--nuit)}
-.ac-film-ctl{position:absolute;right:14px;bottom:14px;display:flex;gap:10px}
+.ac-film-ctl{position:absolute;right:14px;top:14px;display:flex;gap:10px}
 .ac-film-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid #FFF8EC;background:rgba(15,61,39,.88);color:#FFF8EC;font:700 14.5px var(--sans);cursor:pointer}
-.ac-film-ctl button:focus-visible,.ac-film-play:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
-.ac-film-play{position:absolute;inset:0;margin:auto;width:112px;height:112px;border-radius:50%;border:4px solid #0F3D27;background:var(--citron);color:#0F3D27;font-size:40px;line-height:1;cursor:pointer;box-shadow:6px 8px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding-left:8px}
-.ac-film-play[hidden]{display:none}
+.ac-film-ctl button:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
 @container app (max-width:760px){
-  .ac-film-ctl{right:8px;bottom:8px;gap:6px}
+  .ac-film-ctl{right:8px;top:8px}
   .ac-film-ctl button{padding:0 12px;font-size:13.5px}
-  .ac-film-play{width:84px;height:84px;font-size:30px}
+}
 }
 @media (prefers-reduced-motion:reduce){.ac-outil,.ac-outil .aller .i{transition:none}}
 </style>
@@ -231,13 +232,11 @@
   <section class="ac-film" aria-labelledby="film-t">
     <div class="sec-h"><h2 class="h2" id="film-t">Watch my 50-second story</h2><span>Listen, build, teach: how I work, told as a little pixel-art quest.</span></div>
     <div class="ac-film-cadre">
-      <video id="ac-video" class="ac-video" muted loop playsinline preload="none" poster="video/story-poster.jpg" width="960" height="540"
+      <video id="ac-video" class="ac-video" controls muted loop playsinline preload="none" poster="video/story-poster.jpg" width="960" height="540"
         aria-label="Pixel-art film: three colleagues explain what slows them down, I build three tools with AI, teach the team, and the copy-paste monster leaves the office.">
         <source src="video/story.mp4" type="video/mp4">
       </video>
-      <button class="ac-film-play" type="button" id="ac-film-play" aria-label="Play the 50-second story" hidden>&#9654;</button>
       <div class="ac-film-ctl">
-        <button type="button" id="ac-film-pause" aria-pressed="false" hidden>Pause</button>
         <button type="button" id="ac-film-son" aria-pressed="false">Sound on</button>
       </div>
     </div>
@@ -452,30 +451,25 @@
   a.querySelector('span').textContent = m;
  })();
 // The story film: muted autoplay on computers while it is on screen; on phones, slow links or reduced motion, the
-// poster stays and nothing is downloaded until a tap. Sound and pause are always one button away.
+// poster stays and nothing is downloaded until play is pressed. The browser's own controls pause and seek; once
+// someone pauses, it stays paused. One big button turns the sound on.
 (function(){ var v = document.getElementById('ac-video'); if (!v) return;
-  var play = document.getElementById('ac-film-play'), pause = document.getElementById('ac-film-pause'), son = document.getElementById('ac-film-son');
+  var son = document.getElementById('ac-film-son');
   var c = navigator.connection || {}, calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var auto = !window.matchMedia('(max-width: 760px)').matches && !c.saveData && !/2g/.test(c.effectiveType || '') && !calme;
-  var parti = false;
-  // the big play button shows while paused, unless autoplay is about to take over
-  function etat(){ var p = v.paused; if (!p) parti = true;
-    play.hidden = !(p && (!auto || v.dataset.stop || v.dataset.bloque));
-    pause.hidden = !parti; pause.textContent = p ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', p ? 'true' : 'false');
-    son.textContent = v.muted ? 'Sound on' : 'Sound off'; son.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
-  function bloque(){ v.dataset.bloque = '1'; etat(); }
-  function lancer(){ delete v.dataset.stop; delete v.dataset.bloque; v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(bloque); }
-  play.addEventListener('click', lancer);
-  pause.addEventListener('click', function(){ if (v.paused) lancer(); else { v.pause(); v.dataset.stop = '1'; } });
-  son.addEventListener('click', function(){ v.muted = !v.muted; if (!v.muted && v.paused) lancer(); etat(); });
-  v.addEventListener('click', function(){ if (v.paused) lancer(); else { v.pause(); v.dataset.stop = '1'; } });
-  ['play', 'pause', 'volumechange'].forEach(function(e){ v.addEventListener(e, etat); });
+  var parMoi = false, vu = false;
+  function etat(){ son.textContent = v.muted ? 'Sound on' : 'Sound off'; son.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
+  son.addEventListener('click', function(){ v.muted = !v.muted; if (!v.muted && v.paused) { delete v.dataset.stop; v.play(); } etat(); });
+  v.addEventListener('volumechange', etat);
+  v.addEventListener('pause', function(){ if (!parMoi && vu) v.dataset.stop = '1'; parMoi = false; });
+  v.addEventListener('play', function(){ delete v.dataset.stop; });
   if (auto && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){
-      if (e.isIntersecting && !v.dataset.stop) { v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(bloque); }
-      else if (!e.isIntersecting && !v.paused) v.pause();
+      vu = e.isIntersecting;
+      if (e.isIntersecting && !v.dataset.stop && v.paused) { v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(function(){}); }
+      else if (!e.isIntersecting && !v.paused) { parMoi = true; v.pause(); }
     }); }, { threshold: 0.4 }).observe(v);
-  } else auto = false;
+  }
   etat();
 })();
 </script>
