@@ -142,3 +142,16 @@ html{color-scheme:light;scroll-behavior:smooth}
 .tour-pied .btn.sec{margin-left:0;background:transparent;color:var(--on-rail-on);border-color:color-mix(in srgb,var(--on-rail-on) 30%,transparent)}
 .tour-cible{outline:3px solid var(--cta)!important;outline-offset:4px;border-radius:var(--r2);transition:outline-color .3s}
 @media (max-width:760px){ .tour{left:12px;bottom:78px;padding:12px 14px;gap:7px} .tour .t{font-size:16px} .tour .comp{display:none} .tour p:not(.t){font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden} }
+
+/* Contact visible partout, et appel a l'action en fin d'histoire */
+.bar-top .crumb-role{color:var(--t3);font-weight:500;margin-left:2px;white-space:nowrap}
+.bar-top .btn-contact{white-space:nowrap}
+@container app (max-width:760px){
+  .bar-top .crumb-role{display:none}
+  .bar-top .btn-coulisses{padding:7px 10px}
+}
+@container app (max-width:420px){ .bar-top .btn-contact span{display:none} .bar-top .btn-contact{padding:7px 10px} }
+.hi-cta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:var(--r3);background:var(--brand-soft)}
+.hi-cta .h3{color:var(--brand-soft-t)}
+.hi-cta p{margin:4px 0 0;color:var(--brand-soft-t);max-width:52ch}
+.hi-cta-b{display:flex;flex-wrap:wrap;gap:8px}

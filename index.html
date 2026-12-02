@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Jonathan Goncalves · Demos</title>
-<meta name="description" content="Sales tools built in the field with AI, to try on made-up data.">
+<title>Jonathan Goncalves · Sales &amp; AI tool builder</title>
+<meta name="description" content="Salesperson and AI tool builder: five interactive demos on made-up data — quotes signed online, prospecting, trade shows, sales dashboards. Based in Barcelona.">
+<link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
+<meta property="og:title" content="Jonathan Goncalves · Sales &amp; AI tool builder">
+<meta property="og:description" content="Salesperson and AI tool builder: five interactive demos on made-up data — quotes signed online, prospecting, trade shows, sales dashboards. Based in Barcelona.">
+<meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/">
+<meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jonathan Goncalves, Sales and AI builder: five sales tools to try">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Jonathan Goncalves">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jonathan Goncalves", "jobTitle": "Sales & AI tool builder (RevOps, sales automation)", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "url": "https://goncalves-jonathan.github.io/portfolio/", "sameAs": ["https://www.linkedin.com/in/jonathan-goncalves", "https://github.com/goncalves-jonathan"], "knowsLanguage": ["fr", "en", "es"], "knowsAbout": ["Sales automation", "RevOps", "Claude Code", "HubSpot", "AI enablement"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
@@ -20,6 +33,18 @@
 .ac-intro .lead{max-width:52ch}
 .ac-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .ac-tete{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ac-qui{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ac-photo{width:56px;height:56px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font:800 20px var(--serif);flex:none}
+.ac-nom{margin:0;font:800 22px/1.15 var(--serif);letter-spacing:-.02em}
+.ac-role{margin:2px 0 0;color:var(--t2);font-weight:600}
+.ac-intro .ac-dispo{white-space:normal;line-height:1.35;padding:5px 12px}
+.ac-about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.ac-parcours p{margin:0 0 10px;color:var(--t2)}
+.ac-parcours p:last-child{margin-bottom:0}
+.ac-fiche dl{margin:0;display:grid;gap:12px}
+.ac-fiche dt{font-size:var(--fs1);letter-spacing:.08em;text-transform:uppercase;color:var(--t3);font-weight:700}
+.ac-fiche dd{margin:2px 0 0}
+.ac-fiche .ac-actions{margin-top:18px}
 .ac-tete .seg{margin-left:auto}
 .ac-dispo{display:inline-flex;align-items:center;gap:7px}
 .ac-dispo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);animation:pouls 2s infinite}
@@ -87,6 +112,7 @@
   .ac-demos,.ac-savoir,.ac-methode{grid-template-columns:1fr}
   .ac-demo.vedette{grid-template-columns:1fr}
   .ac-tete .seg{margin-left:0}
+  .ac-about{grid-template-columns:1fr}
   .ac-contact{padding:22px}
 }
 </style>
@@ -96,14 +122,16 @@
 
   <section class="ac-heros">
     <div class="ac-intro">
-      <div class="ac-tete">
-        <span class="pill brand ac-dispo">Sales · Barcelona · Open to AI roles and freelance work</span>
+      <div class="ac-qui">
+        <span class="ac-photo" aria-hidden="true">JG</span>
+        <div><p class="ac-nom">Jonathan Goncalves</p><p class="ac-role">Sales × AI builder · Barcelona, Spain</p></div>
       </div>
+      <span class="pill brand ac-dispo">Open to AI automation &amp; RevOps roles · Freelance projects</span>
       <h1 class="h1">I sell, and I build <em>the tools</em> that help sell.</h1>
       <p class="lead">I start from what a sales team actually goes through, I build with AI, and these tools run in production. Here are five demos you can try on made-up data: click anywhere, nothing breaks.</p>
       <div class="ac-actions">
         <a class="btn primary lg" href="index.html?tour=0">Take the 2-minute tour<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn sec lg" href="#competences">See my skills</a>
+        <a class="btn sec lg" href="#about">About me &amp; CV</a>
       </div>
     </div>
     <aside class="ac-bref">
@@ -171,6 +199,31 @@
     <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Protected data</b><p>Customer data stays where it belongs: limited access, secrets never in the code.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/ventes/index.html">Sales dashboard</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
   </div>
 
+  <div class="sec-h" id="about"><h2 class="h2">About me</h2><span>The short version of my CV.</span></div>
+  <section class="ac-about">
+    <div class="card ac-parcours rev">
+      <div class="ac-qui">
+        <span class="ac-photo" aria-hidden="true">JG</span>
+        <div><p class="ac-nom">Jonathan Goncalves</p><p class="ac-role">Sales × AI builder</p></div>
+      </div>
+      <p>I've spent 7+ years in B2B sales. Today I'm a Business Development Manager at a B2B subscription company in Barcelona, selling to the French market: new business, the account portfolio, SDR coaching and trade shows.</p>
+      <p>Along the way I became the team's tool builder. With Claude Code, I designed and shipped the quote, signature, trade-show and prospecting tools my colleagues use, connected to the CRM and the ERP.</p>
+      <p>Before that: B2B business developer at a 1,000-person tech scale-up, and account manager in industrial B2B services in Paris. Master's in Sales Engineering &amp; Complex Sales (INSEEC, Paris).</p>
+    </div>
+    <div class="card ac-fiche rev">
+      <dl>
+        <div><dt>Looking for</dt><dd>AI automation &amp; enablement, RevOps or GTM engineering roles, or freelance sales-automation projects for SMEs.</dd></div>
+        <div><dt>Based in</dt><dd>Barcelona, Spain · EU citizen · on-site, hybrid or remote</dd></div>
+        <div><dt>Languages</dt><dd>French (native) · English (C2) · Spanish (B2, daily use at work)</dd></div>
+        <div><dt>Works with</dt><dd>Claude &amp; Claude Code · HubSpot · Odoo · REST APIs · JavaScript · serverless functions · SQL</dd></div>
+      </dl>
+      <div class="ac-actions">
+        <a class="btn primary" id="ac-cv" href="#contact" data-u="jgoncalves77280" data-d="gmail.com"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Ask for my CV</a>
+        <a class="btn sec" href="https://www.linkedin.com/in/jonathan-goncalves" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
   <div class="sec-h" id="methode"><h2 class="h2">How I work</h2><span>No “AI magic”: the same method for every tool.</span></div>
   <div class="ac-methode">
     <div class="card rev"><b>Observe</b><p>Find where the team loses time or deals, on real cases.</p></div>
@@ -195,7 +248,9 @@
 (function(){ var a = document.getElementById('ac-mail'); if (!a) return;
   var m = a.dataset.u + '@' + a.dataset.d;
   a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Hello Jonathan (from your portfolio)');
-  a.querySelector('span').textContent = m; })();
+  a.querySelector('span').textContent = m;
+  var cv = document.getElementById('ac-cv');
+  if (cv) cv.href = 'mailto:' + m + '?subject=' + encodeURIComponent('CV request (from your portfolio)'); })();
 </script>
 </body>
 </html>
