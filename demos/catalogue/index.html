@@ -1,0 +1,1273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Demo · Living catalogue</title><meta name="description" content="Demo on fictional data: a living plant catalogue that guides the visitor, prices by city, and alerts the sales rep.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<style>
+/* Page-specific tokens (foliage, pots, decor): declared once here */
+body[data-page="catalogue"]{
+  --ca-f1:#2C6A3E; --ca-f2:#3F8B50; --ca-f3:#69AF68; --ca-f4:#B5DA9C; --ca-panache:#E6E2A6;
+  --ca-gris:#8EA587; --ca-gris-2:#A9BBA0; --ca-aloe:#7FA88F; --ca-tige:#5D7B3B; --ca-tronc:#8A6A4A;
+  --ca-terre:#D9774A; --ca-terre-2:#BC6238; --ca-terreau:#5A4030; --ca-pot:#F5F0E7; --ca-pot-2:#E0D7C6;
+  --ca-noir:#3D3B36; --ca-noir-2:#2C2A26; --ca-osier:#C99B66; --ca-osier-2:#A97C4C;
+  --ca-rose:#C9577A; --ca-rose-2:#E7A3B7; --ca-fleur:#FFFDF6; --ca-orange:#F28C28; --ca-bleu:#3D5AA8;
+  --ca-reflet:rgba(255,255,255,.28); --ca-trou:#F3EBDD;
+  --ca-mur:#F3EBDD; --ca-mur-2:#EADFCB; --ca-sol:#D9C4A3; --ca-sol-2:#C7AE88; --ca-bois:#C79A6B; --ca-bois-2:#A77B4F;
+  --ca-ciel:#A9D8EE; --ca-ciel-2:#E6F4FA; --ca-nuit:#7E8BA3; --ca-nuit-2:#B9C1CF; --ca-soleil:#FFD27A;
+  --ca-ville:#9AB0C2; --ca-ville-2:#7F97AB; --ca-mer:#6FB8D3; --ca-colline:#9CC48A; --ca-colline-2:#7FAE70;
+  --ca-ecran:#26332D; --ca-ecran-2:#34463D; --ca-sombre:#1E2430; --ca-rayon:rgba(255,224,150,.55);
+  --ca-joue:#F3A0A0; --ca-encre:#2A241C; --ca-blanc:#FFFFFF;
+}
+/* Colours of the drawings (cards, scene, Pico) */
+.ca-svg .cf1{fill:var(--ca-f1)}.ca-svg .cf2{fill:var(--ca-f2)}.ca-svg .cf3{fill:var(--ca-f3)}.ca-svg .cf4{fill:var(--ca-f4)}
+.ca-svg .cpa{fill:var(--ca-panache)}.ca-svg .cgr{fill:var(--ca-gris)}.ca-svg .cgr2{fill:var(--ca-gris-2)}.ca-svg .cal{fill:var(--ca-aloe)}
+.ca-svg .cte{fill:var(--ca-terre)}.ca-svg .cte2{fill:var(--ca-terre-2)}.ca-svg .cterreau{fill:var(--ca-terreau)}
+.ca-svg .cpo{fill:var(--ca-pot)}.ca-svg .cpo2{fill:var(--ca-pot-2)}.ca-svg .cno{fill:var(--ca-noir)}.ca-svg .cno2{fill:var(--ca-noir-2)}
+.ca-svg .cbo{fill:var(--ca-osier)}.ca-svg .cbo2{fill:var(--ca-osier-2)}.ca-svg .sbo{fill:none;stroke:var(--ca-osier-2);stroke-width:1.2}
+.ca-svg .cro{fill:var(--ca-rose)}.ca-svg .cro2{fill:var(--ca-rose-2)}.ca-svg .cfl{fill:var(--ca-fleur)}.ca-svg .cor{fill:var(--ca-orange)}.ca-svg .cbl{fill:var(--ca-bleu)}
+.ca-svg .cre{fill:var(--ca-reflet)}.ca-svg .ctrou{fill:var(--ca-trou)}.ca-svg .cso{fill:var(--ca-soleil)}
+.ca-svg .st{fill:none;stroke:var(--ca-tige);stroke-linecap:round}
+.ca-svg .str{fill:none;stroke:var(--ca-tronc);stroke-linecap:round}
+.ca-svg .sv{fill:none;stroke:var(--ca-f4);stroke-width:1;stroke-linecap:round;opacity:.75}
+.ca-svg .svr{fill:none;stroke:var(--ca-rose);stroke-width:1.2;stroke-linecap:round}
+.ca-svg .stf1{fill:none;stroke:var(--ca-f1);stroke-linecap:round}
+.ca-svg .stf3{fill:none;stroke:var(--ca-f3);stroke-linecap:round}
+.ca-svg .stpa{fill:none;stroke:var(--ca-panache);stroke-linecap:round}
+.ca-svg .stso{fill:none;stroke:var(--ca-soleil);stroke-linecap:round}
+.ca-svg .bord{stroke:var(--ca-panache);stroke-width:1.6}
+/* Gentle sway of the foliage */
+.ca-feuillage{transform-box:fill-box;transform-origin:50% 100%;animation:ca-balance 5s ease-in-out infinite alternate}
+@keyframes ca-balance{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+
+/* Layout */
+.ca-gauche{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ca-sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ca-sec-h p{margin:0;color:var(--t2);font-size:var(--fs2)}
+
+/* Scene */
+.ca-scene{position:relative;border-radius:var(--r3);overflow:hidden;border:1.5px solid var(--line);background:var(--ca-mur);box-shadow:var(--shadow)}
+.ca-scene-svg{display:block;width:100%;height:auto}
+.ca-scene-leg{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.ca-scene-leg .pill{background:var(--surf);box-shadow:0 4px 14px -8px rgba(23,21,15,.4)}
+.ca-scene-vide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surf);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:var(--fs2);color:var(--t2);display:flex;gap:8px;align-items:center;transition:opacity .4s,transform .4s;white-space:nowrap;box-shadow:var(--shadow)}
+.ca-scene-vide.parti{opacity:0;transform:translate(-50%,-30%);pointer-events:none}
+.ca-scene-vide .i{color:var(--brand-t)}
+.ca-pousse{transform-box:fill-box;transform-origin:50% 100%;animation:ca-pousse .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes ca-pousse{0%{transform:scale(.05,0);opacity:0}40%{opacity:1}100%{transform:none;opacity:1}}
+.ca-part{transform-box:fill-box;transform-origin:50% 100%;animation:ca-part .38s ease-in both}
+@keyframes ca-part{to{transform:scale(.2,0);opacity:0}}
+.ca-etinc circle{animation:ca-etinc 1s ease-out both}
+@keyframes ca-etinc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.ca-nuages{animation:ca-nuages 26s linear infinite}
+@keyframes ca-nuages{from{transform:translateX(-60px)}to{transform:translateX(90px)}}
+.ca-ciel-a{stop-color:var(--ca-ciel);transition:stop-color .8s}.ca-ciel-b{stop-color:var(--ca-ciel-2);transition:stop-color .8s}
+.ca-rayon{fill:var(--ca-rayon);opacity:.45;transition:opacity .8s}
+.ca-soleil{fill:var(--ca-soleil);opacity:.55;transition:opacity .8s}
+.ca-voile{fill:var(--ca-sombre);opacity:0;transition:opacity .8s;pointer-events:none}
+.ca-scene-svg[data-lumiere="sombre"] .ca-ciel-a{stop-color:var(--ca-nuit)}
+.ca-scene-svg[data-lumiere="sombre"] .ca-ciel-b{stop-color:var(--ca-nuit-2)}
+.ca-scene-svg[data-lumiere="sombre"] .ca-rayon,.ca-scene-svg[data-lumiere="sombre"] .ca-soleil{opacity:0}
+.ca-scene-svg[data-lumiere="sombre"] .ca-voile{opacity:.2}
+.ca-scene-svg[data-lumiere="soleil"] .ca-rayon{opacity:1}
+.ca-scene-svg[data-lumiere="soleil"] .ca-soleil{opacity:1}
+.ca-vue{opacity:0;transition:opacity .7s}
+.ca-scene-svg[data-zone="paris"] .ca-vue-paris,.ca-scene-svg[data-zone="bcn"] .ca-vue-bcn,.ca-scene-svg[data-zone="eu"] .ca-vue-eu{opacity:1}
+.ca-scene-svg .cville{fill:var(--ca-ville)}.ca-scene-svg .cville2{fill:var(--ca-ville-2)}.ca-scene-svg .cmer{fill:var(--ca-mer)}
+.ca-scene-svg .ccol{fill:var(--ca-colline)}.ca-scene-svg .ccol2{fill:var(--ca-colline-2)}
+.ca-scene-svg .cmur{fill:var(--ca-mur)}.ca-scene-svg .cmur2{fill:var(--ca-mur-2)}.ca-scene-svg .csol{fill:var(--ca-sol)}.ca-scene-svg .ssol{fill:none;stroke:var(--ca-sol-2);stroke-width:1.5}
+.ca-scene-svg .cbois{fill:var(--ca-bois)}.ca-scene-svg .cbois2{fill:var(--ca-bois-2)}.ca-scene-svg .cecran{fill:var(--ca-ecran)}.ca-scene-svg .cecran2{fill:var(--ca-ecran-2)}
+.ca-scene-svg .sbrand{fill:none;stroke:var(--ca-f3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ca-scene-svg .saig{fill:none;stroke:var(--ca-encre);stroke-width:2;stroke-linecap:round}
+.ca-scene-svg .spo2{fill:none;stroke:var(--ca-pot-2);stroke-width:2}
+
+/* Zones */
+.ca-zones-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ca-zone{appearance:none;text-align:left;border:1.5px solid var(--line-s);background:var(--surf);border-radius:18px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;min-height:64px;transition:border-color .2s,background .2s,transform .2s}
+.ca-zone:hover{border-color:var(--t3);transform:translateY(-2px)}
+.ca-zone .i{grid-row:span 2;color:var(--t3)}
+.ca-zone b{font:800 16px var(--serif);letter-spacing:-.01em}
+.ca-zone span{font-size:var(--fs1);color:var(--t2)}
+.ca-zone[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.ca-zone[aria-pressed="true"] .i{color:var(--brand-t)}
+.ca-zone-info{margin:12px 0 0}
+.ca-zones.attente{border-color:var(--cta);box-shadow:0 0 0 4px var(--cta-soft)}
+
+/* Quiz */
+.ca-quiz{background:var(--surf-2);border-color:transparent}
+.ca-qs{display:grid;gap:12px}
+.ca-q{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.ca-q .lbl{min-width:190px}
+.ca-quiz-pied{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.ca-reco{margin-top:14px;background:var(--surf);border-radius:var(--r2);padding:14px;display:grid;gap:10px;animation:ca-entre .45s ease-out both}
+.ca-reco-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ca-reco-it{display:flex;align-items:center;gap:8px;background:var(--surf-2);border-radius:14px;padding:6px 10px 6px 6px;font-size:var(--fs2);animation:ca-entre .4s ease-out both}
+.ca-reco-it svg{width:34px;height:40px;flex:none}
+.ca-reco-it b{display:block;font-size:13px;line-height:1.2}
+.ca-reco-it span{font-size:var(--fs1);color:var(--t2)}
+
+/* Filters */
+.ca-filtres{display:grid;gap:12px}
+.ca-recherche .inp{padding:6px 12px}
+.ca-recherche input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:var(--fs3);min-height:30px}
+.ca-recherche .inp:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.ca-fgr{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ca-fgr .lbl{min-width:118px}
+.ca-compte{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:36px}
+.ca-compte b{font:800 18px var(--serif)}
+
+/* Cards */
+.ca-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.ca-carte{background:var(--surf);border:1.5px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.ca-carte:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-line)}
+.ca-carte.pris{border-color:var(--brand)}
+.ca-grille.anim .ca-carte{animation:ca-entre .45s ease-out both;animation-delay:calc(var(--i) * 30ms)}
+@keyframes ca-entre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ca-ill{position:relative;background:linear-gradient(to bottom,var(--ca-mur) 80%,var(--ca-mur-2) 80%);aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.ca-ill .ca-svg{height:90%;width:auto;transition:transform .4s cubic-bezier(.3,1.4,.5,1);margin-top:6%}
+.ca-carte:hover .ca-ill .ca-svg{transform:translateY(-4px) scale(1.07)}
+.ca-ill .ca-badge{position:absolute;top:8px;left:8px}
+.ca-ill .ca-alerte{position:absolute;bottom:8px;left:8px;right:8px;justify-content:center;white-space:normal;text-align:center}
+.ca-bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ca-nom{font:800 17px/1.15 var(--serif);letter-spacing:-.02em;margin:0}
+.ca-sur{margin:2px 0 0;font-size:var(--fs1);color:var(--t2)}
+.ca-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ca-tags .pill{font-size:11px;padding:2px 8px}
+.ca-pied{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ca-prix{line-height:1.1}
+.ca-prix b{font:800 21px var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ca-prix span{font-size:var(--fs1);color:var(--t2)}
+.ca-sans-prix{font-size:var(--fs1);color:var(--t3);font-weight:700}
+.ca-vide{grid-column:1/-1;text-align:center;padding:30px 16px;color:var(--t2)}
+
+/* Pico */
+.ca-pico{display:flex;align-items:flex-start;gap:10px;position:relative}
+.ca-pico-btn{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:80px;flex:none;border-radius:20px}
+.ca-pico-svg{display:block;width:100%;height:auto;overflow:visible}
+.ca-pico-corps{animation:ca-flotte 3.2s ease-in-out infinite}
+@keyframes ca-flotte{50%{transform:translateY(-2px)}}
+.ca-pico-btn.saut .ca-pico-svg{animation:ca-saut .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ca-saut{0%{transform:none}35%{transform:translateY(-10px) scale(1.04,.96)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+.ca-pico-pousse{transform-box:fill-box;transform-origin:50% 100%;animation:ca-balance 2.6s ease-in-out infinite alternate}
+.ca-oeil{transform-box:fill-box;transform-origin:center;animation:ca-cligne 4.6s infinite}
+@keyframes ca-cligne{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ca-pico-svg .cnoir{fill:var(--ca-encre)}.ca-pico-svg .snoir{fill:none;stroke:var(--ca-encre);stroke-width:3;stroke-linecap:round}
+.ca-pico-svg .cblanc{fill:var(--ca-blanc)}.ca-pico-svg .cjoue{fill:var(--ca-joue);opacity:.7}
+.ca-pico-svg .ztxt{font:800 15px var(--serif);fill:var(--ca-encre)}
+.y-joie,.y-dort,.s-inquiet,.b-joie,.b-inquiet,.b-surpris,.b-dort,.z-dort{display:none}
+[data-humeur="joie"] .y-ouverts,[data-humeur="joie"] .b-neutre{display:none}
+[data-humeur="joie"] .y-joie,[data-humeur="joie"] .b-joie{display:inline}
+[data-humeur="inquiet"] .s-inquiet,[data-humeur="inquiet"] .b-inquiet{display:inline}
+[data-humeur="inquiet"] .b-neutre{display:none}
+[data-humeur="surpris"] .b-surpris{display:inline}
+[data-humeur="surpris"] .b-neutre{display:none}
+[data-humeur="surpris"] .y-ouverts{transform:scale(1.22);transform-box:fill-box;transform-origin:center}
+[data-humeur="dort"] .y-ouverts,[data-humeur="dort"] .b-neutre{display:none}
+[data-humeur="dort"] .y-dort,[data-humeur="dort"] .b-dort,[data-humeur="dort"] .z-dort{display:inline}
+.z-dort text{animation:ca-zzz 2.4s ease-in-out infinite}
+.z-dort text:nth-child(2){animation-delay:.8s}
+@keyframes ca-zzz{0%{opacity:0;transform:translate(0,0)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+.ca-bulle{position:relative;flex:1;min-width:0;background:var(--surf);border:1.5px solid var(--line);border-radius:18px;padding:10px 12px 8px;box-shadow:var(--shadow);font-size:var(--fs2);line-height:1.45;transition:opacity .3s,transform .3s}
+.ca-bulle::before{content:"";position:absolute;left:-8px;top:28px;width:14px;height:14px;background:var(--surf);border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg)}
+.ca-bulle p{margin:0}
+.ca-bulle.pop{animation:ca-bulle .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ca-bulle{from{transform:scale(.92);opacity:.3}to{transform:none;opacity:1}}
+.ca-bulle.muet{background:var(--surf-2);color:var(--t2);box-shadow:none}
+.ca-bulle.muet::before{background:var(--surf-2)}
+.ca-chut{appearance:none;border:0;background:none;color:var(--brand-t);font:700 12px var(--sans);cursor:pointer;padding:6px 0 2px;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+.ca-chut:hover{text-decoration:underline}
+
+/* Ticket */
+.ca-tk-zone{display:flex;gap:6px;flex-wrap:wrap}
+.ca-lignes{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:8px;max-height:max(108px,calc(100vh - 650px));overflow-y:auto;overscroll-behavior:contain}
+.ca-ligne{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"ill nom mt" "ill pu stp";gap:2px 8px;align-items:center;padding:6px 6px 6px 0;border-bottom:1px dashed var(--line)}
+.ca-ligne.neuve{animation:ca-entre .4s ease-out both}
+.ca-ligne svg{grid-area:ill;width:36px;height:44px}
+.ca-ligne .nm{grid-area:nom;font-weight:700;font-size:14px;line-height:1.2}
+.ca-ligne .pu{grid-area:pu;font-size:var(--fs1);color:var(--t3)}
+.ca-ligne .mt{grid-area:mt;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ca-ligne .stp{grid-area:stp;justify-self:end;padding:2px}
+.ca-ligne .stp button{width:32px;height:32px;font-size:16px}
+.ca-ligne .stp span{min-width:22px}
+.ca-tk-vide{margin:0;font-size:var(--fs2);color:var(--t2);background:var(--surf-2);border-radius:14px;padding:12px}
+.ca-raison{margin:0;font-size:var(--fs1);color:var(--t2);text-align:center}
+.ca-tk-pied{display:flex;justify-content:center}
+#ca-ticket:focus{outline:none}
+.ca-cible{animation:ca-cible .5s ease}
+@keyframes ca-cible{40%{transform:scale(1.03)}}
+.ca-vol{position:fixed;z-index:70;pointer-events:none;margin:0}
+
+/* Bottom bar (phone) */
+.ca-bbar-pico{flex:none}
+
+/* Phone */
+@container app (max-width:760px){
+  .ca-zones-l{grid-template-columns:1fr}
+  .ca-zone{min-height:54px;padding:10px 12px}
+  .ca-q .lbl,.ca-fgr .lbl{min-width:0;width:100%}
+  .ca-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ca-bd{padding:10px 10px 12px}
+  .ca-nom{font-size:15.5px}
+  .ca-pied .btn{width:100%}
+  .ca-scene-leg{left:8px;top:8px}
+  .ca-scene-leg .pill{font-size:11px}
+  .ca-scene-vide{font-size:12px;padding:6px 12px}
+  .ca-ill .ca-alerte{font-size:10.5px}
+  /* Pico moves into the bottom bar, the bubble sits above the bar */
+  .bbar .ca-pico{position:static}
+  .bbar .ca-pico-btn{width:46px}
+  .bbar .ca-bulle{position:absolute;left:8px;right:8px;bottom:calc(100% + 12px);z-index:9}
+  .bbar .ca-bulle::before{left:24px;top:auto;bottom:-8px;transform:rotate(-45deg)}
+  .bbar .ca-bulle.cache{opacity:0;transform:translateY(8px);pointer-events:none}
+  .bbar .ca-bulle.muet{display:none}
+}
+</style></head>
+<body data-page="catalogue" data-racine="../../" data-titre="Living catalogue" data-coulisses="flottant">
+<main class="content">
+  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">The catalogue that <em>advises</em> and tips off sales</h1><p class="lead">A PDF catalogue ends up in a folder. This one walks the visitor through, plant by plant, shows the prices for their city and alerts the sales rep as soon as interest heats up.</p></div></div>
+  <div class="pourquoi"><div class="card"><b>The problem</b><p>The PDF catalogue goes out by email, nobody reads it, and the sales rep never knows who opened it.</p></div><div class="card"><b>What the tool does</b><p>The visitor builds their office, Pico the mascot gives advice, prices follow their city, and the quote request arrives ready to go.</p></div><div class="card"><b>What it shows</b><p>A living client page wired to the CRM and the team chat: interest signals, guardrails and a follow-up task.</p></div></div>
+
+  <div class="cols">
+    <div class="ca-gauche">
+      <!-- Scene: the desk where the chosen plants grow -->
+      <div class="ca-scene" id="ca-scene" data-tour>
+        <svg class="ca-svg ca-scene-svg" id="ca-scene-svg" viewBox="0 0 1000 320" role="img" aria-labelledby="ca-scene-titre" data-lumiere="" data-zone="">
+          <title id="ca-scene-titre">Your office: the plants you pick appear here</title>
+          <defs>
+            <clipPath id="ca-clip-fen"><rect x="340" y="44" width="172" height="146" rx="3"/></clipPath>
+            <linearGradient id="ca-g-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ca-ciel-a"/><stop offset="1" class="ca-ciel-b"/></linearGradient>
+          </defs>
+          <rect class="cmur" x="0" y="0" width="1000" height="272"/>
+          <rect class="cmur2" x="0" y="228" width="1000" height="44"/>
+          <rect class="csol" x="0" y="272" width="1000" height="48"/>
+          <path class="ssol" d="M0 290H1000M0 306H1000M80 272V290M240 272V290M400 272V290M560 272V290M720 272V290M880 272V290M150 290V306M310 290V306M470 290V306M630 290V306M790 290V306M60 306V320M220 306V320M380 306V320M540 306V320M700 306V320M860 306V320"/>
+          <rect class="cbois2" x="0" y="268" width="1000" height="5"/>
+          <!-- Window: sky, view depending on the city, sun, clouds -->
+          <rect class="cpo" x="330" y="34" width="192" height="166" rx="6"/>
+          <g clip-path="url(#ca-clip-fen)">
+            <rect x="340" y="44" width="172" height="146" fill="url(#ca-g-ciel)"/>
+            <circle class="ca-soleil" cx="476" cy="78" r="16"/>
+            <g class="ca-nuages"><ellipse class="cfl" cx="380" cy="72" rx="20" ry="7"/><ellipse class="cfl" cx="394" cy="66" rx="12" ry="7"/><ellipse class="cfl" cx="450" cy="104" rx="16" ry="5"/></g>
+            <g class="ca-vue ca-vue-paris"><path class="cville" d="M340 190V150H356V140H366V150H384V132L396 124L408 132V150H420V144H436V156H452V136H462V128H468V136H478V150H494V140H512V190Z"/><path class="cville2" d="M340 190V166H372V158H398V170H430V162H468V172H512V190Z"/></g>
+            <g class="ca-vue ca-vue-bcn"><rect class="cmer" x="340" y="160" width="172" height="30"/><path class="cville2" d="M340 162V150H352V156H366V144H380V162Z"/><path class="str" stroke-width="3" d="M470 190C468 172 472 160 476 146"/><g transform="translate(476 146)"><path class="cf2" d="M0 0C-10 -6 -20 -2 -26 6C-16 0 -8 0 0 0ZM0 0C10 -6 20 -2 26 6C16 0 8 0 0 0ZM0 0C-4 -10 -2 -18 6 -22C2 -14 2 -6 0 0ZM0 0C-8 -8 -16 -10 -22 -6C-14 -6 -6 -4 0 0Z"/></g></g>
+            <g class="ca-vue ca-vue-eu"><path class="ccol2" d="M340 190V150L380 120L420 146L456 126L512 158V190Z"/><path class="ccol" d="M340 190V170C380 150 420 168 450 156C480 146 500 160 512 164V190Z"/></g>
+          </g>
+          <rect class="cpo" x="424" y="44" width="5" height="146"/><rect class="cpo" x="340" y="114" width="172" height="5"/>
+          <rect class="cpo2" x="322" y="196" width="208" height="9" rx="3"/>
+          <polygon class="ca-rayon" points="342,205 512,205 660,320 372,320"/>
+          <!-- Clock (real time) -->
+          <circle class="cpo" cx="232" cy="84" r="24"/><circle class="spo2" cx="232" cy="84" r="20" fill="none"/>
+          <line class="saig" id="ca-h-heure" x1="232" y1="84" x2="232" y2="72"/><line class="saig" id="ca-h-min" x1="232" y1="84" x2="232" y2="66" style="stroke-width:1.4"/>
+          <!-- Shelf and books -->
+          <rect class="cbois" x="556" y="104" width="270" height="7" rx="2"/>
+          <rect class="cbois2" x="570" y="111" width="6" height="12"/><rect class="cbois2" x="806" y="111" width="6" height="12"/>
+          <rect class="cte" x="796" y="72" width="8" height="32" rx="1"/><rect class="cbl" x="805" y="76" width="7" height="28" rx="1"/><rect class="cso" x="813" y="80" width="9" height="24" rx="1" transform="rotate(8 817 104)"/>
+          <!-- Desk, computer, mug -->
+          <rect class="cbois2" x="548" y="214" width="8" height="58"/><rect class="cbois2" x="806" y="214" width="8" height="58"/>
+          <rect class="cbois" x="532" y="206" width="298" height="10" rx="3"/>
+          <rect class="cecran" x="644" y="156" width="78" height="48" rx="4"/><rect class="cecran2" x="649" y="161" width="68" height="36" rx="2"/>
+          <polyline class="sbrand" points="655,190 668,182 680,186 694,172 708,176"/>
+          <rect class="cpo2" x="632" y="202" width="102" height="5" rx="2"/>
+          <rect class="cpo" x="738" y="190" width="13" height="16" rx="2"/><path class="spo2" d="M751 194C758 194 758 202 751 202"/>
+          <!-- Plant layers: wall (shelf), desk, floor, front -->
+          <g id="ca-l-mur"></g><g id="ca-l-bureau"></g><g id="ca-l-sol"></g><g id="ca-l-avant"></g>
+          <rect class="ca-voile" x="0" y="0" width="1000" height="320"/>
+        </svg>
+        <div class="ca-scene-leg" id="ca-scene-leg"></div>
+        <div class="ca-scene-vide" id="ca-scene-vide" aria-hidden="true"><svg class="i s" aria-hidden="true"><use href="#i-leaf"/></svg>Add a plant: it grows right here</div>
+      </div>
+
+      <!-- Delivery zone -->
+      <section class="card ca-zones" id="ca-zones" aria-labelledby="ca-zones-t">
+        <div class="ca-sec-h"><h2 class="h3" id="ca-zones-t">Where should we deliver?</h2><p>Prices and delivery depend on it.</p></div>
+        <div class="ca-zones-l" id="ca-zones-l"></div>
+        <p class="small t2 ca-zone-info" id="ca-zone-info">No city chosen yet: prices stay hidden until then.</p>
+      </section>
+
+      <!-- Quiz -->
+      <section class="card ca-quiz" aria-labelledby="ca-quiz-t">
+        <div class="ca-sec-h"><h2 class="h3" id="ca-quiz-t">Not sure? Three questions.</h2><p>Pico picks a selection for your office.</p></div>
+        <div class="ca-qs" id="ca-qs"></div>
+        <div class="ca-quiz-pied"><button class="btn brand" type="button" data-act="reco" data-k="reco" id="ca-reco-btn" disabled></button><span class="small t3" id="ca-quiz-aide">Answer the three questions first.</span></div>
+        <div id="ca-reco"></div>
+      </section>
+
+      <!-- Filters and search -->
+      <section class="ca-filtres" aria-label="Filters">
+        <div class="ca-sec-h" style="margin:0"><h2 class="h3">All plants</h2><p>Every plant comes with its pot, delivery and care.</p></div>
+        <div class="ca-recherche"><label class="sr" for="ca-q">Search for a plant</label><div class="inp"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg><input id="ca-q" type="search" placeholder="Search: palm, flower, hanging…" autocomplete="off"></div></div>
+        <div class="ca-fgr"><span class="lbl" id="ca-l-lum">Light it needs</span><div class="chips" id="ca-f-lum" role="group" aria-labelledby="ca-l-lum"></div></div>
+        <div class="ca-fgr"><span class="lbl" id="ca-l-taille">Size</span><div class="chips" id="ca-f-taille" role="group" aria-labelledby="ca-l-taille"></div></div>
+        <div class="ca-fgr"><span class="lbl" id="ca-l-plus">Perks</span><div class="chips" id="ca-f-plus" role="group" aria-labelledby="ca-l-plus"></div></div>
+        <div class="ca-compte"><b id="ca-compte" aria-live="polite"></b><button class="btn ghost sm" type="button" data-act="effacer" data-k="effacer" id="ca-effacer" hidden>Clear filters</button></div>
+      </section>
+      <div class="ca-grille" id="ca-grille"></div>
+    </div>
+
+    <!-- Sticky column: Pico + ticket -->
+    <div class="sticky" id="ca-col">
+      <div id="ca-pico-bureau"></div>
+      <section class="tk" id="ca-ticket" tabindex="-1" aria-labelledby="ca-tk-t"></section>
+    </div>
+  </div>
+
+  <!-- Bottom bar on phone -->
+  <div class="bbar">
+    <div class="ca-bbar-pico" id="ca-pico-tel"></div>
+    <div class="sum"><b id="ca-bb-tot">—</b><span id="ca-bb-txt">0 plants</span></div>
+    <button class="btn primary sm" type="button" data-act="voir-sel" data-k="voir-sel">My selection</button>
+  </div>
+
+  <!-- Pico (moved between the column and the bottom bar depending on the width) -->
+  <div class="ca-pico" id="ca-pico">
+    <button class="ca-pico-btn" type="button" data-act="pico" data-k="pico" aria-label="Pico, the catalogue mascot. Click to chat.">
+      <svg class="ca-svg ca-pico-svg" id="ca-pico-svg" viewBox="0 0 120 132" aria-hidden="true" data-humeur="neutre">
+        <g class="ca-pico-corps">
+          <g class="ca-pico-pousse">
+            <path class="st" stroke-width="3.4" d="M60 44Q57 30 61 16"/>
+            <path class="cf3" d="M60 28C50 18 38 20 34 26C42 32 52 32 60 28Z"/>
+            <path class="cf2" d="M61 20C68 8 82 8 88 14C80 22 70 24 61 20Z"/>
+          </g>
+          <path class="cte" d="M23 52H97L88 126H32Z"/>
+          <rect class="cte2" x="16" y="40" width="88" height="17" rx="8"/>
+          <path class="cre" d="M31 62H39L36 116H34Z"/>
+          <ellipse class="cjoue" cx="38" cy="97" rx="7" ry="4.5"/><ellipse class="cjoue" cx="82" cy="97" rx="7" ry="4.5"/>
+          <g class="y-ouverts"><g id="ca-regard">
+            <g class="ca-oeil"><ellipse class="cnoir" cx="45" cy="84" rx="6" ry="8"/><circle class="cblanc" cx="47" cy="81" r="2.2"/></g>
+            <g class="ca-oeil"><ellipse class="cnoir" cx="75" cy="84" rx="6" ry="8"/><circle class="cblanc" cx="77" cy="81" r="2.2"/></g>
+          </g></g>
+          <g class="y-joie"><path class="snoir" d="M38 87Q45 77 52 87"/><path class="snoir" d="M68 87Q75 77 82 87"/></g>
+          <g class="y-dort"><path class="snoir" d="M38 85Q45 90 52 85"/><path class="snoir" d="M68 85Q75 90 82 85"/></g>
+          <g class="s-inquiet"><path class="snoir" d="M37 74L51 70"/><path class="snoir" d="M83 74L69 70"/></g>
+          <path class="snoir b-neutre" d="M53 101Q60 107 67 101"/>
+          <path class="cnoir b-joie" d="M50 99Q60 113 70 99Z"/>
+          <path class="snoir b-inquiet" d="M51 104Q55.5 99 60 104Q64.5 109 69 104"/>
+          <ellipse class="cnoir b-surpris" cx="60" cy="104" rx="4.5" ry="5.5"/>
+          <path class="snoir b-dort" d="M54 103H66"/>
+          <g class="z-dort"><text class="ztxt" x="96" y="34">z</text><text class="ztxt" x="104" y="22">z</text></g>
+        </g>
+      </svg>
+    </button>
+    <div class="ca-bulle" id="ca-bulle"><p id="ca-bulle-txt" aria-live="polite"></p><button class="ca-chut" type="button" data-act="muet" data-k="muet" id="ca-chut">Mute Pico</button></div>
+  </div>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "A catalogue people actually explore",
+ "douleurs": [
+  "The PDF catalogue was out of date as soon as it was sent.",
+  "Prices depend on the delivery area, and a PDF can't show that.",
+  "Prospects didn't know what to choose, so they asked for a call.",
+  "The sales team never knew who had looked at it."
+ ],
+ "pourquoi": "Prospects asked me the same three questions every time. I wanted a catalogue that answers them, makes people smile, and tells me when someone is ready to talk.",
+ "avant": [
+  [
+   "A static PDF, quickly outdated",
+   "A live catalogue, always current"
+  ],
+  [
+   "One price list for everyone",
+   "Prices shown only once the delivery area is known"
+  ],
+  [
+   "“What should I pick?”",
+   "A three-question quiz that recommends a selection"
+  ],
+  [
+   "No idea who looked at it",
+   "The salesperson is alerted when a visitor is engaged"
+  ]
+ ],
+ "comment": [
+  [
+   "Started from real questions",
+   "The ones prospects ask on every first call."
+  ],
+  [
+   "Made it worth exploring",
+   "A living scene and a mascot, so people play instead of scrolling past."
+  ],
+  [
+   "Tied prices to the area",
+   "So a price on screen is never wrong."
+  ],
+  [
+   "Linked it to the quote",
+   "A selection becomes a quote request in one click."
+  ]
+ ],
+ "dessous": "A single fast page with hand-made SVG illustrations and CSS animations, no heavy library, and lightweight signals sent to the sales team.",
+ "pile": [
+  "SVG illustration",
+  "CSS animation",
+  "Accessible UI",
+  "Pricing rules",
+  "Lead signals"
+ ],
+ "gains": [
+  [
+   "i-eye",
+   "People explore",
+   "An interactive page instead of a PDF that stays closed."
+  ],
+  [
+   "i-check",
+   "No wrong price",
+   "Prices always match the delivery area."
+  ],
+  [
+   "i-spark",
+   "Fewer basic questions",
+   "The quiz answers “what should I pick?”."
+  ],
+  [
+   "i-target",
+   "Warmer calls",
+   "The salesperson knows what the visitor liked."
+  ]
+ ],
+ "competences": [
+  "Front-end craft",
+  "UX and animation",
+  "Pricing logic",
+  "Lead signals"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.Cadre;
+var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mqTel = window.matchMedia('(max-width: 760px)');
+function $(id){ return document.getElementById(id); }
+
+/* ---------- Fictional data ---------- */
+var ZONES = {
+  paris: { nom:'Paris', coef:1, livraison:49, offerteDes:5, minimum:0, entretien:true, prenom:'Inès', commercial:'Inès Duval',
+    legende:'On-site care included', info:'Paris and inner suburbs: delivery and setup €49, free from 5 plants. We come by to water every two weeks.' },
+  bcn: { nom:'Barcelona', coef:0.9, livraison:39, offerteDes:5, minimum:0, entretien:true, prenom:'Marc', commercial:'Marc Ferrer',
+    legende:'On-site care included', info:'Barcelona and around: delivery and setup €39, free from 5 plants. On-site care included.' },
+  eu: { nom:'Elsewhere in Europe', coef:1.1, livraison:190, offerteDes:0, minimum:150, entretien:false, prenom:'Hugo', commercial:'Hugo Petit',
+    legende:'Courier, €150/month minimum', info:'Elsewhere in Europe: shipped by courier (€190), care guide included, no visits. Minimum order: €150 per month, so the trip is worth it.' }
+};
+var ZONE_ORDRE = ['paris', 'bcn', 'eu'];
+// lum = light the plant needs; base = monthly price in Paris
+var PLANTES = [
+  { id:'pothos', nom:'Pothos', sur:'Trailing vines', lum:'faible', taille:'petite', haut:'30 cm', facile:true, depol:true, base:9, forme:'retombant', pot:'blanc', mots:'hanging trailing vine devil ivy',
+    mot:'Pothos grows under fluorescent lights. It has survived worse open spaces than yours.' },
+  { id:'monstera', nom:'Monstera', sur:'Big split leaves', lum:'moyenne', taille:'grande', haut:'1.4 m', facile:true, depol:false, base:29, forme:'monstera', pot:'terre', mots:'tropical swiss cheese leaves',
+    mot:'The holes in its leaves are on purpose. Nobody forgot to water it.' },
+  { id:'sansevieria', nom:'Sansevieria', sur:'Sword leaves, unkillable', lum:'faible', taille:'grande', haut:'1 m', facile:true, depol:true, base:19, forme:'epee', pot:'noir', mots:'snake plant mother in law tongue',
+    mot:'Sansevieria survives everything, even the August holidays.' },
+  { id:'zz', nom:'ZZ plant', sur:'Glossy leaves, little water', lum:'faible', taille:'moyenne', haut:'70 cm', facile:true, depol:false, base:16, forme:'zz', pot:'blanc', mots:'zamioculcas zanzibar',
+    mot:'The ZZ plant is for people who forget. No judgement here.' },
+  { id:'ficus', nom:'Fiddle-leaf fig', sur:'Violin-shaped leaves', lum:'forte', taille:'grande', haut:'1.6 m', facile:false, depol:false, base:39, forme:'violon', pot:'osier', mots:'ficus lyrata tree',
+    mot:'The fiddle-leaf fig wants light and hates being moved. A true colleague.' },
+  { id:'calathea', nom:'Calathea', sur:'Striped leaves that move', lum:'moyenne', taille:'petite', haut:'40 cm', facile:false, depol:false, base:12, forme:'calathea', pot:'terre', mots:'prayer plant stripes pattern',
+    mot:'Calathea folds its leaves at night. It also clocks out at 6 pm.' },
+  { id:'kentia', nom:'Kentia palm', sur:'An elegant palm', lum:'moyenne', taille:'grande', haut:'1.8 m', facile:true, depol:true, base:45, forme:'palme', pot:'osier', mots:'palm howea',
+    mot:'One kentia and the meeting room suddenly looks like a hotel lobby.' },
+  { id:'olivier', nom:'Potted olive tree', sur:'A taste of holidays', lum:'forte', taille:'grande', haut:'1.5 m', facile:false, depol:false, base:49, forme:'olivier', pot:'terre', mots:'olive tree mediterranean',
+    mot:'An olive tree at the office: smells like holidays, even on a Monday.' },
+  { id:'spathi', nom:'Peace lily', sur:'White flowers all year', lum:'faible', taille:'moyenne', haut:'60 cm', facile:true, depol:true, base:13, forme:'fleur', pot:'blanc', mots:'spathiphyllum flower white',
+    mot:'When it is thirsty, it droops. Clearer than most emails.' },
+  { id:'araignee', nom:'Spider plant', sur:'Makes little babies', lum:'moyenne', taille:'petite', haut:'30 cm', facile:true, depol:true, base:8, forme:'araignee', pot:'blanc', mots:'chlorophytum hanging',
+    mot:'The spider plant makes babies. Those ones come free.' },
+  { id:'pilea', nom:'Pilea', sur:'Leaves round as coins', lum:'moyenne', taille:'petite', haut:'25 cm', facile:true, depol:false, base:9, forme:'pilea', pot:'terre', mots:'chinese money plant round coin',
+    mot:'Coin-shaped leaves. Rumour has it they are good for sales.' },
+  { id:'strelitzia', nom:'Bird of paradise', sur:'Huge paddle leaves', lum:'forte', taille:'grande', haut:'1.7 m', facile:false, depol:false, base:42, forme:'strelitzia', pot:'noir', mots:'strelitzia flower orange',
+    mot:'Bird of paradise: tall, proud, and it wants the window seat.' },
+  { id:'dracaena', nom:'Dracaena', sur:'Leaf tufts on canes', lum:'moyenne', taille:'grande', haut:'1.5 m', facile:true, depol:true, base:32, forme:'dracaena', pot:'noir', mots:'dragon tree cane',
+    mot:'Dracaena cleans the air without a word. The ideal colleague.' },
+  { id:'aloe', nom:'Aloe vera', sur:'Fleshy leaves, loves sun', lum:'forte', taille:'petite', haut:'35 cm', facile:true, depol:false, base:8, forme:'aloe', pot:'terre', mots:'succulent',
+    mot:'Aloe vera lives on one glass of water a month. Literally.' },
+  { id:'fougere', nom:'Boston fern', sur:'Cascading fronds', lum:'moyenne', taille:'moyenne', haut:'50 cm', facile:false, depol:true, base:15, forme:'fougere', pot:'osier', mots:'fern hanging nephrolepis',
+    mot:'The fern loves humidity. Keep it away from the radiator, it takes it personally.' },
+  { id:'philo', nom:'Philodendron', sur:'Heart-shaped leaves', lum:'faible', taille:'moyenne', haut:'60 cm', facile:true, depol:true, base:14, forme:'coeur', pot:'terre', mots:'heart climbing',
+    mot:'Philodendron climbs slowly. Probably aiming for a manager role.' },
+  { id:'cactus', nom:'Column cactus', sur:'Zero watering, almost', lum:'forte', taille:'moyenne', haut:'70 cm', facile:true, depol:false, base:18, forme:'cactus', pot:'terre', mots:'succulent desert',
+    mot:'Cactus: zero watering, zero hugs.' },
+  { id:'aglao', nom:'Aglaonema', sur:'Variegated, fine in dim corners', lum:'faible', taille:'petite', haut:'40 cm', facile:true, depol:true, base:11, forme:'aglao', pot:'blanc', mots:'chinese evergreen variegated pink',
+    mot:'Aglaonema is happy far from windows. Perfect for the end of the corridor.' }
+];
+var PAR_ID = {};
+PLANTES.forEach(function(p, i){ PAR_ID[p.id] = p; p.dur = (4 + (i * 0.37) % 2.4).toFixed(2); p.del = ((i * 1.3) % 4).toFixed(2); });
+
+var LUM_LIB = { faible:'Low light', moyenne:'Medium light', forte:'Bright light' };
+var LUM_CHIP = { faible:'Low', moyenne:'Medium', forte:'Bright' };
+var TAILLE_LIB = { petite:'Small', moyenne:'Medium', grande:'Large' };
+var NIV = { sombre:1, lumineux:2, soleil:3 };
+var BES = { faible:1, moyenne:2, forte:3 };
+var QUIZ = [
+  { k:'lum', q:'How bright is the office?', o:[['sombre','Rather dark'],['lumineux','Bright'],['soleil','Full sun']] },
+  { k:'pers', q:'How many people?', o:[['petit','1 to 10'],['moyen','11 to 30'],['grand','Over 30']] },
+  { k:'ent', q:'How do you feel about plant care?', o:[['zero','Zero, thanks'],['peu','A little is fine'],['passion','I love it']] }
+];
+var QUIZ_LIB = { sombre:'rather dark', lumineux:'bright', soleil:'sunny', petit:'1 to 10 people', moyen:'11 to 30 people', grand:'over 30 people', zero:'zero care', peu:'a little care', passion:'loves plant care' };
+
+var etat = {
+  zone:null, sel:{}, ordre:[], filtres:{ lum:{}, taille:{}, facile:false, depol:false }, q:'',
+  quiz:{ lum:null, pers:null, ent:null }, reco:null, muet:false, vus:{}, dernierAjout:null
+};
+try { etat.muet = localStorage.getItem('lumen-pico-muet') === '1'; } catch(e){}
+
+/* ---------- Plant drawings (100 x 120 frame, pot at the bottom) ---------- */
+function r(n){ return Math.round(n * 10) / 10; }
+// leaf: base at (x,y), length L, width W, angle a (0 = pointing up)
+function fe(x, y, L, W, a, cls, v, rond){
+  var w = W / 2, d;
+  if (rond) d = 'M0 0C' + r(w*1.3) + ' ' + r(-L*.12) + ' ' + r(w*1.1) + ' ' + r(-L*.82) + ' 0 ' + r(-L) + 'C' + r(-w*1.1) + ' ' + r(-L*.82) + ' ' + r(-w*1.3) + ' ' + r(-L*.12) + ' 0 0Z';
+  else d = 'M0 0C' + r(w) + ' ' + r(-L*.25) + ' ' + r(w) + ' ' + r(-L*.7) + ' 0 ' + r(-L) + 'C' + r(-w) + ' ' + r(-L*.7) + ' ' + r(-w) + ' ' + r(-L*.25) + ' 0 0Z';
+  return '<g transform="translate(' + r(x) + ' ' + r(y) + ') rotate(' + r(a) + ')"><path class="' + cls + '" d="' + d + '"/>' +
+    (v ? '<path class="' + v + '" d="M0 -1L0 ' + r(-L*.85) + '"/>' : '') + '</g>';
+}
+function tg(x1, y1, qx, qy, x2, y2, cls, w){
+  return '<path class="' + cls + '" stroke-width="' + w + '" d="M' + r(x1) + ' ' + r(y1) + 'Q' + r(qx) + ' ' + r(qy) + ' ' + r(x2) + ' ' + r(y2) + '"/>';
+}
+function angle(dx, dy){ return Math.atan2(dx, -dy) * 180 / Math.PI; }
+function fronde(x0, y0, qx, qy, x1, y1, n, L, W, cls){
+  var s = tg(x0, y0, qx, qy, x1, y1, 'st', 1.5);
+  for (var k = 1; k <= n; k++){
+    var t = .22 + .78 * k / (n + 1), u = 1 - t;
+    var px = u*u*x0 + 2*u*t*qx + t*t*x1, py = u*u*y0 + 2*u*t*qy + t*t*y1;
+    var a = angle(2*u*(qx - x0) + 2*t*(x1 - qx), 2*u*(qy - y0) + 2*t*(y1 - qy)), l = L * (1 - .45 * t);
+    s += fe(px, py, l, W, a - 62, cls) + fe(px, py, l, W, a + 62, cls);
+  }
+  return s;
+}
+function folioles(x1, y1, x2, y2, n, L, W, cls){
+  var a = angle(x2 - x1, y2 - y1), s = tg(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2, x2, y2, 'st', 1.8);
+  for (var k = 1; k <= n; k++){
+    var t = .28 + .72 * k / (n + 1), px = x1 + (x2 - x1) * t, py = y1 + (y2 - y1) * t, l = L * (.75 + .25 * t);
+    s += fe(px, py, l, W, a - 50, cls, 'sv', 1) + fe(px, py, l, W, a + 50, cls, 'sv', 1);
+  }
+  return s + fe(x2, y2, L, W, a, cls, 'sv', 1);
+}
+function alea(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function pot(t){
+  var c = { terre:['cte','cte2'], blanc:['cpo','cpo2'], noir:['cno','cno2'], osier:['cbo','cbo2'] }[t];
+  var s = '<path class="' + c[0] + '" d="M30 95H70L66 120H34Z"/><rect class="' + c[1] + '" x="27" y="89" width="46" height="8" rx="3"/>' +
+    '<ellipse class="cterreau" cx="50" cy="89.6" rx="20" ry="1.8"/>';
+  if (t === 'osier') s += '<path class="sbo" d="M31.5 102H68.5M32.5 108H67.5M33.5 114H66.5"/>';
+  return s + '<path class="cre" d="M35 99H40L38.5 116H36.5Z"/>';
+}
+var FORMES = {
+  retombant: function(){
+    var b = fe(50,90,24,20,-38,'cf2','sv',1) + fe(50,90,28,21,-8,'cf3','sv',1) + fe(52,90,24,19,26,'cf2','sv',1) +
+      fe(48,90,18,15,-64,'cf4','',1) + fe(53,90,20,16,54,'cf3','',1) + fe(50,88,15,13,8,'cpa','',1);
+    var a = tg(31,92,20,96,21,117,'st',1.4) + fe(25,99,12,11,200,'cf2','',1) + fe(20,108,11,10,160,'cf3','',1) + fe(22,117,10,9,190,'cf2','',1) +
+      tg(69,92,82,98,79,114,'st',1.4) + fe(76,98,12,11,165,'cf3','',1) + fe(81,107,11,10,205,'cf2','',1) + fe(79,114,9,8,175,'cf4','',1);
+    return [b, a];
+  },
+  monstera: function(){
+    function fm(x, y, a, s){
+      return '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ')">' +
+        '<path class="cf1" d="M0 0C20 -2 24 -30 0 -40C-24 -30 -20 -2 0 0Z"/>' +
+        '<path class="ctrou" d="M3 -10L17 -8L16.5 -11.5ZM3 -20L18.5 -19L18 -22.5ZM2.5 -29L15 -30.5L13.5 -33ZM-3 -10L-17 -8L-16.5 -11.5ZM-3 -20L-18.5 -19L-18 -22.5ZM-2.5 -29L-15 -30.5L-13.5 -33Z"/>' +
+        '<ellipse class="ctrou" cx="8" cy="-15" rx="1.6" ry="2.4"/><ellipse class="ctrou" cx="-8" cy="-25" rx="1.6" ry="2.4"/>' +
+        '<path class="sv" d="M0 -1L0 -37"/></g>';
+    }
+    return [tg(50,90,30,82,24,74,'st',2) + fm(24,74,-72,.6) + tg(50,90,40,62,30,48,'st',2) + fm(30,48,-40,.85) +
+      tg(50,90,62,58,70,44,'st',2) + fm(70,44,35,.9) + tg(50,90,49,60,50,40,'st',2) + fm(50,40,-3,.8), ''];
+  },
+  epee: function(){
+    var s = '';
+    [[38,-26,44,12],[63,24,46,12],[43,-14,62,14],[56,11,68,14],[50,-2,80,15],[47,5,52,12]].forEach(function(b){
+      s += fe(b[0], 92, b[2], b[3], b[1], 'cf1 bord') + fe(b[0], 90, b[2] * .75, b[3] * .4, b[1], 'cf2');
+    });
+    return [s, ''];
+  },
+  zz: function(){
+    var s = '';
+    [[22,30],[36,14],[64,12],[78,28],[50,22]].forEach(function(t){ s += folioles(50, 90, t[0], t[1], 4, 11, 8, 'cf1'); });
+    return [s, ''];
+  },
+  violon: function(){
+    var s = '<path class="str" stroke-width="4" d="M50 92C48 70 53 50 50 22"/>';
+    [[80,-62,22],[72,58,23],[62,-55,24],[52,52,24],[42,-48,22],[33,44,21],[26,-24,20],[24,20,19]].forEach(function(l){
+      s += fe(50 + (l[1] > 0 ? 1 : -1), l[0], l[2], l[2] * .95, l[1], 'cf1', 'sv', 1);
+    });
+    return [s + fe(50, 24, 22, 20, 0, 'cf2', 'sv', 1), ''];
+  },
+  calathea: function(){
+    var s = '', f = '';
+    [-62,-38,-14,12,36,60].forEach(function(a, i){
+      var L = [26,32,36,35,31,26][i], x = 50 + Math.sin(a * Math.PI / 180) * 9, y = 88 - Math.cos(a * Math.PI / 180) * 9;
+      s += tg(50, 92, 50, 90, x, y, 'st', 1.3);
+      f += fe(x, y, L, L * .62, a, 'cf1', '', 1) + fe(x, y, L * .85, L * .32, a, 'cf3', 'svr', 1);
+    });
+    return [s + f, ''];
+  },
+  palme: function(){
+    return [fronde(50,90,14,36,4,56,9,13,4,'cf2') + fronde(50,90,86,34,96,56,9,13,4,'cf2') + fronde(50,90,28,14,16,28,9,12,4,'cf3') +
+      fronde(50,90,72,12,84,26,9,12,4,'cf3') + fronde(50,90,48,30,52,8,8,11,3.6,'cf2'), ''];
+  },
+  olivier: function(){
+    var s = '<path class="str" stroke-width="5" d="M50 92C45 76 57 66 50 54C45 46 53 40 49 34"/><path class="str" stroke-width="2.5" d="M51 56C58 50 64 46 70 40M49 46C42 42 36 40 30 36"/>', rnd = alea(7);
+    for (var k = 0; k < 48; k++){
+      var an = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()), x = 50 + Math.cos(an) * rr * 34, y = 30 + Math.sin(an) * rr * 20;
+      s += fe(x, y + 4, 10, 4.2, rnd() * 360, k % 3 ? 'cgr' : 'cgr2');
+    }
+    return [s + '<circle class="cno" cx="40" cy="34" r="1.7"/><circle class="cno" cx="62" cy="28" r="1.7"/><circle class="cno" cx="56" cy="40" r="1.7"/>', ''];
+  },
+  fleur: function(){
+    var s = '';
+    [-58,-34,-12,10,32,56].forEach(function(a, i){ s += fe(50, 91, [30,38,42,40,36,30][i], 13, a, 'cf1', 'sv'); });
+    return [s + tg(50,90,44,60,38,34,'st',1.4) + tg(50,90,58,58,64,30,'st',1.4) + fe(38,38,18,13,-12,'cfl','',1) + fe(64,34,16,12,10,'cfl','',1) +
+      '<path class="stso" stroke-width="2.4" d="M38.4 35L39.4 27M63.6 31.5L63.2 24.5"/>', ''];
+  },
+  araignee: function(){
+    var s = '';
+    [[8,70,4,96],[16,40,10,62],[30,30,22,40],[44,22,38,30],[56,22,62,30],[70,30,78,40],[84,40,90,62],[92,70,96,94],[40,40,26,70],[60,40,74,68]].forEach(function(p){
+      var d = 'M50 90Q' + p[0] + ' ' + p[1] + ' ' + p[2] + ' ' + p[3];
+      s += '<path class="stf3" stroke-width="3.4" d="' + d + '"/><path class="stpa" stroke-width="1" d="' + d + '"/>';
+    });
+    return [s, tg(66,92,90,90,90,110,'st',1) + fe(90,112,8,4,-40,'cf3') + fe(90,112,8,4,40,'cf3') + fe(90,112,9,4,0,'cf2')];
+  },
+  pilea: function(){
+    var P = [[22,58,9],[34,40,9],[50,30,10],[66,40,9],[78,58,9],[40,60,8],[60,60,8],[28,76,7],[72,76,7]], s = '', f = '';
+    P.forEach(function(p){
+      s += tg(50, 90, (50 + p[0]) / 2, p[1] + 12, p[0], p[1], 'st', 1.2);
+      f += '<circle class="cf2" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/><circle class="cf4" cx="' + p[0] + '" cy="' + p[1] + '" r="1.4"/>';
+    });
+    return [s + f, ''];
+  },
+  strelitzia: function(){
+    var s = '', f = '';
+    [[30,60,-28,40],[44,50,-8,44],[58,52,10,42],[72,62,30,38]].forEach(function(p){
+      s += tg(50, 92, (50 + p[0]) / 2, 76, p[0], p[1], 'st', 2);
+      f += fe(p[0], p[1], p[3], p[3] * .42, p[2], 'cf1', 'sv', 1);
+    });
+    return [s + f + tg(50,92,72,72,78,48,'st',1.6) + '<path class="cf1" d="M70 50L82 46L90 51Z"/><path class="cor" d="M78 48L96 34L86 50Z"/><path class="cbl" d="M80 48L90 32L85 48Z"/>', ''];
+  },
+  dracaena: function(){
+    function touffe(x, y, L){
+      var t = '';
+      for (var a = -80; a <= 80; a += 20) t += fe(x, y, L * (1 - Math.abs(a) / 300), 5.5, a, 'cf2') + fe(x, y, L * .85 * (1 - Math.abs(a) / 300), 1.8, a, 'cpa');
+      return t;
+    }
+    return ['<path class="str" stroke-width="4.5" d="M44 92L43 52"/><path class="str" stroke-width="4.5" d="M57 92L58 32"/>' + touffe(43, 54, 24) + touffe(58, 34, 26), ''];
+  },
+  aloe: function(){
+    var s = '';
+    [-30,30,-64,-42,-20,0,20,42,64].forEach(function(a, i){ s += fe(50, 92, [22,22,26,32,36,38,36,32,26][i], 10, a, i < 2 ? 'cgr2' : 'cal'); });
+    return [s + '<circle class="cfl" cx="46" cy="70" r=".9"/><circle class="cfl" cx="54" cy="66" r=".9"/><circle class="cfl" cx="38" cy="76" r=".9"/><circle class="cfl" cx="62" cy="74" r=".9"/>', ''];
+  },
+  fougere: function(){
+    return [fronde(50,88,24,30,12,58,10,8,3,'cf2') + fronde(50,88,76,30,88,58,10,8,3,'cf2') + fronde(50,88,38,18,30,26,9,8,3,'cf3') +
+      fronde(50,88,62,18,70,26,9,8,3,'cf3') + fronde(50,88,50,40,50,12,8,7,3,'cf2') +
+      fronde(50,88,20,52,6,98,10,8,3,'cf3') + fronde(50,88,80,52,94,98,10,8,3,'cf3'), ''];
+  },
+  coeur: function(){
+    var P = [[26,50,-40,24],[40,34,-15,26],[60,32,14,26],[74,48,38,24],[50,58,0,20],[32,70,-60,18],[68,70,60,18]], s = '', f = '';
+    P.forEach(function(p){ s += tg(50, 90, (50 + p[0]) / 2, (90 + p[1]) / 2 + 6, p[0], p[1], 'st', 1.5); f += fe(p[0], p[1], p[3], p[3] * 1.1, p[2], 'cf2', 'sv', 1); });
+    return [s + f, ''];
+  },
+  cactus: function(){
+    var s = '<rect class="cf2" x="40" y="18" width="20" height="76" rx="10"/><rect class="cf2" x="24" y="34" width="11" height="30" rx="5.5"/><rect class="cf2" x="24" y="56" width="20" height="9" rx="4.5"/>' +
+      '<rect class="cf2" x="66" y="26" width="11" height="28" rx="5.5"/><rect class="cf2" x="56" y="46" width="21" height="9" rx="4.5"/>' +
+      '<path class="stf1" stroke-width="1.4" d="M45 25V88M50 21V88M55 25V88M29.5 39V60M71.5 31V50"/>';
+    for (var y = 30; y < 88; y += 9) s += '<circle class="cfl" cx="47.5" cy="' + y + '" r=".9"/><circle class="cfl" cx="52.5" cy="' + (y + 4) + '" r=".9"/>';
+    return [s + '<circle class="cro" cx="50" cy="18" r="4"/><circle class="cro2" cx="50" cy="18" r="1.6"/>', ''];
+  },
+  aglao: function(){
+    var s = '';
+    [-66,-44,-22,0,22,44,66].forEach(function(a, i){ var L = [24,30,34,36,34,30,24][i]; s += fe(50, 91, L, 15, a, 'cf1') + fe(50, 90, L * .8, 8, a, 'cpa') + fe(50, 90, L * .5, 3.5, a, 'cro2'); });
+    return [s, ''];
+  }
+};
+var CACHE = {};
+function dessin(p){
+  if (CACHE[p.id]) return CACHE[p.id];
+  var f = FORMES[p.forme](), st = ' style="animation-duration:' + p.dur + 's;animation-delay:-' + p.del + 's"';
+  return (CACHE[p.id] = '<g class="ca-feuillage"' + st + '>' + f[0] + '</g>' + pot(p.pot) + (f[1] ? '<g class="ca-feuillage"' + st + '>' + f[1] + '</g>' : ''));
+}
+function svgPlante(p){ return '<svg class="ca-svg" viewBox="0 0 100 120" aria-hidden="true" focusable="false">' + dessin(p) + '</svg>'; }
+
+/* ---------- Calculations ---------- */
+function prix(p){ return etat.zone ? Math.round(p.base * ZONES[etat.zone].coef) : null; }
+function nbPlantes(){ var n = 0; for (var id in etat.sel) n += etat.sel[id]; return n; }
+function totalMois(){ var t = 0; etat.ordre.forEach(function(id){ t += prix(PAR_ID[id]) * etat.sel[id]; }); return t; }
+function frais(){
+  var z = ZONES[etat.zone]; if (!z) return null;
+  return (z.offerteDes && nbPlantes() >= z.offerteDes) ? 0 : z.livraison;
+}
+function manque(p){ return etat.quiz.lum ? BES[p.lum] - NIV[etat.quiz.lum] : 0; }
+function pl(n, un, plus){ return n + ' ' + (n === 1 ? un : (plus || un + 's')); }
+function prevenu(z){ return z.prenom + ' gets a ping'; }
+
+/* ---------- Pico ---------- */
+var pico = $('ca-pico'), picoSvg = $('ca-pico-svg'), picoBtn = pico.querySelector('.ca-pico-btn');
+var bulle = $('ca-bulle'), bulleTxt = $('ca-bulle-txt'), chut = $('ca-chut');
+var tHumeur, tBulle, tSaut;
+function humeur(h, duree){
+  picoSvg.setAttribute('data-humeur', h);
+  clearTimeout(tHumeur);
+  if (duree) tHumeur = setTimeout(function(){ picoSvg.setAttribute('data-humeur', etat.muet ? 'dort' : 'neutre'); }, duree);
+}
+function sauter(){
+  picoBtn.classList.remove('saut'); void picoBtn.offsetWidth; picoBtn.classList.add('saut');
+  clearTimeout(tSaut); tSaut = setTimeout(function(){ picoBtn.classList.remove('saut'); }, 600);
+}
+function dire(txt, h){
+  if (etat.muet) return;
+  bulleTxt.textContent = txt;
+  bulle.classList.remove('cache', 'pop'); void bulle.offsetWidth; bulle.classList.add('pop');
+  humeur(h || 'neutre', 3200); sauter();
+  clearTimeout(tBulle);
+  if (mqTel.matches) tBulle = setTimeout(function(){ bulle.classList.add('cache'); }, 5500);
+}
+// On a phone, the bubble folds on the first tap elsewhere (so it never hides anything for long)
+document.addEventListener('pointerdown', function(e){
+  if (mqTel.matches && !pico.contains(e.target)) bulle.classList.add('cache');
+});
+function majMuet(){
+  bulle.classList.toggle('muet', etat.muet);
+  chut.textContent = etat.muet ? 'Wake Pico up' : 'Mute Pico';
+  chut.setAttribute('aria-pressed', etat.muet ? 'true' : 'false');
+  if (etat.muet){ bulleTxt.textContent = 'Pico is taking a nap. Click on her to wake her up.'; humeur('dort'); }
+}
+function basculerMuet(){
+  etat.muet = !etat.muet;
+  try { localStorage.setItem('lumen-pico-muet', etat.muet ? '1' : '0'); } catch(e){}
+  majMuet();
+  if (etat.muet){
+    C.journal('page', 'Visitor muted Pico', 'Noted: fewer speech bubbles for this profile next time.');
+  } else {
+    humeur('neutre');
+    dire('I\'m back. I dreamt of an open space full of ferns.', 'joie');
+  }
+}
+var taquineries = 0;
+function picoClic(){
+  if (etat.muet){ basculerMuet(); return; }
+  var n = nbPlantes(), z = ZONES[etat.zone], l;
+  var choix = [
+    'Yes? I\'m a pot, not a button. But I appreciate the attention.',
+    !etat.zone ? 'I can do everything except guess your city. It\'s right up there.' :
+      n === 0 ? 'Still nothing in the office? Pothos is a good start: it forgives everything.' :
+      (z.entretien ? pl(n, 'plant') + ' and not a single watering can to buy. We do the watering.' : pl(n, 'plant') + '. The watering guide ships with them, I wrote it myself.'),
+    'Tip: the quiz picks for you in three questions. I\'d have done it in two.'
+  ];
+  l = choix[taquineries++ % choix.length];
+  dire(l, taquineries % 3 === 1 ? 'surpris' : 'joie');
+}
+// Pico's gaze follows the pointer
+var regard = $('ca-regard'), rafRegard = 0;
+if (!reduit) document.addEventListener('pointermove', function(e){
+  if (rafRegard) return;
+  rafRegard = requestAnimationFrame(function(){
+    rafRegard = 0;
+    var b = picoSvg.getBoundingClientRect(); if (!b.width) return;
+    var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * .64), d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 300);
+    regard.setAttribute('transform', 'translate(' + r(dx / d * 2.6 * k) + ' ' + r(dy / d * 2.2 * k) + ')');
+  });
+});
+// Pico lives in the sticky column on desktop, in the bottom bar on phone
+function placerPico(){
+  var cible = mqTel.matches ? $('ca-pico-tel') : $('ca-pico-bureau');
+  if (pico.parentNode !== cible) cible.appendChild(pico);
+  bulle.classList.remove('cache');
+  if (mqTel.matches && !etat.muet){ clearTimeout(tBulle); tBulle = setTimeout(function(){ bulle.classList.add('cache'); }, 5500); }
+  $('ca-scene-svg').setAttribute('viewBox', mqTel.matches ? '150 10 720 310' : '0 0 1000 320');
+}
+if (mqTel.addEventListener) mqTel.addEventListener('change', placerPico);
+
+/* ---------- Focus kept after render ---------- */
+function garderFocus(fn){
+  var a = document.activeElement, k = a && a.getAttribute && a.getAttribute('data-k');
+  fn();
+  if (k && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected || document.activeElement !== a)){
+    var n = document.querySelector('[data-k="' + k + '"]');
+    if (n) n.focus({ preventScroll:true });
+    else if (a && !a.isConnected && /^(moins|plus|vider)-?/.test(k)) $('ca-ticket').focus({ preventScroll:true });
+  }
+}
+
+/* ---------- Zones ---------- */
+function rendreZones(){
+  $('ca-zones-l').innerHTML = ZONE_ORDRE.map(function(k){
+    var z = ZONES[k];
+    return '<button class="ca-zone" type="button" data-act="zone" data-v="' + k + '" data-k="zone-' + k + '" aria-pressed="' + (etat.zone === k) + '">' +
+      C.ico('i-pin', 'l') + '<b>' + z.nom + '</b><span>' + z.legende + '</span></button>';
+  }).join('');
+  $('ca-zone-info').textContent = etat.zone ? ZONES[etat.zone].info : 'No city chosen yet: prices stay hidden until then.';
+  $('ca-zones').classList.remove('attente');
+  $('ca-scene-svg').setAttribute('data-zone', etat.zone || '');
+}
+function choisirZone(k){
+  var avant = etat.zone; if (avant === k) return;
+  etat.zone = k;
+  var z = ZONES[k];
+  garderFocus(function(){ rendreZones(); rendreGrille(false); rendreTicket(); rendreReco(); });
+  rendreBbar();
+  C.journal('page', 'Visitor from ' + (k === 'eu' ? 'elsewhere in Europe' : z.nom) + ' on the catalogue', 'City chosen: ' + z.nom + ' prices shown. Lead routed to ' + z.commercial + '.');
+  var t = { paris:'Paris, lovely. Care is included: we come by to water every two weeks.',
+    bcn:'Barcelona! Your plants are going to love the light.',
+    eu:'We ship anywhere in Europe by courier. There\'s a €150 monthly minimum, otherwise the truck sulks.' }[k];
+  if (k === 'eu' && nbPlantes() && totalMois() < z.minimum) t += ' You\'re at ' + C.eur(totalMois()) + ' for now.';
+  dire(t, 'joie');
+  verifierMinimum();
+}
+
+/* ---------- Filters ---------- */
+function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function filtrees(){
+  var f = etat.filtres, q = norm(etat.q.trim()), lumOn = Object.keys(f.lum).filter(function(k){ return f.lum[k]; }),
+    taOn = Object.keys(f.taille).filter(function(k){ return f.taille[k]; });
+  return PLANTES.filter(function(p){
+    if (lumOn.length && lumOn.indexOf(p.lum) < 0) return false;
+    if (taOn.length && taOn.indexOf(p.taille) < 0) return false;
+    if (f.facile && !p.facile) return false;
+    if (f.depol && !p.depol) return false;
+    if (q && norm(p.nom + ' ' + p.sur + ' ' + p.mots + ' ' + LUM_LIB[p.lum] + ' ' + TAILLE_LIB[p.taille]).indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function filtresActifs(){
+  var f = etat.filtres;
+  return Object.keys(f.lum).some(function(k){ return f.lum[k]; }) || Object.keys(f.taille).some(function(k){ return f.taille[k]; }) || f.facile || f.depol;
+}
+function chip(g, v, lib, on, n, ico){
+  return '<button class="chip" type="button" data-act="filtre" data-g="' + g + '" data-v="' + v + '" data-k="f-' + g + '-' + v + '" aria-pressed="' + on + '">' +
+    (ico ? C.ico(ico, 's') : '') + lib + ' <span class="n">' + n + '</span></button>';
+}
+function compter(fn){ return PLANTES.filter(fn).length; }
+function rendreFiltres(){
+  var f = etat.filtres;
+  $('ca-f-lum').innerHTML = ['faible', 'moyenne', 'forte'].map(function(v){ return chip('lum', v, LUM_CHIP[v], !!f.lum[v], compter(function(p){ return p.lum === v; }), 'i-sun'); }).join('');
+  $('ca-f-taille').innerHTML = ['petite', 'moyenne', 'grande'].map(function(v){ return chip('taille', v, TAILLE_LIB[v], !!f.taille[v], compter(function(p){ return p.taille === v; })); }).join('');
+  $('ca-f-plus').innerHTML = chip('facile', '1', 'Easy care', f.facile, compter(function(p){ return p.facile; }), 'i-check') +
+    chip('depol', '1', 'Air-purifying', f.depol, compter(function(p){ return p.depol; }), 'i-leaf');
+  $('ca-effacer').hidden = !(filtresActifs() || etat.q);
+}
+
+/* ---------- Cards ---------- */
+function carte(p, i){
+  var q = etat.sel[p.id] || 0, px = prix(p), m = manque(p);
+  var alerte = m > 0 ? '<span class="pill warn ca-alerte">' + C.ico('i-alert', 's') + (m >= 2 ? 'Too dark for it here' : 'Wants a bit more light') + '</span>' : '';
+  return '<article class="ca-carte' + (q ? ' pris' : '') + '" data-id="' + p.id + '" style="--i:' + (i || 0) + '">' +
+    '<div class="ca-ill">' + svgPlante(p) + (q ? '<span class="pill ok ca-badge">' + C.ico('i-check', 's') + (q > 1 ? '×' + q + ' in the office' : 'In the office') + '</span>' : '') + alerte + '</div>' +
+    '<div class="ca-bd"><div><h3 class="ca-nom">' + C.esc(p.nom) + '</h3><p class="ca-sur">' + C.esc(p.sur) + ' · ' + p.haut + '</p></div>' +
+    '<div class="ca-tags"><span class="pill">' + C.ico('i-sun', 's') + LUM_LIB[p.lum] + '</span><span class="pill">' + TAILLE_LIB[p.taille] + '</span>' +
+      (p.facile ? '<span class="pill ok">Easy care</span>' : '') + (p.depol ? '<span class="pill info">Air-purifying</span>' : '') + '</div>' +
+    '<div class="ca-pied"><div class="ca-prix">' + (px === null ? '<span class="ca-sans-prix">Price depends on city</span>' : '<b>' + C.eur(px) + '</b> <span>/ month</span>') + '</div>' +
+      (q ? '<button class="btn sec sm" type="button" data-act="ajout" data-id="' + p.id + '" data-k="aj-' + p.id + '" aria-pressed="true" aria-label="Remove ' + C.esc(p.nom) + ' from my selection">' + C.ico('i-minus', 's') + 'Remove</button>'
+         : '<button class="btn brand sm" type="button" data-act="ajout" data-id="' + p.id + '" data-k="aj-' + p.id + '" aria-pressed="false" aria-label="Add ' + C.esc(p.nom) + ' to my selection">' + C.ico('i-plus', 's') + 'Add</button>') +
+    '</div></div></article>';
+}
+function rendreGrille(anim){
+  var l = filtrees(), g = $('ca-grille');
+  garderFocus(function(){
+    g.classList.toggle('anim', !!anim && !reduit);
+    g.innerHTML = l.length ? l.map(carte).join('') :
+      '<div class="ca-vide card flat"><b>No plant ticks all those boxes.</b><br><button class="btn ghost sm" type="button" data-act="effacer" data-k="effacer-2">Clear filters</button></div>';
+  });
+  $('ca-compte').textContent = pl(l.length, 'plant') + (l.length === PLANTES.length ? '' : ' of ' + PLANTES.length);
+  return l.length;
+}
+function majCarte(id){
+  var a = document.querySelector('.ca-carte[data-id="' + id + '"]'); if (!a) return;
+  garderFocus(function(){
+    var t = document.createElement('div'); t.innerHTML = carte(PAR_ID[id], 0);
+    a.replaceWith(t.firstChild);
+  });
+}
+
+/* ---------- Ticket ---------- */
+function ligneHtml(id){
+  var p = PAR_ID[id], q = etat.sel[id], px = prix(p);
+  return '<li class="ca-ligne' + (etat.dernierAjout === id ? ' neuve' : '') + '">' + svgPlante(p) +
+    '<span class="nm">' + C.esc(p.nom) + '</span>' +
+    '<span class="mt">' + (px === null ? '—' : C.eur(px * q)) + '</span>' +
+    '<span class="pu">' + (px === null ? 'price after city' : C.eur(px) + ' / month each') + '</span>' +
+    '<span class="stp"><button type="button" data-act="moins" data-id="' + id + '" data-k="moins-' + id + '" aria-label="One less ' + C.esc(p.nom) + '">−</button>' +
+    '<span class="num" aria-label="Quantity">' + q + '</span>' +
+    '<button type="button" data-act="plus" data-id="' + id + '" data-k="plus-' + id + '" aria-label="One more ' + C.esc(p.nom) + '">+</button></span></li>';
+}
+function etatDevis(){
+  var z = ZONES[etat.zone], n = nbPlantes();
+  if (!n) return { ok:false, raison:'Add at least one plant to request a quote.' };
+  if (!z) return { ok:false, raison:'Choose your city first: the quote needs the right prices.' };
+  if (z.minimum && totalMois() < z.minimum) return { ok:false, raison:'Missing ' + C.eur(z.minimum - totalMois()) + ' per month to reach the ' + C.eur(z.minimum) + ' minimum.' };
+  return { ok:true };
+}
+function rendreTicket(){
+  var n = nbPlantes(), z = ZONES[etat.zone], h = '';
+  h += '<div class="tk-h"><b id="ca-tk-t">My selection</b><span class="pill brand">' + pl(n, 'plant') + '</span></div>';
+  if (!z){
+    h += '<div class="fr"><b>Choose your city to see prices</b><div class="ca-tk-zone">' + ZONE_ORDRE.map(function(k){
+      return '<button class="btn sec sm" type="button" data-act="zone" data-v="' + k + '" data-k="tkz-' + k + '">' + (k === 'eu' ? 'Elsewhere' : ZONES[k].nom) + '</button>';
+    }).join('') + '</div></div>';
+  } else {
+    h += '<div class="tk-r"><span>Delivery to</span><span class="v">' + z.nom + '</span></div>';
+  }
+  if (!n){
+    h += '<p class="ca-tk-vide">Your office is still empty. Add a plant, or let the quiz choose for you.</p>';
+  } else {
+    h += '<ul class="ca-lignes">' + etat.ordre.map(ligneHtml).join('') + '</ul>';
+    if (z){
+      var fr = frais(), tot = totalMois();
+      h += '<div class="tk-r' + (fr === 0 ? ' g' : '') + '"><span>' + (z.entretien ? 'Delivery and setup' : 'Courier shipping') + '<small>one-off</small></span><span class="v">' + (fr === 0 ? 'Free' : C.eur(fr)) + '</span></div>';
+      if (z.minimum){
+        var okMin = tot >= z.minimum;
+        h += '<div class="fr' + (okMin ? ' ok' : '') + '"><span>' + (okMin ? '<b>Minimum reached</b>: shipping across Europe is on.' : 'Minimum order elsewhere in Europe: <b>' + C.eur(z.minimum) + ' / month</b>. ' + C.eur(z.minimum - tot) + ' to go.') + '</span>' +
+          '<div class="gauge"><i style="width:' + Math.min(100, Math.round(tot / z.minimum * 100)) + '%"></i></div></div>';
+      } else {
+        var okLiv = n >= z.offerteDes;
+        h += '<div class="fr' + (okLiv ? ' ok' : '') + '"><span>' + (okLiv ? '<b>Free delivery</b> from ' + z.offerteDes + ' plants.' : pl(z.offerteDes - n, 'more plant') + ' for free delivery.') + '</span>' +
+          '<div class="gauge"><i style="width:' + Math.min(100, Math.round(n / z.offerteDes * 100)) + '%"></i></div></div>';
+      }
+      h += '<div class="tk-tot"><span class="l">' + (z.entretien ? 'Per month, care included' : 'Per month') + '</span><span class="v" id="ca-total">' + C.eur(tot) + '</span>' +
+        '<small>' + (fr ? '+ ' + C.eur(fr) + ' ' + (z.entretien ? 'delivery' : 'shipping') + ', one-off.' : 'Delivery included.') + (z.entretien ? '' : ' No on-site visits: watering guide included.') + '</small></div>';
+    } else {
+      h += '<div class="fr"><span>Choose your city to see prices.</span></div>';
+    }
+  }
+  var d = etatDevis();
+  h += '<button class="btn primary lg block" type="button" data-act="devis" data-k="devis"' + (d.ok ? '' : ' disabled aria-describedby="ca-raison"') + '>' + C.ico('i-devis', 's') + 'Request a quote</button>';
+  if (!d.ok) h += '<p class="ca-raison" id="ca-raison">' + d.raison + '</p>';
+  if (n) h += '<div class="ca-tk-pied"><button class="btn ghost sm" type="button" data-act="vider" data-k="vider">Empty my selection</button></div>';
+  var avantTot = $('ca-total') ? $('ca-total').textContent : null;
+  garderFocus(function(){ $('ca-ticket').innerHTML = h; });
+  var t = $('ca-total');
+  if (t && avantTot !== null && avantTot !== t.textContent && !reduit){ t.classList.add('flash'); }
+  etat.dernierAjout = null;
+}
+function rendreBbar(){
+  var n = nbPlantes();
+  $('ca-bb-tot').textContent = etat.zone ? C.eur(totalMois()) + ' / mo' : (n ? 'Price: pick a city' : '—');
+  $('ca-bb-txt').textContent = pl(n, 'plant') + (etat.zone ? ' · ' + ZONES[etat.zone].nom : '');
+}
+
+/* ---------- Scene ---------- */
+var SLOTS = [
+  { c:'mur', x:595, y:104 }, { c:'mur', x:652, y:104 }, { c:'mur', x:709, y:104 }, { c:'mur', x:766, y:104 },
+  { c:'bureau', x:578, y:206 }, { c:'bureau', x:784, y:206 },
+  { c:'sol', x:200, y:296, v:1.04 }, { c:'sol', x:292, y:298, v:.98 }, { c:'sol', x:462, y:296, v:.95 }, { c:'sol', x:846, y:296, v:1 },
+  { c:'avant', x:252, y:312 }, { c:'avant', x:548, y:314 }, { c:'avant', x:374, y:314 }
+];
+var PREF = { petite:['mur', 'bureau', 'avant'], moyenne:['bureau', 'avant', 'sol'], grande:['sol', 'avant'] };
+var ECH = { mur:{ petite:.5 }, bureau:{ petite:.62, moyenne:.72 }, avant:{ petite:.62, moyenne:.74, grande:.9 }, sol:{ moyenne:1, grande:1.25 } };
+var place = {}; // id -> slot index (fixed as long as the plant stays)
+function slotLibre(p){
+  var pris = {}; for (var id in place) pris[place[id]] = true;
+  var prefs = PREF[p.taille];
+  for (var i = 0; i < prefs.length; i++) for (var s = 0; s < SLOTS.length; s++) if (SLOTS[s].c === prefs[i] && !pris[s]) return s;
+  return -1;
+}
+function rendreScene(nouveaux){
+  nouveaux = nouveaux || {};
+  // remove
+  Object.keys(place).forEach(function(id){
+    if (etat.sel[id]) return;
+    var g = document.querySelector('#ca-scene-svg [data-plante="' + id + '"]');
+    delete place[id];
+    if (g){ var in2 = g.firstChild; in2.classList.remove('ca-pousse'); in2.classList.add('ca-part'); setTimeout(function(){ g.remove(); }, reduit ? 0 : 400); }
+  });
+  // add in selection order
+  var rang = 0;
+  etat.ordre.forEach(function(id){
+    if (place[id] !== undefined) return;
+    var p = PAR_ID[id], s = slotLibre(p);
+    if (s < 0) return;
+    place[id] = s;
+    var sl = SLOTS[s], k = ECH[sl.c][p.taille] * (sl.v || 1);
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('data-plante', id);
+    g.setAttribute('transform', 'translate(' + r(sl.x - 50 * k) + ' ' + r(sl.y - 120 * k) + ') scale(' + k + ')');
+    var delai = nouveaux[id] !== undefined ? nouveaux[id] : (rang++ * 90);
+    g.innerHTML = '<g class="ca-pousse" style="animation-delay:' + (reduit ? 0 : delai) + 'ms">' + dessin(p) + '</g>' +
+      (reduit ? '' : '<g class="ca-etinc">' + [[30,70,0],[70,62,120],[50,48,240],[40,40,360]].map(function(c){
+        return '<circle class="cf4" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (3 / k) + '" style="animation-delay:' + (delai + c[2]) + 'ms"/>';
+      }).join('') + '</g>');
+    $('ca-l-' + sl.c).appendChild(g);
+    var et = g.querySelector('.ca-etinc'); if (et) setTimeout(function(){ et.remove(); }, delai + 1500);
+  });
+  var dehors = etat.ordre.filter(function(id){ return place[id] === undefined; }).length;
+  var n = nbPlantes(), distinct = etat.ordre.length;
+  $('ca-scene-leg').innerHTML = '<span class="pill brand">' + C.ico('i-leaf', 's') + 'Your office · ' + pl(n, 'plant') + '</span>' +
+    (dehors ? '<span class="pill">+' + dehors + ' out of frame</span>' : '') +
+    (etat.quiz.lum ? '<span class="pill' + (etat.quiz.lum === 'sombre' ? ' info' : ' cta') + '">' + C.ico('i-sun', 's') + QUIZ_LIB[etat.quiz.lum] + '</span>' : '');
+  $('ca-scene-vide').classList.toggle('parti', distinct > 0);
+  $('ca-scene').setAttribute('aria-label', distinct ? 'Your office with: ' + etat.ordre.map(function(id){ return PAR_ID[id].nom; }).join(', ') : 'Your office, empty for now');
+}
+function horloge(){
+  var d = new Date(), m = d.getMinutes(), h = d.getHours() % 12 + m / 60;
+  $('ca-h-min').setAttribute('transform', 'rotate(' + (m * 6) + ' 232 84)');
+  $('ca-h-heure').setAttribute('transform', 'rotate(' + (h * 30) + ' 232 84)');
+}
+
+/* ---------- Fly-to-ticket animation ---------- */
+function voler(id){
+  if (reduit) return;
+  var src = document.querySelector('.ca-carte[data-id="' + id + '"] .ca-ill svg');
+  var cible = mqTel.matches ? document.querySelector('.bbar .sum') : $('ca-ticket');
+  if (!src || !cible || !src.animate) return;
+  var a = src.getBoundingClientRect(), b = cible.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  var c = src.cloneNode(true); c.classList.add('ca-vol');
+  c.style.left = a.left + 'px'; c.style.top = a.top + 'px'; c.style.width = a.width + 'px'; c.style.height = a.height + 'px';
+  document.body.appendChild(c);
+  var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + 60 - (a.top + a.height / 2);
+  c.animate([{ transform:'none', opacity:1 }, { transform:'translate(' + dx * .5 + 'px,' + (dy * .5 - 80) + 'px) scale(.7)', opacity:1, offset:.5 },
+    { transform:'translate(' + dx + 'px,' + dy + 'px) scale(.25)', opacity:.2 }], { duration:650, easing:'cubic-bezier(.4,0,.2,1)' }).onfinish = function(){
+    c.remove(); cible.classList.remove('ca-cible'); void cible.offsetWidth; cible.classList.add('ca-cible');
+  };
+}
+
+/* ---------- Selection ---------- */
+function signalInteret(){
+  var n = nbPlantes(), z = ZONES[etat.zone];
+  if (n >= 3 && !etat.vus.chaud){
+    etat.vus.chaud = true;
+    C.journal('crm', 'Added ' + pl(n, 'plant') + ': hot lead', 'Interest score set to hot. Visitor moved to the top of ' + (z ? z.commercial + '\'s' : 'the team\'s') + ' list.');
+    C.journal('chat', (z ? prevenu(z) : 'The team gets a ping') + ' in the chat', '"Hot visitor on the catalogue: ' + pl(n, 'plant') + (z ? ', ' + z.nom : ', city unknown') + '."');
+  }
+}
+function verifierMinimum(){
+  var z = ZONES[etat.zone];
+  var sous = !!(z && z.minimum && nbPlantes() && totalMois() < z.minimum);
+  if (sous && !etat.vus.sousMin){
+    etat.vus.sousMin = true;
+    C.journal('garde', 'Order below the minimum', 'Quote button locked until €150 per month is reached; the visitor sees exactly what is missing.');
+  }
+  if (!sous) etat.vus.sousMin = false;
+}
+function phraseAjout(p){
+  var n = nbPlantes(), z = ZONES[etat.zone], m = manque(p);
+  if (m >= 2){
+    var alt = PLANTES.filter(function(x){ return x.lum === 'faible' && !etat.sel[x.id]; })[0];
+    C.journal('garde', 'Light-hungry plant in a dark office', p.nom + ' added despite "rather dark" in the quiz. Pico warned the visitor; noted for the sales rep.');
+    return [p.nom + ' needs lots of light, and you told me the office is rather dark. It will sulk. ' + (alt ? 'Try the ' + alt.nom + ' instead?' : ''), 'inquiet'];
+  }
+  if (m === 1) return [p.nom + (etat.quiz.lum === 'sombre' ? ' will cope with a dark office, but it will grow slowly.' : ' would like a bit more sun: put it right by the window.'), 'inquiet'];
+  if (etat.quiz.ent === 'zero' && !p.facile)
+    return [p.nom + ' needs some attention, and you said "zero care". ' + (z && z.entretien ? 'Fine: we come by and handle it.' : 'Without our visits, it might wilt.'), 'inquiet'];
+  if (p.taille === 'grande' && etat.quiz.pers === 'petit' && !etat.vus['grand-' + p.id]){
+    etat.vus['grand-' + p.id] = true;
+    return ['A ' + p.nom.toLowerCase() + ' for a team of under ten: it may get more desk space than you.', 'surpris'];
+  }
+  if (n >= 10 && !etat.vus.dix){ etat.vus.dix = true; return ['Ten plants. At this point it\'s not an office, it\'s a greenhouse with Wi-Fi.', 'surpris']; }
+  if (n >= 5 && !etat.vus.cinq){
+    etat.vus.cinq = true;
+    return ['Five plants: this is starting to look like an office jungle. ' + (z && z.entretien ? 'Free delivery, and don\'t buy a watering can: we come by.' : (z ? 'The watering guide is in the box.' : 'Tell me your city and I\'ll tell you who waters them.')), 'joie'];
+  }
+  if (!z && !etat.vus.demandeZone){
+    etat.vus.demandeZone = true;
+    $('ca-zones').classList.add('attente');
+    return ['Good pick. For the price I just need your city: it\'s right above.', 'neutre'];
+  }
+  return [p.mot, 'joie'];
+}
+function ajouter(id, q, silencieux){
+  var p = PAR_ID[id], nouveau = !etat.sel[id];
+  if (nouveau){ etat.sel[id] = 0; etat.ordre.push(id); etat.dernierAjout = id; }
+  etat.sel[id] = Math.min(20, etat.sel[id] + q);
+  if (!silencieux && nbPlantes() === 1 && nouveau) C.journal('page', 'First plant added: ' + p.nom, 'Visitor started building their office.');
+  return nouveau;
+}
+function retirer(id){
+  delete etat.sel[id];
+  etat.ordre = etat.ordre.filter(function(x){ return x !== id; });
+}
+function apresChangement(ids, nouveaux){
+  rendreTicket(); rendreBbar(); rendreScene(nouveaux);
+  (ids || []).forEach(majCarte);
+  if (etat.reco) rendreReco();
+  signalInteret(); verifierMinimum();
+}
+function basculer(id){
+  var p = PAR_ID[id];
+  if (etat.sel[id]){
+    retirer(id);
+    apresChangement([id]);
+    if (!etat.ordre.length) dire('Empty office. I feel a bit lonely in here.', 'inquiet');
+    else dire(p.nom + ' heads back to the nursery. No hard feelings.', 'neutre');
+  } else {
+    var livAvant = etat.zone && frais() === 0;
+    ajouter(id, 1);
+    voler(id);
+    apresChangement([id]);
+    var ph = phraseAjout(p);
+    if (etat.zone && !livAvant && frais() === 0 && ZONES[etat.zone].offerteDes && ph[0] === p.mot) ph = ['Free delivery: you just passed ' + ZONES[etat.zone].offerteDes + ' plants. ' + p.mot, 'joie'];
+    dire(ph[0], ph[1]);
+  }
+}
+function changerQte(id, d){
+  var p = PAR_ID[id];
+  if (d < 0 && etat.sel[id] <= 1){ basculer(id); return; }
+  var livAvant = etat.zone && frais() === 0;
+  etat.sel[id] = Math.max(1, Math.min(20, etat.sel[id] + d));
+  apresChangement([id]);
+  if (d > 0){
+    var n = nbPlantes();
+    if (n >= 10 && !etat.vus.dix){ etat.vus.dix = true; dire('Ten plants. At this point it\'s not an office, it\'s a greenhouse with Wi-Fi.', 'surpris'); }
+    else if (etat.zone && !livAvant && frais() === 0 && ZONES[etat.zone].offerteDes) dire('Free delivery: you just passed ' + ZONES[etat.zone].offerteDes + ' plants.', 'joie');
+    else if (etat.sel[id] === 2) dire(p.nom + ' × 2. They\'ll keep each other company.', 'joie');
+  }
+}
+
+/* ---------- Quiz ---------- */
+function rendreQuiz(){
+  $('ca-qs').innerHTML = QUIZ.map(function(Q){
+    return '<div class="ca-q"><span class="lbl" id="ca-q-' + Q.k + '">' + Q.q + '</span><div class="seg" role="group" aria-labelledby="ca-q-' + Q.k + '">' +
+      Q.o.map(function(o){
+        var on = etat.quiz[Q.k] === o[0];
+        return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" data-act="quiz" data-q="' + Q.k + '" data-v="' + o[0] + '" data-k="q-' + Q.k + '-' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div></div>';
+  }).join('');
+  var ok = etat.quiz.lum && etat.quiz.pers && etat.quiz.ent;
+  var b = $('ca-reco-btn');
+  b.disabled = !ok;
+  b.innerHTML = C.ico('i-spark', 's') + (etat.reco ? 'Recalculate my selection' : 'Show my recommended selection');
+  $('ca-quiz-aide').hidden = !!ok;
+}
+function conseiller(){
+  var L = NIV[etat.quiz.lum], ent = etat.quiz.ent, pers = etat.quiz.pers;
+  var cand = PLANTES.filter(function(p){ return BES[p.lum] <= L && (ent !== 'zero' || p.facile); });
+  function score(p){ return (p.depol ? 2 : 0) + (BES[p.lum] === L ? 1 : 0) + (ent === 'passion' && !p.facile ? 3 : 0); }
+  cand.sort(function(a, b){ return score(b) - score(a); });
+  var nb = { petit:3, moyen:5, grand:6 }[pers], seq = pers === 'petit' ? ['moyenne', 'petite', 'grande'] : ['grande', 'moyenne', 'petite'];
+  var choix = [], vides = 0, i = 0;
+  while (choix.length < nb && vides < 3){
+    var t = seq[i++ % 3], k = -1;
+    for (var j = 0; j < cand.length; j++) if (cand[j].taille === t){ k = j; break; }
+    if (k < 0){ vides++; continue; }
+    vides = 0;
+    var p = cand.splice(k, 1)[0];
+    choix.push({ id:p.id, q:pers === 'grand' && p.taille !== 'petite' ? 2 : 1 });
+  }
+  return choix;
+}
+function rendreReco(){
+  var R = etat.reco, el = $('ca-reco');
+  if (!R){ el.innerHTML = ''; return; }
+  var n = 0, tot = 0, tous = true;
+  R.forEach(function(x){ n += x.q; if (etat.zone) tot += prix(PAR_ID[x.id]) * x.q; if ((etat.sel[x.id] || 0) < x.q) tous = false; });
+  var h = '<div class="ca-reco"><div><b>For a ' + QUIZ_LIB[etat.quiz.lum] + ' office, ' + QUIZ_LIB[etat.quiz.pers] + ', ' + QUIZ_LIB[etat.quiz.ent] + ':</b></div><div class="ca-reco-l">' +
+    R.map(function(x, i){
+      var p = PAR_ID[x.id], px = prix(p);
+      return '<div class="ca-reco-it" style="animation-delay:' + i * 60 + 'ms">' + svgPlante(p) + '<div><b>' + (x.q > 1 ? x.q + ' × ' : '') + C.esc(p.nom) + '</b><span>' + (px === null ? LUM_LIB[p.lum] : C.eur(px * x.q) + ' / month') + '</span></div></div>';
+    }).join('') + '</div><div class="ca-quiz-pied" style="margin:0">' +
+    (tous ? '<span class="pill ok">' + C.ico('i-check', 's') + 'All in your office</span>'
+          : '<button class="btn primary" type="button" data-act="reco-tout" data-k="reco-tout">' + C.ico('i-plus', 's') + 'Add all (' + pl(n, 'plant') + ')</button>') +
+    '<span class="small t2">' + (etat.zone ? C.eur(tot) + ' per month in ' + ZONES[etat.zone].nom : 'Price shown once you pick a city.') + '</span></div></div>';
+  garderFocus(function(){ el.innerHTML = h; });
+}
+function repondreQuiz(k, v){
+  etat.quiz[k] = v;
+  garderFocus(rendreQuiz);
+  if (k === 'lum'){
+    $('ca-scene-svg').setAttribute('data-lumiere', v);
+    rendreGrille(false); rendreScene();
+    var trop = etat.ordre.filter(function(id){ return manque(PAR_ID[id]) >= 2; }).map(function(id){ return PAR_ID[id].nom; });
+    if (trop.length) dire('Rather dark, noted. Heads-up: ' + trop.join(' and ') + ' will miss the sun in there.', 'inquiet');
+    else dire({ sombre:'Rather dark, noted. I\'ll keep an eye on the sun-lovers.', lumineux:'Bright, perfect: nearly everything grows at your place.', soleil:'Full sun? The olive tree just looked up.' }[v], v === 'sombre' ? 'neutre' : 'joie');
+  }
+  if (etat.reco){ etat.reco = null; rendreReco(); garderFocus(rendreQuiz); }
+}
+function calculerReco(){
+  etat.reco = conseiller();
+  garderFocus(rendreQuiz); rendreReco();
+  var n = etat.reco.reduce(function(s, x){ return s + x.q; }, 0);
+  C.journal('ia', 'Recommended selection computed', 'Office ' + QUIZ_LIB[etat.quiz.lum] + ', ' + QUIZ_LIB[etat.quiz.pers] + ', ' + QUIZ_LIB[etat.quiz.ent] + ': ' + pl(n, 'plant') + ' suggested.');
+  dire('For a ' + QUIZ_LIB[etat.quiz.lum] + ' office with ' + QUIZ_LIB[etat.quiz.pers] + ', I\'d go with these ' + pl(etat.reco.length, 'plant') + '. One click and they move in.', 'joie');
+}
+function toutAjouter(){
+  var nouveaux = {}, ids = [], rang = 0;
+  etat.reco.forEach(function(x){
+    var cur = etat.sel[x.id] || 0;
+    if (cur >= x.q) return;
+    if (ajouter(x.id, x.q - cur, true)) nouveaux[x.id] = rang++ * 160;
+    ids.push(x.id);
+  });
+  etat.dernierAjout = null;
+  apresChangement(ids, nouveaux);
+  C.journal('crm', 'Quiz selection added to the basket', ids.map(function(id){ return PAR_ID[id].nom; }).join(', ') + '. Logged on the visitor record.');
+  var n = nbPlantes();
+  dire('There you go: ' + pl(n, 'plant') + ' moved in. ' + (etat.zone ? 'That\'s ' + C.eur(totalMois()) + ' per month.' : 'All I need now is your city for the price.'), 'joie');
+  if (!etat.zone) $('ca-zones').classList.add('attente');
+}
+
+/* ---------- Quote ---------- */
+function demanderDevis(btn){
+  if (!etatDevis().ok) return;
+  var z = ZONES[etat.zone], n = nbPlantes(), tot = totalMois(), fr = frais();
+  var resume = pl(n, 'plant') + ', ' + C.eur(tot) + ' per month, ' + z.nom;
+  C.journal('crm', 'Quote request created', resume + ' (' + etat.ordre.map(function(id){ return etat.sel[id] + ' × ' + PAR_ID[id].nom; }).join(', ') + '). One-off delivery: ' + (fr ? C.eur(fr) : 'free') + '.');
+  C.journal('chat', prevenu(z) + ' in the chat', '"Quote request from the catalogue: ' + resume + '. Pico promised a reply today."');
+  C.journal('tache', 'Follow-up task for ' + z.prenom, 'Call the visitor back before noon tomorrow.');
+  try { localStorage.setItem('lumen-selection', JSON.stringify({ zone:etat.zone, lignes:etat.ordre.map(function(id){ return { id:id, nom:PAR_ID[id].nom, q:etat.sel[id], prix:prix(PAR_ID[id]) }; }), total:tot, livraison:fr })); } catch(e){}
+  dire('Request sent! ' + z.prenom + ' will reply today. I\'ll keep an eye on the office.', 'joie');
+  C.toast('Quote requested: ' + prevenu(z));
+  btn.disabled = true; btn.innerHTML = C.ico('i-clock', 's') + 'Opening the quote…';
+  setTimeout(function(){ window.location.href = '../devis/index.html'; }, 1800);
+}
+
+/* ---------- Search ---------- */
+var tRech, dejaCherche = {};
+$('ca-q').addEventListener('input', function(){
+  etat.q = this.value;
+  var n = rendreGrille(true);
+  $('ca-effacer').hidden = !(filtresActifs() || etat.q);
+  clearTimeout(tRech);
+  var q = etat.q.trim();
+  tRech = setTimeout(function(){
+    if (!q || dejaCherche[norm(q)]) return;
+    dejaCherche[norm(q)] = true;
+    if (!n){
+      C.journal('page', 'Search with no result: "' + q + '"', 'Keyword kept to grow the catalogue.');
+      dire('No "' + q + '" here. Try "palm" or "flower".', 'surpris');
+    } else C.journal('page', 'Searched for "' + q + '"', pl(n, 'result') + '. Interest noted on the visitor record.');
+  }, 900);
+});
+
+/* ---------- Clicks ---------- */
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  var act = b.getAttribute('data-act'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v');
+  if (act === 'zone') choisirZone(v);
+  else if (act === 'ajout') basculer(id);
+  else if (act === 'plus') changerQte(id, 1);
+  else if (act === 'moins') changerQte(id, -1);
+  else if (act === 'filtre'){
+    var g = b.getAttribute('data-g'), f = etat.filtres;
+    if (g === 'facile' || g === 'depol') f[g] = !f[g]; else f[g][v] = !f[g][v];
+    garderFocus(rendreFiltres);
+    if (!rendreGrille(true)) dire('No plant ticks all those boxes. Drop a filter, I\'m a pot, not a magician.', 'inquiet');
+  }
+  else if (act === 'effacer'){
+    etat.filtres = { lum:{}, taille:{}, facile:false, depol:false }; etat.q = ''; $('ca-q').value = '';
+    rendreFiltres(); rendreGrille(true); $('ca-q').focus();
+  }
+  else if (act === 'quiz') repondreQuiz(b.getAttribute('data-q'), v);
+  else if (act === 'reco') calculerReco();
+  else if (act === 'reco-tout') toutAjouter();
+  else if (act === 'pico') picoClic();
+  else if (act === 'muet') basculerMuet();
+  else if (act === 'devis') demanderDevis(b);
+  else if (act === 'voir-sel'){ $('ca-ticket').scrollIntoView({ behavior:reduit ? 'auto' : 'smooth', block:'start' }); $('ca-ticket').focus({ preventScroll:true }); }
+  else if (act === 'vider'){
+    var ids = etat.ordre.slice();
+    etat.sel = {}; etat.ordre = [];
+    apresChangement(ids);
+    $('ca-ticket').focus({ preventScroll:true });
+    dire('Empty office. I feel a bit lonely in here.', 'inquiet');
+    C.journal('page', 'Visitor emptied their selection', 'Interest signal kept on the record: they had picked ' + pl(ids.length, 'plant') + '.');
+  }
+});
+
+/* ---------- Startup ---------- */
+placerPico();
+rendreZones(); rendreFiltres(); rendreQuiz(); rendreGrille(true); rendreTicket(); rendreBbar(); rendreScene();
+horloge(); setInterval(horloge, 30000);
+majMuet();
+if (!etat.muet){ bulleTxt.textContent = 'Hi! I\'m Pico. Tell me where to deliver and I\'ll show you the prices.'; humeur('joie', 2400); }
+setTimeout(function(){ C.journal('page', 'Visitor on the catalogue', 'Came from the link in the spring PDF. Company guessed from the network: Studio Brume. City not known yet.'); }, 500);
+window.__catalogue = { PLANTES:PLANTES, ZONES:ZONES, etat:etat, prix:prix, totalMois:totalMois, frais:frais };
+})();
+</script></body></html>

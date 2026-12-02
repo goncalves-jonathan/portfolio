@@ -1,0 +1,950 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Demo · Prospecting desk</title>
+<meta name="description" content="Demo on fictional data: a sales rep's prospecting day. The tool says who to call, why now, logs the call in one click and drafts the follow-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<style>
+/* ===== Prospecting workstation: page-specific styles, prefixed .pr- ===== */
+.pr-raz{align-self:flex-end}
+
+/* My day */
+.pr-jour{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start;margin-bottom:22px}
+.pr-jour > *{min-width:0}
+.pr-obj{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
+.pr-obj b{font:800 46px/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pr-obj span{color:var(--t2);font-weight:700}
+.pr-jour .gauge{height:12px}
+.pr-jour .gauge i{transition:width .7s cubic-bezier(.2,.8,.2,1),background-color .4s}
+.pr-jour .gauge.fini i{background:var(--brand)}
+.pr-jour-msg{margin:8px 0 0;font-size:var(--fs2);color:var(--t2)}
+.pr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pr-kpis .kpi{background:var(--surf-2);border-radius:var(--r2);padding:12px}
+.pr-kpis .kpi b{font-size:26px}
+.pr-taches h2{font:800 15px var(--serif);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.pr-taches .rows{max-height:184px;overflow-y:auto}
+.pr-taches .row{padding:8px 2px;font-size:var(--fs2)}
+.pr-taches .row .grow b{font-size:var(--fs2)}
+.pr-taches .row.neuf{animation:pr-neuf 1.6s ease-out}
+@keyframes pr-neuf{0%{background:var(--cta-soft)}100%{background:transparent}}
+
+/* Workstation: list + record */
+.pr-poste{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:20px;align-items:start}
+.pr-liste-c{padding:14px;display:flex;flex-direction:column;gap:12px}
+.pr-outils{display:flex;flex-direction:column;gap:10px}
+.pr-srch{padding:4px 12px;min-height:42px}
+.pr-srch input{border:0;outline:0;background:transparent;flex:1;min-width:0;font:var(--fs3) var(--sans);padding:6px 0}
+.pr-srch:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.pr-grp{font-size:var(--fs1);letter-spacing:.09em;text-transform:uppercase;color:var(--t3);font-weight:700;margin:6px 4px 2px;display:flex;align-items:center;gap:8px}
+.pr-grp .n{margin-left:auto;letter-spacing:0}
+.pr-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pr-item{appearance:none;width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;background:var(--surf);border:1.5px solid var(--line);border-radius:var(--r2);padding:11px 12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background-color .2s,transform .2s}
+.pr-item:hover{border-color:var(--line-s);background:var(--surf-2)}
+.pr-item[aria-current="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.pr-item.repousse,.pr-item.traite{opacity:.82}
+.pr-item.sorti{background:var(--surf-2);border-style:dashed}
+.pr-rang{font:800 13px var(--serif);color:var(--t3);width:18px;text-align:center;padding-top:2px;flex:none}
+.pr-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pr-l1{display:flex;align-items:center;gap:8px}
+.pr-l1 b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-l2{font-size:var(--fs1);color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-sigs{display:flex;flex-wrap:wrap;gap:4px}
+.pr-sigs .pill{font-size:11.5px;padding:2px 8px}
+.pr-pq{font-size:var(--fs1);color:var(--t2);line-height:1.4}
+.pr-pq b{color:var(--t1)}
+/* Score ring, with an explanation bubble on hover */
+.pr-score{--v:50;--c:var(--cta);position:relative;width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v) * 1%),var(--track) 0)}
+.pr-score::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--surf)}
+.pr-score span.v{position:relative;font:800 13px var(--serif);font-variant-numeric:tabular-nums}
+.pr-score.tiede{--c:var(--brand)}
+.pr-score.froid{--c:var(--t3)}
+.pr-bulle{display:none;position:absolute;right:-6px;top:calc(100% + 8px);z-index:12;width:270px;background:var(--t1);color:var(--page);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.45;box-shadow:var(--shadow);text-align:left}
+.pr-bulle::before{content:"";position:absolute;right:18px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--t1)}
+.pr-bulle i{display:flex;justify-content:space-between;gap:10px;font-style:normal}
+.pr-bulle i + i{border-top:1px solid color-mix(in srgb,var(--page) 18%,transparent);margin-top:3px;padding-top:3px}
+.pr-bulle i.tot{font-weight:700}
+.pr-score:hover .pr-bulle{display:block}
+.pr-sortis{display:flex;flex-direction:column;gap:6px}
+.pr-sorti-l{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1.5px dashed var(--line-s);border-radius:var(--r2);background:var(--surf-2);font-size:var(--fs2)}
+.pr-sorti-l .grow{flex:1 1 160px;min-width:0}
+.pr-sorti-l .grow b{display:block}
+.pr-vide{color:var(--t2);font-size:var(--fs2);padding:14px 6px;text-align:center}
+
+/* Record */
+.pr-fiche{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pr-fiche > .card{min-width:0}
+.pr-retour{display:none}
+.pr-tete{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.pr-tete .av{width:52px;height:52px;font-size:17px;border-radius:16px}
+.pr-tete-t{flex:1 1 240px;min-width:0}
+.pr-tete-t h2{font:800 var(--fs5)/1.1 var(--serif);letter-spacing:-.03em;margin:0}
+.pr-tete-t p{margin:2px 0 0;color:var(--t2)}
+.pr-tete-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pr-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pr-meta .pill{background:var(--surf-2);color:var(--t1);font-weight:500}
+.pr-meta .pill b{font-weight:700}
+.pr-pourquoi{margin-top:14px}
+.pr-pourquoi b{display:block}
+.pr-sig-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.pr-detail-btn{margin-left:auto}
+.pr-decompo{margin-top:12px;background:var(--surf-2);border-radius:var(--r2);padding:12px 14px;display:grid;gap:8px}
+.pr-decompo .lgn{display:grid;grid-template-columns:minmax(0,1fr) 90px 40px;gap:10px;align-items:center;font-size:var(--fs2)}
+.pr-decompo .barre{height:7px;background:var(--track);border-radius:999px;overflow:hidden}
+.pr-decompo .barre i{display:block;height:100%;background:var(--cta);border-radius:inherit;transform-origin:left;animation:pr-barre .6s ease-out both}
+.pr-decompo .lgn.fit .barre i{background:var(--brand)}
+.pr-decompo .pts{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pr-decompo .tot{border-top:1.5px solid var(--line-s);padding-top:8px;font-weight:700}
+.pr-decompo p{margin:0;font-size:var(--fs1);color:var(--t3)}
+@keyframes pr-barre{from{transform:scaleX(0)}}
+
+/* Call area */
+.pr-appel{position:relative;overflow:hidden}
+.pr-appel-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pr-appel-h .h3{font-size:18px}
+.pr-chrono{display:flex;align-items:center;gap:12px;margin-left:auto}
+.pr-chrono b{font:800 28px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pr-onde{width:14px;height:14px;border-radius:50%;background:var(--cta);position:relative}
+.pr-onde::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--cta);animation:pr-onde 1.4s ease-out infinite}
+@keyframes pr-onde{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.pr-issues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.pr-issue{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:var(--r2);border:1.5px solid var(--line-s);background:var(--surf);cursor:pointer;font:inherit;color:inherit;text-align:left;transition:transform .15s,border-color .15s}
+.pr-issue:hover{border-color:var(--t3);transform:translateY(-2px)}
+.pr-issue b{font-size:14px}
+.pr-issue span{font-size:var(--fs1);color:var(--t2)}
+.pr-issue .i{color:var(--t2)}
+.pr-issue.rdv{background:var(--brand-soft);border-color:var(--brand-line)}
+.pr-issue.rdv .i{color:var(--brand-t)}
+.pr-suite{margin-top:14px;display:grid;gap:12px}
+.pr-suite .lignes{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.pr-suite .fld{flex:1 1 170px}
+.pr-suite input.inp{min-height:44px}
+.pr-res{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pr-res .grow{flex:1 1 220px}
+.pr-res .grow b{display:block}
+
+/* Celebration: leaves flying away */
+.pr-fete{position:absolute;left:50%;top:50%;pointer-events:none;color:var(--brand);animation:pr-fete 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+.pr-fete:nth-child(3n){color:var(--cta)}
+@keyframes pr-fete{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(var(--r));opacity:0}}
+
+/* AI follow-up */
+.pr-ia-base{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px;font-size:var(--fs2);color:var(--t2)}
+.pr-redac{position:relative;border-radius:14px;background:var(--surf)}
+.pr-miroir,.pr-redac textarea{font:var(--fs3)/1.55 var(--sans);padding:12px 14px;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal}
+.pr-miroir{position:absolute;inset:0;border:1.5px solid transparent;border-radius:14px;color:transparent;overflow:hidden;pointer-events:none}
+.pr-miroir mark{color:transparent;background:var(--bad-bg);border-radius:3px;text-decoration:underline wavy;text-decoration-color:var(--bad-t);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.pr-redac textarea{position:relative;z-index:1;display:block;width:100%;min-height:220px;resize:none;background:transparent;border:1.5px solid var(--line-s);border-radius:14px;color:var(--t1);overflow:hidden}
+.pr-redac textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.pr-redac textarea[readonly]{cursor:progress}
+.pr-curseur{display:inline-block;width:2px;height:1.1em;background:var(--cta);vertical-align:-2px;animation:pouls .8s infinite}
+.pr-ecrit{display:flex;align-items:center;gap:8px;font-size:var(--fs2);color:var(--cta-t);font-weight:700;margin-bottom:8px}
+.pr-garde{margin-top:10px;display:grid;gap:6px}
+.pr-garde .ban{font-size:var(--fs2);padding:9px 12px}
+.pr-garde .ban b{white-space:nowrap}
+.pr-envoi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.pr-envoi .sp{flex:1}
+.pr-case{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+.pr-case input{width:20px;height:20px;accent-color:var(--brand);margin:0}
+.pr-aide{font-size:var(--fs1);color:var(--t3);margin:8px 0 0}
+
+/* History + notes */
+.pr-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pr-bas .tl li .ic{color:var(--t3)}
+.pr-bas .tl li.neuf{animation:entre .5s ease-out}
+.pr-notes textarea{min-height:150px}
+.pr-enreg{font-size:var(--fs1);color:var(--t3);min-height:1.4em;margin:6px 0 0}
+
+/* Tablet: narrower list, single-column record */
+@container app (max-width:1080px){
+  .pr-poste{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+  .pr-issues{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-bas{grid-template-columns:1fr}
+  .pr-jour{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pr-taches{grid-column:1 / -1}
+}
+/* Phone: the list, then the record in place of the list (back button) */
+@container app (max-width:760px){
+  .pr-jour{grid-template-columns:1fr;gap:16px}
+  .pr-obj b{font-size:38px}
+  .pr-kpis .kpi{padding:10px}
+  .pr-kpis .kpi b{font-size:22px}
+  .pr-poste{grid-template-columns:minmax(0,1fr)}
+  .pr-jour{grid-template-columns:minmax(0,1fr)}
+  .pr-poste .pr-fiche{display:none;position:static}
+  .pr-poste.voir-fiche .pr-fiche{display:flex}
+  .pr-poste.voir-fiche .pr-liste-c{display:none}
+  .pr-retour{display:inline-flex;align-self:flex-start}
+  .pr-issues{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-tete .av{width:44px;height:44px}
+  .pr-bulle{width:230px}
+  .pr-decompo .lgn{grid-template-columns:minmax(0,1fr) 60px 34px}
+  .pr-chrono{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.pr-fete{display:none}}
+</style></head>
+<body data-page="prospection" data-racine="../../" data-titre="Prospecting desk" data-coulisses="flottant">
+<main class="content">
+  <div class="ecran-tete">
+    <div><span class="eyebrow">Demo</span><h1 class="h1">Who to call, and <em>why now</em></h1>
+      <p class="lead">A day in the life of Marc Ferrer, sales rep at Atelier Lumen (office plants, Paris and Barcelona). The desk ranks his prospects, explains every priority, logs each call in one click and drafts the follow-up.</p></div>
+    <button class="btn sec sm pr-raz" type="button" id="pr-raz"></button>
+  </div>
+  <div class="pourquoi">
+    <div class="card"><b>The problem</b><p>Reps lose the start of the day working out who to call, and the afternoon copying their calls into the CRM.</p></div>
+    <div class="card"><b>What the tool does</b><p>It ranks prospects on concrete signals, records each call outcome with its next step, and writes a first draft of the follow-up.</p></div>
+    <div class="card"><b>What it shows</b><p>A readable score instead of a black box, an AI that suggests but never sends on its own, and guardrails on tone.</p></div>
+  </div>
+
+  <section class="card pr-jour" aria-labelledby="pr-jour-t" id="pr-jour"></section>
+
+  <div class="pr-poste" id="pr-poste" data-tour>
+    <section class="card pr-liste-c" aria-labelledby="pr-file-t">
+      <div class="pr-outils">
+        <div class="card-h" style="margin:0"><h2 class="h3" id="pr-file-t">Call queue</h2><span class="pill" id="pr-file-n"></span></div>
+        <div class="chips" role="group" aria-label="Filter the queue" id="pr-filtres"></div>
+        <label class="inp pr-srch"><span class="sr">Search prospects</span><svg class="i s t3" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="pr-q" placeholder="Company, contact, city, signal…" autocomplete="off"></label>
+      </div>
+      <div id="pr-liste"></div>
+    </section>
+    <div class="pr-fiche" id="pr-fiche" aria-live="off"></div>
+  </div>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "One screen that tells me who to call, why now, and what to say",
+ "douleurs": [
+  "Mornings lost building the call list across several tools.",
+  "Buying signals (site visits, hiring, office moves) scattered and spotted too late.",
+  "Follow-up e-mails written from scratch, all sounding the same.",
+  "Call outcomes not logged, so the next step was forgotten."
+ ],
+ "pourquoi": "I prospect myself. I wanted to open one screen in the morning and know who to call, why now, and what to say next, without spending an hour getting there.",
+ "avant": [
+  [
+   "A call list built by hand from several tools",
+   "One queue, ranked every morning"
+  ],
+  [
+   "Signals noticed by chance",
+   "Signals on each prospect, with the score explained"
+  ],
+  [
+   "Generic follow-ups from a blank page",
+   "AI drafts built on the prospect's context, reviewed before sending"
+  ],
+  [
+   "Outcomes kept in someone's head",
+   "One-click debrief, and a task with a date"
+  ]
+ ],
+ "comment": [
+  [
+   "Listed what really works",
+   "The signals that actually led to meetings, and the ones that didn't."
+  ],
+  [
+   "Kept the score explainable",
+   "Anyone can see why a prospect is at the top of the list."
+  ],
+  [
+   "Used AI only where it helps",
+   "Drafts with a tone check, never sent without a human."
+  ],
+  [
+   "Used it every day",
+   "And removed everything that slowed me down."
+  ]
+ ],
+ "dessous": "A private page behind single sign-on, a serverless API for calls, tasks and queues, and an AI relay that can switch between models. No message leaves without a person clicking send.",
+ "pile": [
+  "Serverless API",
+  "Single sign-on",
+  "LLM relay (Claude and open models)",
+  "Prompt design",
+  "Tone guardrails",
+  "CRM API"
+ ],
+ "gains": [
+  [
+   "i-target",
+   "Less searching, more calling",
+   "The day starts with a ready-made list."
+  ],
+  [
+   "i-spark",
+   "Better first drafts",
+   "Follow-ups start from real context, not a blank page."
+  ],
+  [
+   "i-eye",
+   "Signals seen in time",
+   "A prospect looking at pricing shows up today, not next month."
+  ],
+  [
+   "i-history",
+   "Nothing forgotten",
+   "Every call ends with a next step and a date."
+  ]
+ ],
+ "competences": [
+  "AI with guardrails",
+  "Prompt design",
+  "Prioritisation logic",
+  "Sales workflow"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.Cadre, ico = C.ico, esc = C.esc;
+var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var OBJECTIF = 20;
+var MOI = { nom:'Marc Ferrer', soc:'Atelier Lumen' };
+
+/* ---------- Dates: everything is computed from today (en-GB format) ---------- */
+var AUJ = new Date(); AUJ.setHours(0, 0, 0, 0);
+var fJour = new Intl.DateTimeFormat('en-GB', { weekday:'short', day:'numeric', month:'short' });
+var fCourt = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short' });
+var fLong = new Intl.DateTimeFormat('en-GB', { weekday:'long', day:'numeric', month:'long' });
+function decale(n){ var d = new Date(AUJ); d.setDate(d.getDate() + n); return d; }
+function ouvres(n){ var d = new Date(AUJ), k = 0; while (k < n){ d.setDate(d.getDate() + 1); if (d.getDay() % 6) k++; } return d; }
+function iso(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function deIso(s){ var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function quand(d){
+  var n = Math.round((d - AUJ) / 864e5);
+  if (n === 0) return 'today'; if (n === 1) return 'tomorrow';
+  return fJour.format(d);
+}
+function heure(){ return new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }); }
+function duree(s){ var m = Math.floor(s / 60), r = s % 60; return (m ? m + ' min ' : '') + r + ' s'; }
+
+/* ---------- Signals: what counts, and how much ---------- */
+var SIG = {
+  tarifs:   { court:'Pricing page ×2', lib:'Viewed the pricing page twice this week', pts:30, ton:'cta' },
+  tarifs1:  { court:'Pricing page', lib:'Viewed the pricing page once this month', pts:15, ton:'cta' },
+  demenage: { court:'Moving offices', lib:'Moving into new offices in January', pts:25, ton:'cta' },
+  ouverture:{ court:'New space', lib:'Opening a second space in March', pts:25, ton:'cta' },
+  recrute:  { court:'Hiring an office manager', lib:'Hiring an office manager (job ad posted 5 days ago)', pts:20, ton:'info' },
+  rappel:   { court:'Asked for a call', lib:'Asked to be called back in December', pts:20, ton:'warn' },
+  concurrent:{ court:'Contract ending', lib:'Contract with another supplier ends in January', pts:20, ton:'warn' },
+  ancien:   { court:'Former client', lib:'Former client, left a year ago', pts:15, ton:'brand' },
+  levee:    { court:'Funding round', lib:'Just announced a funding round', pts:15, ton:'info' },
+  nouvelom: { court:'New office manager', lib:'New office manager, in the role for two weeks', pts:15, ton:'info' },
+  salon:    { court:'Met at trade show', lib:'Met at the Workplace & Wellbeing show last month', pts:15, ton:'brand' },
+  croissance:{ court:'Headcount +20%', lib:'Headcount up 20% over the year', pts:10, ton:'info' },
+  mail:     { court:'Opened the e-mail', lib:'Opened the last e-mail (twice)', pts:10, ton:'brand' }
+};
+function fit(p){
+  var l = [];
+  if (p.taille >= 30 && p.taille <= 500) l.push({ lib:'Size in target range (30 to 500 staff)', pts:10, fit:true });
+  else if (p.taille > 500) l.push({ lib:'Large account: slower decision', pts:5, fit:true });
+  else l.push({ lib:'Small team: modest order size', pts:0, fit:true });
+  l.push({ lib:'In an area we deliver to every week', pts:5, fit:true });
+  return l;
+}
+function decompo(p){
+  return p.sig.map(function(k){ return { lib:SIG[k].lib, pts:SIG[k].pts }; }).concat(fit(p));
+}
+function score(p){ return Math.min(99, decompo(p).reduce(function(a, x){ return a + x.pts; }, 0)); }
+function niveau(s){ return s >= 60 ? 'chaud' : s >= 45 ? 'tiede' : 'froid'; }
+function civ(p){ return p.civ + ' ' + p.nom; }
+
+/* ---------- Fictional prospects ---------- */
+function base(){
+  return [
+    { id:'verbena', soc:'Maison Verbena', secteur:'Design agency', civ:'Ms', prenom:'Claire', nom:'Aubert', poste:'Managing Director', taille:85, ville:'Paris 11th', tel:'+33 1 42 00 18 37', sig:['tarifs','demenage','mail'],
+      pourquoi:'She is comparing offers this week and moves in January: plants get chosen before the move, not after.',
+      hist:[ { t:'mail', d:-6, x:'Intro e-mail sent', s:'Opened twice, no reply' }, { t:'web', d:-2, x:'Website visit', s:'Pricing page, then the "Care" page' } ] },
+    { id:'nexo', soc:'Nexo Logística', secteur:'Logistics', civ:'Ms', prenom:'Laia', nom:'Puig', poste:'Facilities Manager', taille:220, ville:'Barcelona', tel:'+34 931 00 42 15', sig:['demenage','recrute','croissance'],
+      pourquoi:'New offices and an office manager to hire: plants will land on her desk in the coming weeks.', hist:[] },
+    { id:'orbe', soc:'Orbe Energy', secteur:'Solar energy', civ:'Mr', prenom:'Thomas', nom:'Lefort', poste:'Chief Operating Officer', taille:120, ville:'Paris 2nd', tel:'+33 1 53 00 71 22', sig:['levee','recrute','croissance'],
+      pourquoi:'The team is growing fast after the funding round; the offices are about to be redesigned.',
+      hist:[ { t:'web', d:-9, x:'Website form filled in', s:'"We are thinking about greening our spaces"' } ] },
+    { id:'fabrica', soc:'Fábrica Norte', secteur:'Coworking space', civ:'Ms', prenom:'Marta', nom:'Soler', poste:'Head of Operations', taille:15, ville:'Barcelona', tel:'+34 932 00 66 08', sig:['ouverture','salon'],
+      pourquoi:'A second space opens in March: delivery has to be booked before the finishing works.', hist:[] },
+    { id:'morel', soc:'Morel & Partners', secteur:'Law firm', civ:'Ms', prenom:'Sophie', nom:'Garnier', poste:'Partner', taille:60, ville:'Paris 8th', tel:'+33 1 45 00 39 64', sig:['rappel','mail'], relance:true,
+      pourquoi:'She asked us to call back in December, once their year-end accounts are closed.',
+      hist:[ { t:'appel', d:-41, x:'Discovery call (6 min)', s:'Interested, budget to review in December' }, { t:'mail', d:-40, x:'Brochure sent', s:'Opened' } ] },
+    { id:'cobalt', soc:'Cobalt Advisory', secteur:'Strategy consulting', civ:'Mr', prenom:'Arnaud', nom:'Delmas', poste:'Head of Administration', taille:300, ville:'Puteaux', tel:'+33 1 47 00 25 90', sig:['concurrent','mail'], relance:true,
+      pourquoi:'Their current contract ends in January: we need to be in the comparison before they renew.',
+      hist:[ { t:'appel', d:-28, x:'Call (3 min)', s:'Call back before their contract ends' }, { t:'mail', d:-3, x:'Follow-up sent', s:'Opened twice' } ] },
+    { id:'quai', soc:'Éditions du Quai', secteur:'Publishing house', civ:'Ms', prenom:'Nadia', nom:'Benali', poste:'HR Manager', taille:35, ville:'Paris 6th', tel:'+33 1 43 00 52 71', sig:['ancien','tarifs1'],
+      pourquoi:'A former client back on our pricing page: she may be thinking of coming back.',
+      hist:[ { t:'note', d:-365, x:'Contract ended', s:'Reason: budget frozen for the year' } ] },
+    { id:'halden', soc:'Studio Halden', secteur:'Architecture firm', civ:'Mr', prenom:'Lucas', nom:'Mercier', poste:'Office Manager', taille:40, ville:'Paris 9th', tel:'+33 1 48 00 13 56', sig:['ancien','mail'], relance:true,
+      pourquoi:'Opened our follow-up last night; a short call now lands at the right moment.',
+      hist:[ { t:'appel', d:-15, x:'Voicemail', s:'Message left' }, { t:'mail', d:-1, x:'Follow-up sent', s:'Opened yesterday at 19:00' } ] },
+    { id:'pixelune', soc:'Pixelune Studio', secteur:'Video game studio', civ:'Ms', prenom:'Camille', nom:'Roux', poste:'Office Manager', taille:75, ville:'Paris 10th', tel:'+33 1 40 00 87 33', sig:['nouvelom','croissance'],
+      pourquoi:'New in the role: she is reviewing suppliers and can decide fast.', hist:[] },
+    { id:'arvel', soc:'Arvel Group', secteur:'Insurance', civ:'Mr', prenom:'Benoît', nom:'Carré', poste:'Workplace Experience Lead', taille:900, ville:'Paris 15th', tel:'+33 1 44 00 90 12', sig:['tarifs'],
+      pourquoi:'A large account looking at our prices: a first contact now opens the door for 2027.', hist:[] }
+  ].map(function(p){
+    p.mail = (p.prenom + '.' + p.nom).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + '@exemple.test';
+    p.etat = 'file'; p.repousse = 0; p.issue = null; p.notes = ''; p.brouillon = null; p.tache = null; p.rdv = null; p.motif = null;
+    p.hist = p.hist.map(function(h){ return { t:h.t, quand:fCourt.format(decale(h.d)), x:h.x, s:h.s }; });
+    return p;
+  });
+}
+
+/* ---------- Page state ---------- */
+var S;
+function init(){
+  S = {
+    P: base(), filtre:'tous', q:'', sel:null, decompo:false,
+    jour:{ appels:7, joints:3, rdv:1, relances:2 },
+    taches:[
+      { quoi:'Send the proposal to Lumière & Fils', quand:AUJ, ou:'This morning' },
+      { quoi:'Prepare the meeting at Studio Ocre', quand:ouvres(1), ou:'This morning' }
+    ],
+    appel:null, // { id, timer, sec, fini, choix, motif }
+    frappe:null
+  };
+  S.sel = ordonne()[0].id;
+}
+function P(id){ for (var i = 0; i < S.P.length; i++) if (S.P[i].id === id) return S.P[i]; return null; }
+function ordonne(){
+  return S.P.filter(function(p){ return p.etat === 'file'; }).sort(function(a, b){
+    return (a.repousse - b.repousse) || (score(b) - score(a));
+  });
+}
+function categorie(p, f){
+  if (f === 'chauds') return score(p) >= 60;
+  if (f === 'relances') return !!p.relance;
+  if (f === 'nouveaux') return p.hist.length === 0;
+  return true;
+}
+function sansAccent(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function trouve(p){
+  if (!S.q) return true;
+  var txt = [p.soc, p.secteur, p.prenom, p.nom, p.poste, p.ville].concat(p.sig.map(function(k){ return SIG[k].lib; })).join(' ');
+  return sansAccent(txt).indexOf(sansAccent(S.q)) >= 0;
+}
+function initiales(p){ return (p.soc.replace(/[^A-Za-zÀ-ÿ ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(function(m){ return m[0]; }).join('')).toUpperCase(); }
+
+/* ---------- Focus kept after a re-render ---------- */
+function cleFocus(){ var a = document.activeElement; return a && a.dataset ? a.dataset.k || null : null; }
+function rendFocus(k){ if (!k) return; var el = document.querySelector('[data-k="' + k + '"]'); if (el) el.focus({ preventScroll:true }); }
+
+/* ================= My day ================= */
+function rendJour(){
+  var j = S.jour, pc = Math.min(100, Math.round(j.appels / OBJECTIF * 100)), reste = Math.max(0, OBJECTIF - j.appels);
+  var el = document.getElementById('pr-jour');
+  var ancien = el.querySelector('.gauge i');
+  var largeurAvant = ancien ? ancien.style.width : '0%';
+  el.innerHTML =
+    '<div><div class="eyebrow" id="pr-jour-t">My day · ' + esc(fLong.format(AUJ)) + '</div>' +
+      '<div class="pr-obj"><b class="num" id="pr-nb-appels">' + j.appels + '</b><span>/ ' + OBJECTIF + ' calls</span></div>' +
+      '<div class="gauge' + (reste ? '' : ' fini') + '" role="progressbar" aria-label="Daily call target" aria-valuemin="0" aria-valuemax="' + OBJECTIF + '" aria-valuenow="' + j.appels + '"><i style="width:' + largeurAvant + '"></i></div>' +
+      '<p class="pr-jour-msg">' + (reste ? '<b>' + reste + '</b> more call' + (reste > 1 ? 's' : '') + ' to hit today\'s target. Hot prospects are at the top of the queue.' : '<b class="bt">Daily target reached.</b> The rest of the queue waits for tomorrow, nothing is lost.') + '</p></div>' +
+    '<div class="pr-kpis">' +
+      '<div class="kpi"><b class="num">' + j.joints + '</b><span>Reached</span><small>' + (j.appels ? Math.round(j.joints / j.appels * 100) : 0) + '% of calls</small></div>' +
+      '<div class="kpi"><b class="num">' + j.rdv + '</b><span>Meetings</span><small>Target: 2</small></div>' +
+      '<div class="kpi"><b class="num">' + j.relances + '</b><span>Follow-ups</span><small>scheduled</small></div>' +
+    '</div>' +
+    '<div class="pr-taches"><h2>' + ico('i-clip', 's') + 'Tasks created by the desk</h2><div class="rows">' +
+      S.taches.map(function(t){
+        return '<div class="row' + (t.neuf ? ' neuf' : '') + '">' + ico('i-cal', 's') + '<div class="grow"><b>' + esc(t.quoi) + '</b><span>' + esc(t.ou) + '</span></div>' +
+          '<span class="pill ' + (+t.quand === +AUJ ? 'cta' : 'info') + '">' + esc(quand(t.quand)) + '</span></div>';
+      }).join('') + '</div></div>';
+  S.taches.forEach(function(t){ t.neuf = false; });
+  var g = el.querySelector('.gauge i');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.width = pc + '%'; }); });
+}
+function ajouteTache(quoi, d, ou){
+  S.taches.unshift({ quoi:quoi, quand:d, ou:ou, neuf:true });
+  C.journal('tache', 'Task created: ' + quoi, 'Due ' + quand(d) + ' · in ' + MOI.nom + '\'s calendar');
+}
+
+/* ================= Filters and list ================= */
+var FILTRES = [ ['tous', 'All'], ['chauds', 'Hot'], ['relances', 'Follow-ups'], ['nouveaux', 'New'] ];
+function rendFiltres(){
+  var vivants = S.P.filter(function(p){ return p.etat === 'file'; });
+  var el = document.getElementById('pr-filtres'), k = cleFocus();
+  el.innerHTML = FILTRES.map(function(f){
+    var n = vivants.filter(function(p){ return categorie(p, f[0]); }).length;
+    return '<button class="chip" type="button" data-k="f-' + f[0] + '" data-f="' + f[0] + '" aria-pressed="' + (S.filtre === f[0]) + '">' + f[1] + ' <span class="n">' + n + '</span></button>';
+  }).join('');
+  rendFocus(k);
+  document.getElementById('pr-file-n').textContent = vivants.length + ' to call';
+}
+function bulle(p){
+  var l = decompo(p);
+  return '<span class="pr-bulle" aria-hidden="true">' + l.map(function(x){ return '<i><span>' + esc(x.lib) + '</span><span>+' + x.pts + '</span></i>'; }).join('') +
+    '<i class="tot"><span>Score</span><span>' + score(p) + ' / 100</span></i></span>';
+}
+function item(p, rang){
+  var s = score(p), cls = p.etat === 'sorti' ? ' sorti' : p.etat === 'traite' ? ' traite' : p.repousse ? ' repousse' : '';
+  var sigs = p.sig.slice(0, 3).map(function(k){ return '<span class="pill ' + SIG[k].ton + '">' + esc(SIG[k].court) + '</span>'; }).join('') +
+    (p.sig.length > 3 ? '<span class="pill">+' + (p.sig.length - 3) + '</span>' : '');
+  var etat = '';
+  if (p.issue === 'repondeur') etat = '<span class="pill warn">' + ico('i-phone', 's') + 'Voicemail · call back ' + esc(quand(p.tache)) + '</span>';
+  if (p.issue === 'rappeler') etat = '<span class="pill info">' + ico('i-cal', 's') + 'Call back ' + esc(quand(p.tache)) + '</span>';
+  if (p.issue === 'rdv') etat = '<span class="pill ok">' + ico('i-check', 's') + 'Meeting ' + esc(fJour.format(p.rdv)) + '</span>';
+  return '<li><button class="pr-item' + cls + '" type="button" data-id="' + p.id + '" data-k="p-' + p.id + '" aria-current="' + (S.sel === p.id) + '">' +
+    '<span class="pr-rang" aria-hidden="true">' + (rang || '') + '</span>' +
+    '<span class="pr-corps"><span class="pr-l1"><b>' + esc(p.soc) + '</b>' +
+      '<span class="pr-score ' + niveau(s) + '" style="--v:' + s + '"><span class="v">' + s + '</span><span class="sr">, score ' + s + ' out of 100</span>' + bulle(p) + '</span></span>' +
+      '<span class="pr-l2">' + esc(p.prenom + ' ' + p.nom + ' · ' + p.poste + ' · ' + p.ville) + '</span>' +
+      (etat ? '<span class="pr-sigs">' + etat + '</span>' : '<span class="pr-sigs">' + sigs + '</span>' +
+      '<span class="pr-pq"><b>Why now?</b> ' + esc(p.pourquoi) + '</span>') +
+    '</span></button></li>';
+}
+function rendListe(){
+  var k = cleFocus(), el = document.getElementById('pr-liste');
+  var file = ordonne().filter(function(p){ return categorie(p, S.filtre) && trouve(p); });
+  var traites = S.P.filter(function(p){ return p.etat === 'traite' && trouve(p) && categorie(p, S.filtre); });
+  var sortis = S.P.filter(function(p){ return p.etat === 'sorti' && trouve(p); });
+  var h = '';
+  if (!file.length && !traites.length && !sortis.length){
+    h = '<p class="pr-vide">No prospect matches ' + (S.q ? '"' + esc(S.q) + '"' : 'this filter') + '.</p>';
+  } else {
+    if (file.length) h += '<ol class="pr-liste" aria-label="Today\'s queue">' + file.map(function(p, i){ return item(p, i + 1); }).join('') + '</ol>';
+    else if (S.filtre === 'tous' && !S.q) h += '<div class="ban ok">' + ico('i-check') + '<div><b>Today\'s queue is done.</b> Everything is logged, nothing is lost.</div></div>';
+    if (traites.length) h += '<div class="pr-grp">Handled today <span class="n">' + traites.length + '</span></div><ul class="pr-liste">' + traites.map(function(p){ return item(p); }).join('') + '</ul>';
+    if (sortis.length) h += '<div class="pr-grp">Out of the queue <span class="n">' + sortis.length + '</span></div><div class="pr-sortis">' + sortis.map(function(p){
+      return '<div class="pr-sorti-l"><div class="grow"><b>' + esc(p.soc) + '</b><span class="t2">Reason: ' + esc(p.motif) + ' · revisit on ' + esc(fCourt.format(p.tache)) + '</span></div>' +
+        '<button class="btn sec sm" type="button" data-remet="' + p.id + '" data-k="r-' + p.id + '">' + ico('i-refresh', 's') + 'Put back</button></div>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = h;
+  rendFocus(k);
+}
+
+/* ================= Record ================= */
+var LIB_T = { mail:'i-mail', appel:'i-phone', web:'i-eye', note:'i-pen', rdv:'i-cal' };
+function rendFiche(){
+  var k = cleFocus(), p = P(S.sel), el = document.getElementById('pr-fiche');
+  if (!p){ el.innerHTML = '<div class="card pr-vide">Pick a prospect from the queue.</div>'; return; }
+  var s = score(p), dc = decompo(p), max = 30;
+  el.innerHTML =
+    '<button class="btn ghost sm pr-retour" type="button" data-k="retour" id="pr-retour">' + ico('i-back', 's') + 'Back to the queue</button>' +
+    '<section class="card" aria-labelledby="pr-fiche-t">' +
+      '<div class="pr-tete"><span class="av" aria-hidden="true">' + esc(initiales(p)) + '</span>' +
+        '<div class="pr-tete-t"><h2 id="pr-fiche-t" tabindex="-1">' + esc(p.soc) + '</h2><p>' + esc(p.civ) + ' <b>' + esc(p.prenom + ' ' + p.nom) + '</b> · ' + esc(p.poste) + '</p></div>' +
+        '<div class="pr-tete-act">' + (p.etat === 'sorti' ? '<span class="pill bad">Out of the queue</span>' : '<span class="pr-score ' + niveau(s) + '" style="--v:' + s + ';width:48px;height:48px"><span class="v" style="font-size:16px">' + s + '</span><span class="sr">, score ' + s + ' out of 100</span></span>') + '</div>' +
+      '</div>' +
+      '<div class="pr-meta"><span class="pill">' + ico('i-building', 's') + esc(p.secteur) + '</span><span class="pill">' + ico('i-users', 's') + '<b>' + p.taille + '</b> staff</span>' +
+        '<span class="pill">' + ico('i-pin', 's') + esc(p.ville) + '</span><span class="pill">' + ico('i-phone', 's') + esc(p.tel) + '</span><span class="pill">' + ico('i-mail', 's') + esc(p.mail) + '</span></div>' +
+      '<div class="ban info pr-pourquoi">' + ico('i-spark') + '<div><b>Why now?</b>' + esc(p.pourquoi) + '</div></div>' +
+      '<div class="pr-sig-l">' + p.sig.map(function(k){ return '<span class="pill ' + SIG[k].ton + '">' + esc(SIG[k].lib) + '</span>'; }).join('') +
+        '<button class="btn ghost sm pr-detail-btn" type="button" data-k="decompo" id="pr-decompo-b" aria-expanded="' + S.decompo + '" aria-controls="pr-decompo">' + ico('i-percent', 's') + 'Why ' + s + '? ' + ico(S.decompo ? 'i-chev' : 'i-chevr', 's') + '</button></div>' +
+      (S.decompo ? '<div class="pr-decompo" id="pr-decompo">' + dc.map(function(x){
+          return '<div class="lgn' + (x.fit ? ' fit' : '') + '"><span>' + esc(x.lib) + '</span><span class="barre"><i style="width:' + Math.round(x.pts / max * 100) + '%"></i></span><span class="pts">+' + x.pts + '</span></div>';
+        }).join('') + '<div class="lgn tot"><span>Priority score</span><span></span><span class="pts">' + s + '</span></div>' +
+        '<p>Buying signals weigh more than the company profile. Above 60, a prospect is "hot". The score is capped at 99.</p></div>' : '') +
+    '</section>' +
+    zoneAppel(p) +
+    zoneIA(p) +
+    '<div class="pr-bas">' +
+      '<section class="card"><div class="card-h"><h3 class="h3">History</h3><span class="pill">' + p.hist.length + '</span></div>' +
+        (p.hist.length ? '<ol class="tl">' + p.hist.slice().reverse().map(function(h){
+          return '<li class="' + (h.neuf ? 'neuf ' : '') + (h.t === 'rdv' ? 'hot' : '') + '"><b>' + ico(LIB_T[h.t], 's') + ' ' + esc(h.x) + '</b><span>' + esc(h.quand) + (h.s ? ' · ' + esc(h.s) : '') + '</span></li>';
+        }).join('') + '</ol>' : '<p class="t2 small" style="margin:0">No contact yet: this is a first call.</p>') + '</section>' +
+      '<section class="card pr-notes"><div class="card-h"><h3 class="h3"><label for="pr-note">Notes</label></h3></div>' +
+        '<textarea class="inp" id="pr-note" data-k="note" placeholder="What you learned on the call…">' + esc(p.notes) + '</textarea>' +
+        '<p class="pr-enreg" id="pr-enreg" aria-live="polite">' + (p.notes ? 'Saved to the record.' : 'Saved to the record whenever you pause typing.') + '</p></section>' +
+    '</div>';
+  p.hist.forEach(function(h){ h.neuf = false; });
+  rendFocus(k);
+  if (p.brouillon && p.brouillon.texte != null) majRedac(p);
+}
+
+/* ---------- Call area ---------- */
+var ISSUES = [
+  { id:'repondeur', lib:'Voicemail', aide:'Call back tomorrow', ico:'i-phone' },
+  { id:'rappeler', lib:'Call back', aide:'Pick the date', ico:'i-cal' },
+  { id:'rdv', lib:'Meeting booked', aide:'Goes to the calendar', ico:'i-check' },
+  { id:'pasint', lib:'Not interested', aide:'Reason kept', ico:'i-x' }
+];
+var LIB_ISSUE = { repondeur:'Voicemail', rappeler:'Call back', rdv:'Meeting booked', pasint:'Not interested' };
+var MOTIFS = ['Already has a supplier', 'No budget this year', 'Wrong contact', 'No need'];
+function zoneAppel(p){
+  var a = S.appel && S.appel.id === p.id ? S.appel : null, h = '';
+  if (p.etat === 'sorti'){
+    h = '<div class="pr-res"><div class="grow"><b>Out of the queue: ' + esc(p.motif) + '</b><span class="t2 small">The reason stays on the record. The desk will suggest this prospect again on ' + esc(fJour.format(p.tache)) + '.</span></div>' +
+      '<button class="btn sec" type="button" data-remet="' + p.id + '" data-k="remet-f">' + ico('i-refresh', 's') + 'Put back in the queue</button></div>';
+  } else if (a && !a.fini){
+    h = '<div class="pr-appel-h"><div class="pr-onde" aria-hidden="true"></div><h3 class="h3">On the line with ' + esc(p.prenom) + '</h3>' +
+      '<div class="pr-chrono"><b id="pr-chrono" class="num" aria-label="Call duration">' + chrono(a.sec) + '</b></div></div>' +
+      '<p class="t2 small" style="margin:6px 0 0">One click logs the call and its next step. Nothing else to type.</p>' + boutonsIssues();
+  } else if (a && a.fini){
+    var c = a.choix;
+    if (!c) return '<section class="card pr-appel" id="pr-appel" aria-label="Call"><div class="pr-appel-h"><h3 class="h3">How did the call go?</h3><span class="pill">' + duree(a.sec) + '</span></div>' + boutonsIssues() + '</section>';
+    h = '<div class="pr-appel-h"><h3 class="h3">' + esc(c === 'rappeler' ? 'When should you call ' + p.prenom + ' back?' : c === 'rdv' ? 'Meeting with ' + p.prenom : 'Why is it not the right time?') + '</h3><span class="pill">' + duree(a.sec) + '</span></div><div class="pr-suite">';
+    if (c === 'rappeler') h += '<div class="lignes"><div class="fld"><label for="pr-date">Suggested date (editable)</label><input class="inp" type="date" id="pr-date" data-k="date" min="' + iso(AUJ) + '" value="' + iso(ouvres(3)) + '"></div></div>';
+    if (c === 'rdv') h += '<div class="lignes"><div class="fld"><label for="pr-date">Date</label><input class="inp" type="date" id="pr-date" data-k="date" min="' + iso(AUJ) + '" value="' + iso(ouvres(5)) + '"></div>' +
+      '<div class="fld"><label for="pr-heure">Time</label><input class="inp" type="time" id="pr-heure" data-k="heure" value="10:00" step="900"></div></div>';
+    if (c === 'pasint') h += '<div class="fld"><span class="lbl" id="pr-motif-l">Reason (kept on the record)</span><div class="seg" role="group" aria-labelledby="pr-motif-l">' + MOTIFS.map(function(m, i){
+      return '<button type="button" data-motif="' + i + '" data-k="m-' + i + '" aria-pressed="' + (a.motif === m) + '" class="' + (a.motif === m ? 'on' : '') + '">' + esc(m) + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="lignes"><button class="btn ' + (c === 'rdv' ? 'brand' : 'primary') + '" type="button" data-k="valide" id="pr-valide"' + (c === 'pasint' && !a.motif ? ' disabled' : '') + '>' + ico('i-check', 's') +
+      (c === 'rappeler' ? 'Create the task' : c === 'rdv' ? 'Book the meeting' : 'Remove from the queue') + '</button>' +
+      '<button class="btn ghost" type="button" data-k="autre" id="pr-autre">Pick another outcome</button></div></div>';
+  } else if (p.issue){
+    var t = { repondeur:['warn', 'Voicemail', 'Call back planned ' + quand(p.tache) + ', prospect moved to the end of the queue.'],
+      rappeler:['info', 'Call back', 'Task created for ' + fJour.format(p.tache) + '.'],
+      rdv:['ok', 'Meeting booked', (p.rdv ? fLong.format(p.rdv) : '') + ' at ' + (p.rdvH || '') + ', in your calendar.'] }[p.issue];
+    h = '<div class="pr-res"><span class="pill ' + t[0] + '">' + esc(t[1]) + '</span><div class="grow"><b>' + esc(t[2]) + '</b><span class="t2 small">Call logged in the CRM.</span></div>' +
+      '<button class="btn primary" type="button" data-k="suivant" id="pr-suivant">Next prospect ' + ico('i-arrow', 's') + '</button>' +
+      (p.etat === 'file' ? '<button class="btn sec" type="button" data-k="appeler" id="pr-appeler">' + ico('i-phone', 's') + 'Call again</button>' : '') + '</div>';
+  } else {
+    h = '<div class="pr-res"><div class="grow"><b>Ready to call ' + esc(civ(p)) + '</b><span class="t2 small">' + esc(p.tel) + ' · the desk times the call and asks for the outcome in one click.</span></div>' +
+      '<button class="btn primary lg" type="button" data-k="appeler" id="pr-appeler">' + ico('i-phone') + 'Call</button></div>';
+  }
+  return '<section class="card pr-appel" id="pr-appel" aria-label="Call">' + h + '</section>';
+}
+function boutonsIssues(){
+  return '<div class="pr-issues" role="group" aria-label="Call outcome">' + ISSUES.map(function(x){
+    return '<button class="pr-issue ' + x.id + '" type="button" data-issue="' + x.id + '" data-k="i-' + x.id + '">' + ico(x.ico) + '<b>' + x.lib + '</b><span>' + x.aide + '</span></button>';
+  }).join('') + '</div>';
+}
+function chrono(s){ return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+function appeler(p){
+  if (S.appel && !S.appel.fini) return;
+  S.appel = { id:p.id, sec:0, fini:false, choix:null, motif:null };
+  S.appel.timer = setInterval(function(){
+    S.appel.sec++;
+    var c = document.getElementById('pr-chrono'); if (c) c.textContent = chrono(S.appel.sec);
+  }, 1000);
+  C.journal('crm', 'Call started from the desk', 'Dialling ' + p.tel + ' (' + p.soc + '). The timer is running.');
+  rendFiche();
+  var b = document.querySelector('[data-k="i-repondeur"]'); if (b) b.focus();
+}
+function stoppe(){
+  if (S.appel && S.appel.timer){ clearInterval(S.appel.timer); S.appel.timer = null; }
+  // Demo: a call of a few seconds is stretched so it stays believable
+  if (S.appel){ S.appel.fini = true; if (S.appel.sec < 4) S.appel.sec = S.appel.sec + 38 + Math.floor(Math.random() * 90); }
+}
+function choisitIssue(p, id){
+  stoppe();
+  if (id === 'repondeur'){ termine(p, 'repondeur'); return; }
+  S.appel.choix = id; S.appel.motif = null;
+  rendFiche();
+  var cible = id === 'pasint' ? document.querySelector('[data-k="m-0"]') : document.getElementById('pr-date');
+  if (cible) cible.focus();
+}
+function termine(p, issue){
+  var a = S.appel, sec = a.sec;
+  S.jour.appels++;
+  if (issue !== 'repondeur') S.jour.joints++;
+  p.hist.push({ t:'appel', quand:'Today, ' + heure(), x:'Call (' + duree(sec) + '): ' + LIB_ISSUE[issue], s:'', neuf:true });
+  C.journal('crm', 'Call logged in the CRM', p.soc + ' · ' + duree(sec) + ' · outcome: ' + LIB_ISSUE[issue] + '. No manual entry.');
+  p.issue = issue;
+  if (issue === 'repondeur'){
+    p.repousse++; p.tache = ouvres(1);
+    ajouteTache('Call ' + p.prenom + ' ' + p.nom + ' back (' + p.soc + ')', p.tache, 'Voicemail this ' + (new Date().getHours() < 12 ? 'morning' : 'afternoon'));
+    C.journal('page', 'Prospect moved to the end of the queue', p.soc + ' now comes after the prospects not yet called today.');
+    C.toast('Voicemail logged, call back ' + quand(p.tache));
+  }
+  if (issue === 'rappeler'){
+    var d = deIso(document.getElementById('pr-date').value || iso(ouvres(3)));
+    if (d < AUJ) d = new Date(AUJ);
+    p.etat = 'traite'; p.tache = d; p.relance = true; S.jour.relances++;
+    ajouteTache('Call ' + p.prenom + ' ' + p.nom + ' back (' + p.soc + ')', d, 'Call back, date picked after the call');
+    C.journal('crm', 'Next step set on the record', 'Status "Call back", due ' + fJour.format(d) + '. The prospect returns to the queue that day.');
+    C.toast('Task created for ' + quand(d));
+  }
+  if (issue === 'rdv'){
+    var dr = deIso(document.getElementById('pr-date').value || iso(ouvres(5)));
+    if (dr < AUJ) dr = new Date(AUJ);
+    p.etat = 'traite'; p.rdv = dr; p.rdvH = document.getElementById('pr-heure').value || '10:00'; S.jour.rdv++;
+    p.hist.push({ t:'rdv', quand:fCourt.format(dr) + ', ' + p.rdvH, x:'On-site meeting', s:p.ville, neuf:true });
+    C.journal('crm', 'Meeting added to the calendar', fLong.format(dr) + ' at ' + p.rdvH + ' at ' + p.soc + '. Invitation ready, sent once you have reviewed it.');
+    C.journal('chat', 'Message in the team channel', '"Meeting booked at ' + p.soc + ' (' + p.taille + ' staff)": Inès Duval and Hugo Petit are in the loop.');
+    ajouteTache('Prepare the meeting at ' + p.soc, Math.round((dr - AUJ) / 864e5) > 1 ? ouvres(1) : new Date(AUJ), 'Meeting on ' + fJour.format(dr));
+    C.toast('Meeting booked at ' + p.soc);
+  }
+  if (issue === 'pasint'){
+    p.etat = 'sorti'; p.motif = a.motif; p.tache = decale(182);
+    C.journal('crm', 'Record set to "Not interested"', 'Reason kept: ' + a.motif + '. The prospect leaves the queue without being deleted.');
+    C.journal('tache', 'Revisit in six months', p.soc + ' will be suggested again on ' + fCourt.format(p.tache) + ', with the reason in view.');
+    C.toast(p.soc + ' left the queue');
+  }
+  S.appel = null;
+  if (S.jour.appels === OBJECTIF){ C.journal('page', 'Daily target reached', OBJECTIF + ' calls made.'); C.toast('Daily target reached: ' + OBJECTIF + ' calls'); }
+  rendJour(); rendFiltres(); rendListe(); rendFiche();
+  var b = document.getElementById(issue === 'pasint' ? 'pr-fiche-t' : 'pr-suivant'); if (b) b.focus({ preventScroll:true });
+  if (issue === 'rdv') fete();
+  document.getElementById('pr-appel').scrollIntoView({ block:'nearest', behavior: calme ? 'auto' : 'smooth' });
+}
+function fete(){
+  var zone = document.getElementById('pr-appel'); if (!zone || calme) return;
+  for (var i = 0; i < 16; i++){
+    var f = document.createElement('span'); f.className = 'pr-fete'; f.setAttribute('aria-hidden', 'true');
+    var ang = (i / 16) * Math.PI * 2, r = 90 + Math.random() * 120;
+    f.style.setProperty('--dx', Math.round(Math.cos(ang) * r * 1.6) + 'px');
+    f.style.setProperty('--dy', Math.round(Math.sin(ang) * r * .7) + 'px');
+    f.style.setProperty('--r', Math.round(Math.random() * 360 - 180) + 'deg');
+    f.innerHTML = ico('i-leaf', 'l');
+    zone.appendChild(f);
+    setTimeout(function(e){ return function(){ e.remove(); }; }(f), 1300);
+  }
+}
+function suivant(){
+  var file = ordonne().filter(function(p){ return p.id !== S.sel; });
+  var neuf = file.filter(function(p){ return !p.issue; });
+  var n = neuf[0] || file[0];
+  if (!n){ C.toast('Today\'s queue is done'); return; }
+  selectionne(n.id, true);
+}
+
+/* ================= AI follow-up (pre-written templates combined in JS, no real AI) ================= */
+var ACCROCHES = {
+  tarifs:'If you are comparing office plant services, here is what matters for a team of {taille}.',
+  tarifs1:'Our offer has changed since we last worked together; here it is in three lines.',
+  demenage:'Congratulations on the new offices. The best time to think about plants is before the team moves in: we install while the boxes are still sealed.',
+  ouverture:'You are opening a new space in March: we can deliver and install before opening day, without getting in the way of the finishing works.',
+  recrute:'You are hiring an office manager: we can take one topic off their plate from day one, with plants chosen, installed and cared for.',
+  rappel:'You asked me to get back to you in December, so here is where things stand.',
+  concurrent:'Your current contract ends in January, which makes this a good moment to compare, with no commitment.',
+  ancien:'It has been a year since our plants left your offices. Since then, care visits happen every two weeks and replacements are included.',
+  levee:'Congratulations on your funding round. When the team grows, the offices follow: we can help with the redesign.',
+  nouvelom:'Welcome to your new role. Office plants are often one of the topics people inherit: we can take it off your list.',
+  salon:'Thank you for our conversation at the Workplace & Wellbeing show.',
+  croissance:'Your team has grown a lot this year, and your spaces probably have too.',
+  mail:'I am following up on my last message.'
+};
+var OBJETS = {
+  tarifs:'Plants for your team of {taille}', tarifs1:'What has changed at Atelier Lumen', demenage:'Your new offices, green from day one',
+  ouverture:'Your new space opening in March', recrute:'One less topic for your next office manager', rappel:'As agreed, in December',
+  concurrent:'Before your January renewal', ancien:'One year on', levee:'Offices that keep up with your growth', nouvelom:'One less topic in your new role',
+  salon:'Following our conversation at the show', croissance:'More people, more green', mail:'Following up'
+};
+var CORPS = 'In practice, we choose plants to suit the light in each room, install them, then come back to care for them. There is nothing for you to manage.';
+var APPUIS = {
+  recrute:'Your new office manager will find it already sorted on arrival.',
+  croissance:'We adjust the number of plants as your headcount changes, with no new contract.',
+  tarifs:'Pricing depends on the number of plants, not a flat fee, so I can give you an exact quote.',
+  tarifs1:'Pricing depends on the number of plants, so I can give you an exact quote.',
+  ancien:'Your former plants can go back exactly where they were.',
+  demenage:'We can look at the floor plans and suggest a layout for each floor.',
+  ouverture:'We already work with several coworking spaces in Barcelona.',
+  concurrent:'We take over from the current setup, so there is no empty pot between two suppliers.'
+};
+var APPELS_ACTION = [
+  'Would you have fifteen minutes on Thursday or Friday to look at your spaces together?',
+  'I can visit your offices next week and leave you a quote the same day. Would Tuesday morning work for you?',
+  'Shall I send you three layout proposals, with their prices?'
+];
+function compose(p, variante){
+  var tri = p.sig.slice().sort(function(a, b){ return SIG[b].pts - SIG[a].pts; });
+  var k1 = tri[0], k2 = tri[1];
+  var rep = function(s){ return s.replace('{taille}', p.taille); };
+  var debut = p.issue === 'repondeur' ? 'I tried to reach you by phone today. ' : '';
+  var appui = k2 && APPUIS[k2] ? ' ' + APPUIS[k2] : (APPUIS[k1] ? ' ' + APPUIS[k1] : '');
+  var t = 'Subject: ' + rep(OBJETS[k1]) + '\n\n' +
+    'Dear ' + civ(p) + ',\n\n' +
+    debut + rep(ACCROCHES[k1]) + '\n\n' +
+    CORPS + appui + '\n\n' +
+    APPELS_ACTION[variante % APPELS_ACTION.length] + '\n\n' +
+    'Kind regards,\n' + MOI.nom + '\n' + MOI.soc;
+  return { texte:t, signaux:tri.slice(0, 2) };
+}
+
+/* Tone guard: English phrases to avoid, and what to put instead */
+var GARDE = [
+  { re:/just\s+checking\s+in/giu, lib:'just checking in', conseil:'Give a reason to reply: a fact, a date or a question.' },
+  { re:/(?:i\s+)?hope\s+(?:this|that|the)\s+(?:e-?mail|message|note)\s+finds\s+you\s+well/giu, lib:'I hope this email finds you well', conseil:'Cut it and open with what matters to them.' },
+  { re:/(?<!\p{L})quick\s+(?:question|call|chat)(?!\p{L})/giu, lib:'quick question', conseil:'State the length instead: "fifteen minutes".' },
+  { re:/(?<!\p{L})touch(?:ing)?\s+base(?!\p{L})/giu, lib:'touch base', conseil:'Say what you want to discuss, and when.' },
+  { re:/(?<!\p{L})sorry\s+to\s+(?:bother|disturb)(?!\p{L})/giu, lib:'sorry to bother you', conseil:'No need to apologise: your message is useful.' },
+  { re:/(?<!\p{L})just(?!\p{L})(?!\s+checking)/giu, lib:'just', conseil:'Remove "just": it weakens the request.' }
+];
+function analyse(t){
+  var marques = [], trouves = {};
+  GARDE.forEach(function(g, gi){
+    g.re.lastIndex = 0; var m;
+    while ((m = g.re.exec(t))){ marques.push([m.index, m.index + m[0].length]); trouves[gi] = (trouves[gi] || 0) + 1; if (!m[0].length) g.re.lastIndex++; }
+  });
+  marques.sort(function(a, b){ return a[0] - b[0]; });
+  return { marques:marques, trouves:trouves };
+}
+function miroirHtml(t, marques){
+  var h = '', pos = 0;
+  marques.forEach(function(m){ if (m[0] < pos) return; h += esc(t.slice(pos, m[0])) + '<mark>' + esc(t.slice(m[0], m[1])) + '</mark>'; pos = m[1]; });
+  return h + esc(t.slice(pos)) + '\n ';
+}
+
+function zoneIA(p){
+  var b = p.brouillon, h = '<section class="card" id="pr-ia" aria-labelledby="pr-ia-t"><div class="card-h"><h3 class="h3" id="pr-ia-t">' + ico('i-spark', 's') + ' Follow-up e-mail</h3>' +
+    (b && b.envoye ? '<span class="pill ok act">' + ico('i-check', 's') + 'Sent at ' + esc(b.envoyeA) + '</span>' : '') + '</div>';
+  var bases = p.sig.slice().sort(function(a, c){ return SIG[c].pts - SIG[a].pts; }).slice(0, 2);
+  if (!b){
+    h += '<div class="pr-ia-base">Built from: ' + bases.map(function(k){ return '<span class="pill ' + SIG[k].ton + '">' + esc(SIG[k].court) + '</span>'; }).join('') +
+      (p.issue === 'repondeur' ? '<span class="pill warn">Voicemail today</span>' : '') + '</div>' +
+      '<button class="btn brand" type="button" data-k="ia" id="pr-ia-go">' + ico('i-spark', 's') + 'Draft the follow-up with AI</button>' +
+      '<p class="pr-aide">A short, professional draft. Nothing goes out until you have reviewed it.</p>';
+  } else if (b.envoye){
+    h += '<div class="ban ok">' + ico('i-check') + '<div><b>E-mail sent at ' + esc(b.envoyeA) + '.</b> Attached to the record; a follow-up task is set in case there is no reply.</div></div>' +
+      '<div class="pr-envoi"><button class="btn sec sm" type="button" data-k="ia-neuf" id="pr-ia-neuf">' + ico('i-refresh', 's') + 'Draft another follow-up</button></div>';
+  } else {
+    var enCours = S.frappe && S.frappe.id === p.id;
+    h += (enCours ? '<div class="pr-ecrit" aria-live="polite">' + ico('i-spark', 's') + 'AI is writing from ' + bases.length + ' signals…</div>' : '') +
+      '<div class="pr-redac"><div class="pr-miroir" aria-hidden="true" id="pr-miroir"></div>' +
+      '<label for="pr-ta" class="sr">E-mail draft</label><textarea id="pr-ta" data-k="ta" spellcheck="false"' + (enCours ? ' readonly' : '') + '></textarea></div>' +
+      '<div class="pr-garde" id="pr-garde" aria-live="polite"></div>' +
+      (enCours ? '' :
+      '<div class="pr-envoi"><label class="pr-case"><input type="checkbox" id="pr-relu" data-k="relu"' + (b.relu ? ' checked' : '') + '> I have reviewed it</label><span class="sp"></span>' +
+        '<button class="btn sec sm" type="button" data-k="ia-autre" id="pr-ia-autre">' + ico('i-refresh', 's') + 'Rephrase</button>' +
+        '<button class="btn primary" type="button" data-k="envoyer" id="pr-envoyer">' + ico('i-send', 's') + '<span>Send</span></button></div>' +
+      '<p class="pr-aide" id="pr-envoi-aide"></p>');
+  }
+  return h + '</section>';
+}
+function majRedac(p){
+  var ta = document.getElementById('pr-ta'); if (!ta) return;
+  var b = p.brouillon;
+  if (ta.value !== b.texte) ta.value = b.texte;
+  ta.style.height = 'auto'; ta.style.height = Math.max(220, ta.scrollHeight + 4) + 'px';
+  var an = analyse(b.texte);
+  document.getElementById('pr-miroir').innerHTML = miroirHtml(b.texte, an.marques);
+  var g = document.getElementById('pr-garde'), cles = Object.keys(an.trouves);
+  if (S.frappe && S.frappe.id === p.id) return;
+  g.innerHTML = cles.length ? cles.map(function(i){
+    var x = GARDE[i];
+    return '<div class="ban warn">' + ico('i-alert', 's') + '<div><b>"' + esc(x.lib) + '"</b>' + (an.trouves[i] > 1 ? ' (' + an.trouves[i] + ' times)' : '') + ' · ' + esc(x.conseil) + '</div></div>';
+  }).join('') : (b.modifie ? '<div class="ban ok">' + ico('i-check', 's') + '<div>Tone checked: no phrases to avoid.</div></div>' : '');
+  // Log: only the phrases that newly appeared
+  cles.forEach(function(i){ if (!b.vues[i]){ b.vues[i] = true; C.journal('garde', 'Tone guard: "' + GARDE[i].lib + '" spotted', GARDE[i].conseil + ' Nothing is blocked: it is a suggestion.'); } });
+  Object.keys(b.vues).forEach(function(i){ if (!an.trouves[i]) delete b.vues[i]; });
+  var env = document.getElementById('pr-envoyer'), aide = document.getElementById('pr-envoi-aide');
+  if (env){
+    var ok = b.modifie || b.relu;
+    env.disabled = !ok;
+    env.querySelector('span').textContent = ok && cles.length ? 'Send anyway' : 'Send';
+    aide.textContent = ok ? (cles.length ? cles.length + ' phrase' + (cles.length > 1 ? 's' : '') + ' to review: your call.' : 'Ready: the e-mail will go from your mailbox to ' + p.mail + '.')
+      : '"Send" unlocks once you edit the text or tick "I have reviewed it".';
+  }
+}
+function prepare(p, variante){
+  if (S.frappe) return;
+  var r = compose(p, variante || 0);
+  p.brouillon = { texte:'', cible:r.texte, variante:variante || 0, modifie:false, relu:false, envoye:false, vues:{} };
+  S.frappe = { id:p.id };
+  C.journal('ia', 'Follow-up draft prepared', 'From the signals "' + r.signaux.map(function(k){ return SIG[k].court; }).join('" and "') + '"' + (p.issue === 'repondeur' ? ' and today\'s voicemail' : '') + '. Pre-written sentences combined in the page: no data leaves it.');
+  rendFiche();
+  var ta = document.getElementById('pr-ta'); if (ta) ta.focus({ preventScroll:true });
+  var b = p.brouillon, i = 0;
+  function fin(){
+    if (S.frappe) clearInterval(S.frappe.t);
+    S.frappe = null; b.texte = b.cible;
+    if (S.sel === p.id){ rendFiche(); var t = document.getElementById('pr-ta'); if (t){ t.focus({ preventScroll:true }); t.setSelectionRange(0, 0); } }
+  }
+  if (calme){ fin(); return; }
+  S.frappe.t = setInterval(function(){
+    i = Math.min(b.cible.length, i + 3 + Math.floor(Math.random() * 3));
+    b.texte = b.cible.slice(0, i);
+    if (S.sel === p.id) majRedac(p);
+    if (i >= b.cible.length) fin();
+  }, 22);
+}
+function envoie(p){
+  var b = p.brouillon; if (!b || !(b.modifie || b.relu)) return;
+  b.envoye = true; b.envoyeA = heure(); S.jour.relances++;
+  var objet = (b.texte.split('\n')[0] || '').replace(/^Subject\s*:\s*/i, '');
+  p.hist.push({ t:'mail', quand:'Today, ' + b.envoyeA, x:'Follow-up sent: "' + objet + '"', s:b.modifie ? 'AI draft, edited by you' : 'AI draft, reviewed by you', neuf:true });
+  C.journal('mail', 'E-mail sent', 'From ' + MOI.nom + ' to ' + p.mail + ' · "' + objet + '" · ' + (b.modifie ? 'edited before sending' : 'reviewed and approved') + '.');
+  C.journal('crm', 'E-mail attached to the record', p.soc + ': opens and replies will flow back into the signals.');
+  ajouteTache('Follow up with ' + p.prenom + ' ' + p.nom + ' if no reply', ouvres(4), 'After the e-mail sent at ' + b.envoyeA);
+  C.toast('E-mail sent to ' + p.prenom + ' ' + p.nom);
+  rendJour(); rendFiche();
+  var n = document.getElementById('pr-ia-neuf'); if (n) n.focus({ preventScroll:true });
+}
+
+/* ================= Selection ================= */
+function selectionne(id, versFiche){
+  if (S.appel && !S.appel.fini && S.appel.id !== id){ C.toast('Log the outcome of the current call first'); return; }
+  if (S.appel && S.appel.fini && S.appel.id !== id){ S.appel = null; } // no outcome chosen: the call is not counted
+  if (S.frappe && S.frappe.id !== id){ var pf = P(S.frappe.id); clearInterval(S.frappe.t); S.frappe = null; if (pf && pf.brouillon){ pf.brouillon.texte = pf.brouillon.cible; } }
+  var change = S.sel !== id;
+  S.sel = id; if (change) S.decompo = false;
+  rendListe(); rendFiche();
+  var poste = document.getElementById('pr-poste');
+  poste.classList.add('voir-fiche');
+  if (getComputedStyle(document.getElementById('pr-retour')).display !== 'none'){
+    // Phone: the record replaces the list
+    poste.scrollIntoView({ block:'start', behavior: calme ? 'auto' : 'smooth' });
+    document.getElementById('pr-fiche-t').focus({ preventScroll:true });
+  } else if (versFiche === true){
+    document.getElementById('pr-fiche-t').focus({ preventScroll:true });
+  }
+}
+
+/* ================= Events (delegation) ================= */
+document.getElementById('pr-filtres').addEventListener('click', function(e){
+  var b = e.target.closest('[data-f]'); if (!b) return;
+  S.filtre = b.dataset.f; rendFiltres(); rendListe();
+});
+var qT;
+document.getElementById('pr-q').addEventListener('input', function(e){
+  S.q = e.target.value.trim(); rendListe();
+  clearTimeout(qT); if (S.q) qT = setTimeout(function(){ C.journal('page', 'Queue searched', '"' + S.q + '": company, contact, city and signals are all searched.'); }, 900);
+});
+document.getElementById('pr-liste').addEventListener('click', function(e){
+  var r = e.target.closest('[data-remet]'); if (r){ remet(r.dataset.remet); return; }
+  var b = e.target.closest('.pr-item'); if (b) selectionne(b.dataset.id, 'liste');
+});
+function remet(id){
+  var p = P(id); if (!p) return;
+  p.etat = 'file'; p.issue = null; p.repousse = 0; p.motif = null; p.tache = null;
+  C.journal('crm', 'Record put back in the queue', p.soc + ' is back in today\'s queue, history intact.');
+  C.toast(p.soc + ' is back in the queue');
+  rendFiltres(); rendListe(); rendFiche();
+}
+var noteT;
+var fiche = document.getElementById('pr-fiche');
+fiche.addEventListener('click', function(e){
+  var p = P(S.sel), t = e.target.closest('button'); if (!t || !p) return;
+  if (t.id === 'pr-retour'){ document.getElementById('pr-poste').classList.remove('voir-fiche'); var it = document.querySelector('[data-k="p-' + p.id + '"]'); if (it){ it.focus({ preventScroll:true }); it.scrollIntoView({ block:'center' }); } return; }
+  if (t.id === 'pr-decompo-b'){ S.decompo = !S.decompo; rendFiche(); if (S.decompo) C.journal('page', 'Score explained', p.soc + ': ' + score(p) + ' points, broken down signal by signal.'); return; }
+  if (t.id === 'pr-appeler'){ appeler(p); return; }
+  if (t.dataset.issue){ choisitIssue(p, t.dataset.issue); return; }
+  if (t.dataset.motif != null){ S.appel.motif = MOTIFS[+t.dataset.motif]; rendFiche(); return; }
+  if (t.id === 'pr-autre'){ S.appel.choix = null; S.appel.fini = true; rendFiche(); var b0 = document.querySelector('[data-k="i-repondeur"]'); if (b0) b0.focus(); return; }
+  if (t.id === 'pr-valide'){ termine(p, S.appel.choix); return; }
+  if (t.id === 'pr-suivant'){ suivant(); return; }
+  if (t.dataset.remet){ remet(t.dataset.remet); return; }
+  if (t.id === 'pr-ia-go'){ prepare(p, 0); return; }
+  if (t.id === 'pr-ia-autre'){ prepare(p, (p.brouillon ? p.brouillon.variante : 0) + 1); return; }
+  if (t.id === 'pr-ia-neuf'){ p.brouillon = null; prepare(p, 1); return; }
+  if (t.id === 'pr-envoyer'){ envoie(p); return; }
+});
+fiche.addEventListener('input', function(e){
+  var p = P(S.sel); if (!p) return;
+  if (e.target.id === 'pr-ta' && p.brouillon && !S.frappe){
+    p.brouillon.texte = e.target.value;
+    if (!p.brouillon.modifie){ p.brouillon.modifie = true; C.journal('page', 'Draft edited by you', 'Sending is unlocked: a human has read it.'); }
+    majRedac(p);
+  }
+  if (e.target.id === 'pr-note'){
+    p.notes = e.target.value;
+    var en = document.getElementById('pr-enreg'); en.textContent = 'Saving…';
+    clearTimeout(noteT);
+    noteT = setTimeout(function(){
+      en.textContent = 'Saved to the record at ' + heure() + '.';
+      C.journal('crm', 'Note saved to the record', p.soc + ': "' + (p.notes.length > 60 ? p.notes.slice(0, 60) + '…' : p.notes) + '"');
+    }, 900);
+  }
+});
+fiche.addEventListener('change', function(e){
+  var p = P(S.sel); if (!p) return;
+  if (e.target.id === 'pr-relu' && p.brouillon){ p.brouillon.relu = e.target.checked; if (e.target.checked) C.journal('page', 'Draft marked as reviewed', 'Human sign-off before sending.'); majRedac(p); }
+});
+
+document.getElementById('pr-raz').innerHTML = ico('i-refresh', 's') + 'Start over';
+document.getElementById('pr-raz').addEventListener('click', function(){
+  if (S.appel && S.appel.timer) clearInterval(S.appel.timer);
+  if (S.frappe) clearInterval(S.frappe.t);
+  init(); document.getElementById('pr-q').value = '';
+  document.getElementById('pr-poste').classList.remove('voir-fiche');
+  rendTout(); C.journal('page', 'Demo reset', 'Queue, tasks and counters are back to this morning.'); C.toast('Demo reset');
+});
+
+function rendTout(){ rendJour(); rendFiltres(); rendListe(); rendFiche(); }
+init(); rendTout();
+})();
+</script></body></html>

@@ -1,0 +1,4 @@
+# Local notes and temporary files
+PROFIL-GITHUB.md
+*.tmp
+__pycache__/

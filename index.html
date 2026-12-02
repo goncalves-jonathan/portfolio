@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Jonathan Goncalves · Demos</title>
+<meta name="description" content="Sales tools built in the field with AI, to try on made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="commun/hub-base.css">
+<link rel="stylesheet" href="commun/vitrine.css">
+<style>
+.ac-heros{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:34px}
+.ac-intro{padding:34px;border-radius:var(--r3);background:var(--surf);border:1.5px solid var(--line);position:relative;overflow:hidden}
+.ac-intro::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--brand-soft);opacity:.7}
+.ac-intro > *{position:relative;z-index:1}
+.ac-intro .h1{font-size:clamp(32px,4.4vw,50px);margin:14px 0 14px;max-width:15ch}
+.ac-intro .lead{max-width:52ch}
+.ac-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.ac-tete{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ac-tete .seg{margin-left:auto}
+.ac-dispo{display:inline-flex;align-items:center;gap:7px}
+.ac-dispo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);animation:pouls 2s infinite}
+.ac-bref{padding:26px;border-radius:var(--r3);background:var(--rail-on);color:var(--on-rail-on);display:flex;flex-direction:column;gap:16px}
+.ac-bref .eyebrow{color:color-mix(in srgb,var(--on-rail-on) 60%,transparent)}
+.ac-bref ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ac-bref li{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs3);line-height:1.45}
+.ac-bref li .i{color:var(--cta);margin-top:2px}
+.ac-bref .pied{margin-top:auto;font-size:var(--fs2);color:color-mix(in srgb,var(--on-rail-on) 70%,transparent)}
+.ac-demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ac-demo{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--t1);transition:transform .2s,border-color .2s,box-shadow .2s}
+.ac-demo:hover{transform:translateY(-3px);border-color:var(--line-s);box-shadow:var(--shadow)}
+.ac-demo.vedette{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.ac-demo .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ac-demo .ic .i{width:22px;height:22px}
+.ac-demo .ic.v{background:var(--brand-soft);color:var(--brand-t)}
+.ac-demo .ic.o{background:var(--cta-soft);color:var(--cta-t)}
+.ac-demo .ic.j{background:var(--snack-bg);color:var(--snack-t)}
+.ac-demo .ic.b{background:var(--info-bg);color:var(--info-t)}
+.ac-demo .ic.f{background:var(--fruit-bg);color:var(--fruit-t)}
+.ac-demo .l1{display:flex;align-items:center;gap:12px}
+.ac-demo p{margin:0;color:var(--t2);font-size:var(--fs3)}
+.ac-demo .pb{font-size:var(--fs2)}
+.ac-demo .pb b{color:var(--t1)}
+.ac-demo .aller{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--brand-t)}
+.ac-demo:hover .aller .i{transform:translateX(3px)}
+.ac-demo .aller .i{transition:transform .2s}
+/* animated mini quote on the featured card */
+.ac-mini{background:var(--surf-2);border-radius:var(--r2);padding:16px;font-size:var(--fs2);position:relative;overflow:hidden}
+.ac-mini .tk-r{padding:6px 0;border-bottom:1px dashed var(--line-s)}
+.ac-mini .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px}
+.ac-mini .tot b{font:800 24px var(--serif);letter-spacing:-.02em}
+.ac-mini .sig{margin-top:10px;height:50px;border:1.5px dashed var(--line-s);border-radius:12px;display:grid;place-items:center;background:var(--surf)}
+.ac-mini svg.trait path{stroke:var(--t1);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:signe 3.6s ease-in-out infinite}
+@keyframes signe{0%{stroke-dashoffset:420}55%,100%{stroke-dashoffset:0}}
+.ac-mini .ok{position:absolute;right:12px;top:12px;animation:apparait 3.6s infinite}
+@keyframes apparait{0%,55%{opacity:0;transform:translateY(-6px)}65%,95%{opacity:1;transform:none}100%{opacity:0}}
+.ac-savoir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ac-savoir .card b{display:flex;align-items:center;gap:8px;font:800 var(--fs4) var(--serif);letter-spacing:-.02em;margin-bottom:6px}
+.ac-savoir .card b .i{color:var(--brand-t)}
+.ac-savoir .card{display:flex;flex-direction:column}
+.ac-savoir .card p{margin:0;color:var(--t2);font-size:var(--fs2)}
+.ac-vu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:12px}
+.ac-vu > span{font-size:var(--fs1);color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.ac-vu .chip{min-height:30px;padding:4px 11px;font-size:12.5px;text-decoration:none}
+.ac-vu .chip:hover{border-color:var(--brand);color:var(--brand-t)}
+.ac-methode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:e}
+.ac-methode .card{position:relative}
+.ac-methode .card::before{counter-increment:e;content:counter(e);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cta);color:var(--on-cta);font-weight:800;margin-bottom:12px}
+.ac-methode b{display:block;margin-bottom:4px}
+.ac-methode p{margin:0;color:var(--t2);font-size:var(--fs2)}
+.ac-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:30px;border-radius:var(--r3);background:var(--brand);color:var(--on-brand)}
+.ac-contact .h2{max-width:22ch}
+.ac-contact .btn.sec{border-color:transparent}
+.ac-contact .btn.fantome{color:var(--on-brand);border-color:color-mix(in srgb,var(--on-brand) 45%,transparent)}
+.ac-pied{text-align:center;color:var(--t3);font-size:var(--fs2);margin:30px 0 6px}
+.a-completer{background:var(--warn-bg);color:var(--warn-t);border-radius:6px;padding:0 6px;font-weight:700;font-size:var(--fs2)}
+@container app (max-width:980px){
+  .ac-heros{grid-template-columns:1fr}
+  .ac-savoir{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ac-methode{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container app (max-width:760px){
+  .ac-intro{padding:22px}
+  .ac-demos,.ac-savoir,.ac-methode{grid-template-columns:1fr}
+  .ac-demo.vedette{grid-template-columns:1fr}
+  .ac-tete .seg{margin-left:0}
+  .ac-contact{padding:22px}
+}
+</style>
+</head>
+<body data-page="accueil" data-racine="">
+<main class="content">
+
+  <section class="ac-heros">
+    <div class="ac-intro">
+      <div class="ac-tete">
+        <span class="pill brand ac-dispo">Sales · Barcelona · Open to AI roles and freelance work</span>
+      </div>
+      <h1 class="h1">I sell, and I build <em>the tools</em> that help sell.</h1>
+      <p class="lead">I start from what a sales team actually goes through, I build with AI, and these tools run in production. Here are five demos you can try on made-up data: click anywhere, nothing breaks.</p>
+      <div class="ac-actions">
+        <a class="btn primary lg" href="index.html?tour=0">Take the 2-minute tour<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn sec lg" href="#competences">See my skills</a>
+      </div>
+    </div>
+    <aside class="ac-bref">
+      <span class="eyebrow">In short</span>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Tools a sales team uses every day: quotes signed online, a trade-show app, a prospecting desk, a sales dashboard.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>AI where it really helps: follow-up drafts and an internal assistant, always reviewed by a human.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span>CRM, invoicing and team chat connected, with no double entry.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Shipped with tests and a rollback ready.</span></li>
+      </ul>
+      <p class="pied">Built with Claude Code, without being a developer by trade.</p>
+    </aside>
+  </section>
+
+  <div class="sec-h" id="demos"><h2 class="h2">The demos</h2><span>Each one mirrors a tool I really use. The company, “Atelier Lumen”, and its customers are made up.</span></div>
+  <div class="ac-demos">
+    <a class="card ac-demo vedette rev" href="demos/devis/index.html">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="l1"><span class="ic v"><svg class="i" aria-hidden="true"><use href="#i-devis"/></svg></span><div><span class="pill ok">Start here</span><h3 class="h3" style="margin-top:4px">Quote signed online</h3></div></div>
+        <p class="pb"><b>The problem:</b> the quote goes out as a PDF, the customer fixes it over the phone, the signature drags on and the CRM is never up to date.</p>
+        <p>The customer adjusts the quote, signs with a finger, and the CRM, team chat and tasks follow on their own.</p>
+        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+      <div class="ac-mini" aria-hidden="true">
+        <span class="pill ok ok">CRM updated</span>
+        <div class="tk-r"><span>15 plants · care every 2 weeks</span><span class="v">€250</span></div>
+        <div class="tk-r g"><span>12-month commitment</span><span class="v">−€25</span></div>
+        <div class="tot"><span class="t2">Per month, excl. VAT</span><b>€225</b></div>
+        <div class="sig"><svg class="trait" width="180" height="40" viewBox="0 0 180 44"><path d="M8 30 C 20 6, 30 6, 32 26 S 46 40, 56 18 S 70 4, 76 24 S 92 38, 104 20 C 112 10, 120 12, 122 24 S 140 34, 172 14"/></svg></div>
+      </div>
+    </a>
+    <a class="card ac-demo rev" href="demos/prospection/index.html">
+      <div class="l1"><span class="ic o"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span><h3 class="h3">Prospecting desk</h3></div>
+      <p class="pb"><b>The problem:</b> salespeople spend more time finding who to call than calling.</p>
+      <p>Today's call queue, ranked by buying signals, with follow-ups drafted by AI and reviewed before sending.</p>
+      <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="card ac-demo rev" href="demos/salon/index.html">
+      <div class="l1"><span class="ic j"><svg class="i" aria-hidden="true"><use href="#i-tent"/></svg></span><h3 class="h3">Trade-show app</h3></div>
+      <p class="pb"><b>The problem:</b> at a trade show the network drops, business cards get lost and contacts reach the CRM a week later.</p>
+      <p>Offline capture, nothing lost, and nothing enters the CRM without a human review.</p>
+      <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="card ac-demo rev" href="demos/ventes/index.html">
+      <div class="l1"><span class="ic b"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><h3 class="h3">Sales dashboard</h3></div>
+      <p class="pb"><b>The problem:</b> every month, recurring revenue is recounted by hand in a spreadsheet.</p>
+      <p>One screen that reconciles CRM and invoicing, explains every gap and reads in ten seconds.</p>
+      <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="card ac-demo rev" href="demos/catalogue/index.html">
+      <div class="l1"><span class="ic f"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg></span><h3 class="h3">Living catalogue</h3></div>
+      <p class="pb"><b>The problem:</b> a PDF catalogue nobody reads to the end.</p>
+      <p>An animated catalogue, a mascot that guides visitors, and the salesperson alerted at the right moment.</p>
+      <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+  </div>
+
+  <div class="sec-h" id="competences"><h2 class="h2">What I can do</h2><span>Each skill links to the demo that proves it.</span></div>
+  <div class="ac-savoir">
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>AI that serves the business</b><p>Drafts, summaries, an internal assistant: wired to real data, with guardrails and human review.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/prospection/index.html">Prospecting</a><a class="chip" href="demos/devis/index.html">Quote</a></div></div>
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Tools that talk to each other</b><p>CRM, invoicing, team chat, e-mail: every piece of data entered once.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/devis/index.html">Quote</a><a class="chip" href="demos/ventes/index.html">Sales dashboard</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Screens built for the team</b><p>Fast pages on desktop and phone, designed with the people who use them.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/catalogue/index.html">Catalogue</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>A salesperson's eye</b><p>I know what a quote, a follow-up or a trade show should bring in, because I do them myself.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/prospection/index.html">Prospecting</a><a class="chip" href="demos/catalogue/index.html">Catalogue</a></div></div>
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Reliability</b><p>No duplicate sends, no lost data, no silent failure: every fix is proven by a test.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/salon/index.html">Trade show</a><a class="chip" href="demos/devis/index.html">Quote</a></div></div>
+    <div class="card rev"><b><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Protected data</b><p>Customer data stays where it belongs: limited access, secrets never in the code.</p><div class="ac-vu"><span>Seen in</span><a class="chip" href="demos/ventes/index.html">Sales dashboard</a><a class="chip" href="demos/salon/index.html">Trade show</a></div></div>
+  </div>
+
+  <div class="sec-h" id="methode"><h2 class="h2">How I work</h2><span>No “AI magic”: the same method for every tool.</span></div>
+  <div class="ac-methode">
+    <div class="card rev"><b>Observe</b><p>Find where the team loses time or deals, on real cases.</p></div>
+    <div class="card rev"><b>Build fast</b><p>A first usable version within days, with AI as a co-pilot.</p></div>
+    <div class="card rev"><b>Test for real</b><p>Every screen tried the way a real user would, on desktop and phone.</p></div>
+    <div class="card rev"><b>Ship safely</b><p>A backup before every release, and a rollback in under 10 minutes.</p></div>
+  </div>
+
+  <div class="sec-h"></div>
+  <section class="ac-contact rev" id="contact">
+    <h2 class="h2">An AI role, or a tool your team is missing? Let's talk.</h2>
+    <div class="ac-actions" style="margin-top:0">
+      <a class="btn sec" href="#"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span class="a-completer">[E-MAIL TO ADD]</span></a>
+      <a class="btn fantome" href="#"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn <span class="a-completer">[LINK TO ADD]</span></a>
+    </div>
+  </section>
+  <p class="ac-pied">Every demo runs on made-up data. Nothing is collected.</p>
+</main>
+<script src="commun/cadre.js"></script>
+</body>
+</html>

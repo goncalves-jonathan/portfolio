@@ -1,0 +1,159 @@
+{
+  "devis": {
+    "titre": "From PDF ping-pong to a quote that signs itself",
+    "douleurs": [
+      "Customers changed quantities over the phone, and every change meant a new PDF.",
+      "Signing meant printing, scanning, or a clunky portal.",
+      "The CRM was updated by hand, late or not at all.",
+      "Nobody knew when the customer actually opened the quote."
+    ],
+    "pourquoi": "I was the one sending these quotes. Each back-and-forth cost me a day, sometimes the deal. I wanted customers to be able to say yes the moment they were ready.",
+    "avant": [
+      ["A new PDF for every change", "The customer adjusts the quote, the price updates live"],
+      ["Print, sign, scan, send back", "Signed with a finger, on any device"],
+      ["CRM updated by hand, days later", "The deal moves to Won the second it is signed"],
+      ["No idea whether the quote was read", "The salesperson is alerted when it is opened"],
+      ["Risk of entering a deal twice", "One signature = one deal, even on a double click"]
+    ],
+    "comment": [
+      ["Mapped the real flow", "What customers ask to change, and where deals stall."],
+      ["Built it in layers", "The quote page first, then the signature, then the CRM link."],
+      ["Tested it as a customer", "Every path, on phone and desktop, before anyone saw it."],
+      ["Added safeguards", "Stable send keys, a queue that can be replayed, nothing deleted silently."]
+    ],
+    "dessous": "Static pages served from a CDN, small serverless functions for the CRM and the team chat, and a key-value store for quotes. AI helped write and review the code; every rule is checked by a test.",
+    "pile": ["Static pages", "Serverless functions", "Key-value storage", "CRM API", "Team chat webhook", "Claude Code"],
+    "gains": [
+      ["i-clock", "No more back-and-forth", "Changes are made by the customer, not by re-sending PDFs."],
+      ["i-check", "CRM always up to date", "The deal status changes the moment the quote is signed."],
+      ["i-eye", "The right moment to call", "The salesperson knows when the quote is being read."],
+      ["i-lock", "Zero duplicates", "A double click or a retry never creates a second deal."]
+    ],
+    "competences": ["Customer journey design", "CRM integration", "Reliable automation", "Sales process"]
+  },
+  "prospection": {
+    "titre": "One screen that tells me who to call, why now, and what to say",
+    "douleurs": [
+      "Mornings lost building the call list across several tools.",
+      "Buying signals (site visits, hiring, office moves) scattered and spotted too late.",
+      "Follow-up e-mails written from scratch, all sounding the same.",
+      "Call outcomes not logged, so the next step was forgotten."
+    ],
+    "pourquoi": "I prospect myself. I wanted to open one screen in the morning and know who to call, why now, and what to say next, without spending an hour getting there.",
+    "avant": [
+      ["A call list built by hand from several tools", "One queue, ranked every morning"],
+      ["Signals noticed by chance", "Signals on each prospect, with the score explained"],
+      ["Generic follow-ups from a blank page", "AI drafts built on the prospect's context, reviewed before sending"],
+      ["Outcomes kept in someone's head", "One-click debrief, and a task with a date"]
+    ],
+    "comment": [
+      ["Listed what really works", "The signals that actually led to meetings, and the ones that didn't."],
+      ["Kept the score explainable", "Anyone can see why a prospect is at the top of the list."],
+      ["Used AI only where it helps", "Drafts with a tone check, never sent without a human."],
+      ["Used it every day", "And removed everything that slowed me down."]
+    ],
+    "dessous": "A private page behind single sign-on, a serverless API for calls, tasks and queues, and an AI relay that can switch between models. No message leaves without a person clicking send.",
+    "pile": ["Serverless API", "Single sign-on", "LLM relay (Claude and open models)", "Prompt design", "Tone guardrails", "CRM API"],
+    "gains": [
+      ["i-target", "Less searching, more calling", "The day starts with a ready-made list."],
+      ["i-spark", "Better first drafts", "Follow-ups start from real context, not a blank page."],
+      ["i-eye", "Signals seen in time", "A prospect looking at pricing shows up today, not next month."],
+      ["i-history", "Nothing forgotten", "Every call ends with a next step and a date."]
+    ],
+    "competences": ["AI with guardrails", "Prompt design", "Prioritisation logic", "Sales workflow"]
+  },
+  "salon": {
+    "titre": "Trade-show leads that never get lost",
+    "douleurs": [
+      "The venue Wi-Fi drops right when the stand is busiest.",
+      "Business cards and paper notes get lost or become unreadable.",
+      "Contacts reach the CRM a week later, once the lead has gone cold.",
+      "Bulk imports created duplicates and wrong owners."
+    ],
+    "pourquoi": "At trade shows I watched good leads disappear between the stand and the CRM. I wanted capture to be instant, even offline, and the CRM to stay clean.",
+    "avant": [
+      ["Paper notes and photos of cards", "Capture in seconds, with a card scan"],
+      ["No network, no capture", "Works offline, catches up when the network is back"],
+      ["Bulk import a week later", "Reviewed and sent the same evening"],
+      ["Duplicates and lost context", "Duplicate check, author, date and show frozen at capture"],
+      ["Failed rows silently dropped", "Failures stay visible, with the reason and a fix button"]
+    ],
+    "comment": [
+      ["Started from a real show", "What goes wrong, minute by minute, at the stand."],
+      ["Built offline-first", "Everything is saved on the phone before anything else."],
+      ["Kept a human in the loop", "Sending to the CRM is a reviewed step, on purpose."],
+      ["Tested with the network cut", "On real phones, in the conditions of a show."]
+    ],
+    "dessous": "An installable web app with offline storage, a small serverless API with a SQL database, and stable keys so a retry never duplicates a contact.",
+    "pile": ["Installable web app (PWA)", "Offline storage", "Service worker", "Serverless API", "SQL database", "CRM API"],
+    "gains": [
+      ["i-check", "No lost leads", "Every contact is kept, even without network."],
+      ["i-clock", "Same-day follow-up", "Leads reach the CRM while they are still warm."],
+      ["i-lock", "A clean CRM", "No duplicates, no wrong owner, nothing sent without review."],
+      ["i-alert", "No silent failures", "A problem is always shown, with what to do about it."]
+    ],
+    "competences": ["Offline-first apps", "Data quality", "Reliability", "Field-tested UX"]
+  },
+  "ventes": {
+    "titre": "Sales figures everyone finally trusts",
+    "douleurs": [
+      "Monthly recurring revenue rebuilt by hand in a spreadsheet.",
+      "The CRM and the invoicing tool never gave the same total.",
+      "Nobody could explain the gap, so nobody trusted the number.",
+      "Multi-site customers and parent companies counted twice, or not at all."
+    ],
+    "pourquoi": "Our numbers didn't match, and every meeting started with “which figure is right?”. I wanted one screen that shows the truth and explains every gap.",
+    "avant": [
+      ["A spreadsheet rebuilt every month", "A live dashboard, current every morning"],
+      ["Two totals, no explanation", "The gap broken down line by line, down to zero"],
+      ["Errors found by accident", "Mismatches listed automatically, with the reason"],
+      ["Debates about the number", "One figure the whole team trusts"]
+    ],
+    "comment": [
+      ["Wrote down the rules", "With the team: what counts as a sale, and from when."],
+      ["Matched the two sources", "CRM deals with invoices, including multi-site customers."],
+      ["Explained before showing", "Every gap had to be explainable before any total went on screen."],
+      ["Checked against the old way", "Until the new figures matched the spreadsheet, or proved it wrong."]
+    ],
+    "dessous": "Data pulled from the CRM and the invoicing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so they always agree.",
+    "pile": ["CRM API", "ERP / invoicing data", "Data matching", "Business rules", "Dashboard design", "Hand-made SVG charts"],
+    "gains": [
+      ["i-clock", "No more monthly rebuild", "The number is there every morning."],
+      ["i-check", "Figures you can trust", "CRM and invoicing reconciled, gaps explained."],
+      ["i-alert", "Errors caught early", "A signed deal without an invoice shows up straight away."],
+      ["i-chart", "Better meetings", "The team talks about the business, not about the spreadsheet."]
+    ],
+    "competences": ["Data reconciliation", "Business rules", "Dashboard design", "CRM and ERP"]
+  },
+  "catalogue": {
+    "titre": "A catalogue people actually explore",
+    "douleurs": [
+      "The PDF catalogue was out of date as soon as it was sent.",
+      "Prices depend on the delivery area, and a PDF can't show that.",
+      "Prospects didn't know what to choose, so they asked for a call.",
+      "The sales team never knew who had looked at it."
+    ],
+    "pourquoi": "Prospects asked me the same three questions every time. I wanted a catalogue that answers them, makes people smile, and tells me when someone is ready to talk.",
+    "avant": [
+      ["A static PDF, quickly outdated", "A live catalogue, always current"],
+      ["One price list for everyone", "Prices shown only once the delivery area is known"],
+      ["“What should I pick?”", "A three-question quiz that recommends a selection"],
+      ["No idea who looked at it", "The salesperson is alerted when a visitor is engaged"]
+    ],
+    "comment": [
+      ["Started from real questions", "The ones prospects ask on every first call."],
+      ["Made it worth exploring", "A living scene and a mascot, so people play instead of scrolling past."],
+      ["Tied prices to the area", "So a price on screen is never wrong."],
+      ["Linked it to the quote", "A selection becomes a quote request in one click."]
+    ],
+    "dessous": "A single fast page with hand-made SVG illustrations and CSS animations, no heavy library, and lightweight signals sent to the sales team.",
+    "pile": ["SVG illustration", "CSS animation", "Accessible UI", "Pricing rules", "Lead signals"],
+    "gains": [
+      ["i-eye", "People explore", "An interactive page instead of a PDF that stays closed."],
+      ["i-check", "No wrong price", "Prices always match the delivery area."],
+      ["i-spark", "Fewer basic questions", "The quiz answers “what should I pick?”."],
+      ["i-target", "Warmer calls", "The salesperson knows what the visitor liked."]
+    ],
+    "competences": ["Front-end craft", "UX and animation", "Pricing logic", "Lead signals"]
+  }
+}

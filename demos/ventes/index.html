@@ -1,0 +1,752 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Demo · Sales dashboard</title><meta name="description" content="A sales dashboard that reconciles the CRM with billing, explains every gap to the euro and reads in ten seconds. Fictional data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="../../commun/hub-base.css"><link rel="stylesheet" href="../../commun/vitrine.css">
+<style>
+/* Styles specific to the sales dashboard, all prefixed .ve- ; colours only through tokens. */
+.ve-filtres{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:12px 16px;margin-bottom:14px}
+.ve-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.ve-ini{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-soft-t);font-size:10px;font-weight:700;display:grid;place-items:center;flex:none}
+.chip[aria-pressed="true"] .ve-ini{background:var(--cta);color:var(--on-cta)}
+
+.ve-phrase{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px;background:var(--surf);border-left:6px solid var(--brand)}
+.ve-phrase .ic{width:44px;height:44px;border-radius:50%;background:var(--brand-soft);color:var(--brand-t);display:grid;place-items:center;flex:none}
+.ve-phrase p{margin:4px 0 0;font:800 var(--fs5)/1.2 var(--serif);letter-spacing:-.02em}
+.ve-phrase p b{color:var(--brand-t);font-weight:800}
+.ve-phrase p b.neg{color:var(--bad-t)}
+.ve-phrase .ve-sous{font:500 var(--fs2)/1.45 var(--sans);color:var(--t2);letter-spacing:0;margin-top:6px}
+.ve-phrase .ve-sous a{font-weight:700}
+
+.ve-kpi{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ve-kpi .kpi span{display:flex;align-items:center;gap:6px}
+.ve-kpi .kpi span .i{color:var(--brand-t)}
+.ve-kpi .ve-var{align-self:flex-start}
+.ve-haut{transform:rotate(-45deg)}.ve-bas{transform:rotate(45deg)}
+
+.ve-duo{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@container app (max-width:980px){ .ve-duo{grid-template-columns:minmax(0,1fr)} }
+
+/* Chart */
+.ve-graphe{position:relative;margin-top:4px;touch-action:pan-y}
+.ve-graphe svg{display:block;width:100%;overflow:visible}
+.ve-axe text{font:500 11.5px var(--sans);fill:var(--t3)}
+.ve-axe text.cur{fill:var(--cta-t);font-weight:700}
+.ve-grille line{stroke:var(--line);stroke-width:1}
+.ve-grille line.zero{stroke:var(--line-s)}
+.ve-barre{fill:var(--brand);transform-box:fill-box;transform-origin:50% 100%;animation:ve-pousse .75s cubic-bezier(.2,.8,.2,1) both;transition:opacity .2s}
+.ve-barre.cur{fill:var(--cta)}
+.ve-graphe.survol .ve-barre:not(.on){opacity:.45}
+.ve-valeur{font:800 13px var(--serif);fill:var(--cta-t);animation:ve-fondu .5s ease both}
+.ve-hit{fill:var(--t1);fill-opacity:0;cursor:pointer;outline:none}
+.ve-hit:focus-visible{fill-opacity:.06;stroke:var(--cta);stroke-width:2}
+.ve-sans-anim .ve-barre,.ve-sans-anim .ve-valeur{animation:none}
+@keyframes ve-pousse{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ve-fondu{from{opacity:0}}
+.ve-bulle{position:absolute;top:0;left:0;pointer-events:none;background:var(--t1);color:var(--page);border-radius:14px;padding:9px 12px;font-size:var(--fs2);line-height:1.35;box-shadow:var(--shadow);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
+.ve-bulle.on{opacity:1}
+.ve-bulle b{display:block;font:800 17px var(--serif);letter-spacing:-.01em}
+.ve-bulle .t{opacity:.75;font-size:var(--fs1);text-transform:capitalize}
+.ve-legende{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs1);color:var(--t2);margin-top:8px}
+.ve-legende i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--brand);margin-right:6px;vertical-align:-1px}
+.ve-legende i.cur{background:var(--cta)}
+
+/* Ranking */
+.ve-classe{display:flex;flex-direction:column;gap:14px}
+.ve-cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;transition:opacity .25s}
+.ve-cl.terne{opacity:.45}
+.ve-cl .av{grid-row:span 2}
+.ve-cl .l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;min-width:0}
+.ve-cl .l1 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ve-cl .l1 .num{font:800 17px var(--serif);white-space:nowrap}
+.ve-cl .gauge i{background:var(--brand);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.ve-cl.top .gauge i{background:var(--cta)}
+.ve-cl small{grid-column:2;color:var(--t3);font-size:var(--fs1)}
+.ve-total{display:flex;justify-content:space-between;gap:8px;border-top:2px dashed var(--track);padding-top:12px;margin-top:4px;font-size:var(--fs2);color:var(--t2)}
+.ve-total b{color:var(--t1);font-variant-numeric:tabular-nums}
+
+/* Reconciliation */
+.ve-rappro{margin-top:14px}
+.ve-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ve-trio > div{background:var(--surf-2);border-radius:var(--r2);padding:12px 14px;min-width:0}
+.ve-trio span{display:flex;align-items:center;gap:6px;font-size:var(--fs2);color:var(--t2)}
+.ve-trio b{display:block;font:800 24px/1.1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.ve-trio small{display:block;font-size:var(--fs1);color:var(--t3)}
+.ve-trio .ec{background:var(--cta-soft)}
+.ve-trio .ec b{color:var(--cta-t)}
+.ve-trio .ec.nul{background:var(--ok-bg)}.ve-trio .ec.nul b{color:var(--ok-t)}
+@container app (max-width:640px){ .ve-trio{grid-template-columns:1fr} .ve-trio b{font-size:21px} }
+.ve-ecarts{display:flex;flex-direction:column;gap:10px}
+.ve-ecart{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r2);padding:12px 14px;transition:background .3s,border-color .3s}
+.ve-ecarts.anime .ve-ecart{animation:entre .4s ease-out both}
+.ve-ecart .tt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ve-ecart .tt b{font-size:var(--fs3)}
+.ve-ecart p{margin:4px 0 0;font-size:var(--fs2);color:var(--t2)}
+.ve-ecart .dr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ve-ecart .mt{font:800 18px var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ve-ecart.ok{background:var(--ok-bg);border-color:var(--ok-bd)}
+.ve-ecart.ok p,.ve-ecart.ok .mt{color:var(--ok-t)}
+.ve-ecart .btn.vu{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+@container app (max-width:560px){
+  .ve-ecart{grid-template-columns:minmax(0,1fr)}
+  .ve-ecart .dr{flex-direction:row;align-items:center;justify-content:space-between}
+}
+.ve-x{background:var(--surf-2);border-radius:var(--r2);padding:16px}
+.ve-x .h3{font-size:17px}
+.ve-x p.t2{font-size:var(--fs2);margin:4px 0 12px}
+.ve-xl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:var(--fs2);animation:ve-ligne .45s ease-out both}
+.ve-xl:first-of-type{border-top:0}
+.ve-xl .nm{min-width:0}
+.ve-xl .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ve-xl .nm span{color:var(--t3);font-size:var(--fs1)}
+.ve-xl .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ve-xl .r{color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:74px}
+.ve-xl.tete .v{font:800 18px var(--serif)}
+.ve-xl.fin{border-top:2px dashed var(--track);margin-top:4px}
+.ve-xl.fin .r{color:var(--ok-t);font-weight:800}
+.ve-xl .mini{grid-column:1 / -1;height:5px;background:var(--track);border-radius:999px;overflow:hidden}
+.ve-xl .mini i{display:block;height:100%;border-radius:inherit;background:var(--brand)}
+.ve-xl .mini i.plus{background:var(--cta)}
+.ve-xt{display:flex;justify-content:space-between;font-size:var(--fs1);color:var(--t3);text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding-bottom:4px}
+@keyframes ve-ligne{from{opacity:0;transform:translateX(-8px)}}
+
+/* Table */
+.ve-tbl-wrap{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.ve-tbl th button{appearance:none;background:none;border:0;padding:4px 0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.ve-tbl th button:hover{color:var(--t1)}
+.ve-tbl th[aria-sort] button{color:var(--t1)}
+.ve-tbl th .i{width:13px;height:13px;opacity:.35}
+.ve-tbl th[aria-sort] .i{opacity:1}
+.ve-tbl th[aria-sort="ascending"] .i{transform:rotate(180deg)}
+.ve-tbl th.r button{justify-content:flex-end;width:100%}
+.ve-tbl td b{display:block;font-weight:700}
+.ve-tbl td small{display:block;color:var(--t3);font-size:var(--fs1)}
+.ve-tbl tbody tr{animation:ve-fondu .35s ease both}
+.ve-tbl tbody tr:hover td{background:var(--surf-2)}
+.ve-tbl .ve-qui{display:flex;align-items:center;gap:8px;white-space:nowrap}
+@container app (max-width:700px){ .ve-c-com,.ve-c-ponct{display:none} }
+@container app (max-width:480px){ .ve-c-date{display:none} .ve-tbl td,.ve-tbl th{padding-left:6px;padding-right:6px} .ve-tbl .pill{white-space:normal} }
+.ve-pied{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:var(--fs2);color:var(--t2)}
+.ve-vide{padding:22px;text-align:center;color:var(--t3)}
+
+@media (prefers-reduced-motion:reduce){ .ve-barre,.ve-valeur,.ve-xl,.ve-ecart,.ve-tbl tbody tr{animation:none} .ve-cl .gauge i{transition:none} }
+</style></head>
+<body data-page="ventes" data-racine="../../" data-titre="Sales dashboard" data-coulisses="flottant">
+<main class="content">
+  <div class="ecran-tete"><div><span class="eyebrow">Demo</span><h1 class="h1">This month's sales, <em>read in ten seconds</em></h1><p class="lead">One screen that reconciles the CRM with billing, shows what moved and explains every gap to the euro. Try the filters, hover the chart, check the gaps.</p></div></div>
+  <div class="pourquoi"><div class="card"><b>The problem</b><p>At the start of every month, a spreadsheet recounted by hand: the CRM says one number, billing says another, and nobody knows where the difference comes from.</p></div><div class="card"><b>What the tool does</b><p>It reads both sources, recomputes everything from the same data, lists each gap with its cause and breaks the difference down to zero.</p></div><div class="card"><b>What it shows</b><p>Reliable data reconciliation, numbers that always agree with each other, and a plain-English reading instead of a wall of tables.</p></div></div>
+
+  <div class="card flat ve-filtres" role="group" aria-label="Filters">
+    <div class="ve-f"><span class="lbl" id="ve-lp">Period</span><div class="chips" role="group" aria-labelledby="ve-lp" id="ve-periodes"></div></div>
+    <div class="ve-f"><span class="lbl" id="ve-lc">Sales rep</span><div class="chips" role="group" aria-labelledby="ve-lc" id="ve-coms"></div></div>
+  </div>
+
+  <section class="card ve-phrase rev" aria-live="polite"><span class="ic"><svg class="i l" aria-hidden="true"><use href="#i-spark"/></svg></span><div><span class="eyebrow">The month in one sentence</span><p id="ve-phrase"></p><div class="ve-sous" id="ve-sous"></div></div></section>
+
+  <div class="grid g4" id="ve-kpis"></div>
+
+  <div class="ve-duo">
+    <section class="card rev" aria-labelledby="ve-tg">
+      <div class="card-h"><h2 class="h3" id="ve-tg">Recurring revenue, month by month</h2><span class="act pill" id="ve-gper"></span></div>
+      <p class="sr" id="ve-galt"></p>
+      <div class="ve-graphe" id="ve-graphe"><div class="ve-bulle" id="ve-bulle" aria-hidden="true"></div></div>
+      <div class="ve-legende"><span><i></i>Closed month</span><span><i class="cur"></i>Current month</span><span>Hover or tap a bar.</span></div>
+    </section>
+    <section class="card rev" aria-labelledby="ve-tc">
+      <div class="card-h"><h2 class="h3" id="ve-tc">Sales rep leaderboard</h2></div>
+      <p class="small t2" style="margin:-6px 0 14px">Active recurring revenue from their clients, and what they signed over the period.</p>
+      <div class="ve-classe" id="ve-classe"></div>
+    </section>
+  </div>
+
+  <section class="card ve-rappro rev" aria-labelledby="ve-tr" data-tour>
+    <div class="card-h"><h2 class="h3" id="ve-tr">CRM ↔ billing reconciliation</h2><span class="pill" id="ve-rmois"></span><span class="act pill" id="ve-compteur" aria-live="polite"></span></div>
+    <div class="ve-trio" id="ve-trio"></div>
+    <div class="ve-duo" style="margin-top:0">
+      <div><div class="ve-ecarts" id="ve-ecarts"></div></div>
+      <div class="ve-x" id="ve-x"></div>
+    </div>
+  </section>
+
+  <section class="card rev" style="margin-top:14px" aria-labelledby="ve-tt">
+    <div class="card-h"><h2 class="h3" id="ve-tt">Latest deals</h2><span class="act small t2" id="ve-tnb"></span></div>
+    <div class="ve-tbl-wrap"><table class="tbl ve-tbl"><caption class="sr">Deals for the period, sortable by column</caption><thead><tr id="ve-thead"></tr></thead><tbody id="ve-tbody"></tbody></table></div>
+    <div class="ve-pied" id="ve-tpied"></div>
+  </section>
+</main>
+<script type="application/json" id="histoire">
+{
+ "titre": "Sales figures everyone finally trusts",
+ "douleurs": [
+  "Monthly recurring revenue rebuilt by hand in a spreadsheet.",
+  "The CRM and the invoicing tool never gave the same total.",
+  "Nobody could explain the gap, so nobody trusted the number.",
+  "Multi-site customers and parent companies counted twice, or not at all."
+ ],
+ "pourquoi": "Our numbers didn't match, and every meeting started with “which figure is right?”. I wanted one screen that shows the truth and explains every gap.",
+ "avant": [
+  [
+   "A spreadsheet rebuilt every month",
+   "A live dashboard, current every morning"
+  ],
+  [
+   "Two totals, no explanation",
+   "The gap broken down line by line, down to zero"
+  ],
+  [
+   "Errors found by accident",
+   "Mismatches listed automatically, with the reason"
+  ],
+  [
+   "Debates about the number",
+   "One figure the whole team trusts"
+  ]
+ ],
+ "comment": [
+  [
+   "Wrote down the rules",
+   "With the team: what counts as a sale, and from when."
+  ],
+  [
+   "Matched the two sources",
+   "CRM deals with invoices, including multi-site customers."
+  ],
+  [
+   "Explained before showing",
+   "Every gap had to be explainable before any total went on screen."
+  ],
+  [
+   "Checked against the old way",
+   "Until the new figures matched the spreadsheet, or proved it wrong."
+  ]
+ ],
+ "dessous": "Data pulled from the CRM and the invoicing tool, matched by company and site, then computed in one place. Every figure on screen comes from the same data set, so they always agree.",
+ "pile": [
+  "CRM API",
+  "ERP / invoicing data",
+  "Data matching",
+  "Business rules",
+  "Dashboard design",
+  "Hand-made SVG charts"
+ ],
+ "gains": [
+  [
+   "i-clock",
+   "No more monthly rebuild",
+   "The number is there every morning."
+  ],
+  [
+   "i-check",
+   "Figures you can trust",
+   "CRM and invoicing reconciled, gaps explained."
+  ],
+  [
+   "i-alert",
+   "Errors caught early",
+   "A signed deal without an invoice shows up straight away."
+  ],
+  [
+   "i-chart",
+   "Better meetings",
+   "The team talks about the business, not about the spreadsheet."
+  ]
+ ],
+ "competences": [
+  "Data reconciliation",
+  "Business rules",
+  "Dashboard design",
+  "CRM and ERP"
+ ]
+}
+</script>
+<script src="../../commun/cadre.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.Cadre;
+var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= Fictional data, generated from a fixed seed =================
+   Same seed = same deals and same invoices on every load. No figure on the page is hard-coded:
+   everything is computed from these two lists. */
+function graine(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var rnd = graine(20261154);
+function entre(a, b){ return a + Math.floor(rnd() * (b - a + 1)); }
+function choisir(t){ return t[Math.floor(rnd() * t.length)]; }
+
+var BASE = 2025 * 12 + 11;   // month 0 = December 2025
+var M = 11;                  // reference month (current) = November 2026
+var MOIS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MOISC = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function nomMois(m){ return MOIS[((BASE + m) % 12 + 12) % 12]; }
+function courtMois(m){ return MOISC[((BASE + m) % 12 + 12) % 12]; }
+function annee(m){ return Math.floor((BASE + m) / 12); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function laDate(m, j){ return j + ' ' + courtMois(m) + (annee(m) !== annee(M) ? ' ' + annee(m) : ''); }
+
+var COMS = [
+  { id:'marc', nom:'Marc Ferrer', court:'Marc', ini:'MF', poids:.36 },
+  { id:'ines', nom:'Inès Duval',  court:'Inès', ini:'ID', poids:.38 },
+  { id:'hugo', nom:'Hugo Petit',  court:'Hugo', ini:'HP', poids:.26 }
+];
+var PARID = {}; COMS.forEach(function(c){ PARID[c.id] = c; });
+var ETAPES = [ ['First meeting', .2], ['Quote sent', .5], ['Negotiation', .75] ];
+
+// Made-up company names (unique combinations)
+var N1 = ['Verrière','Orpin','Calliope','Sillon','Tilleul','Méridienne','Carmin','Lisière','Ombelle','Halde','Pervenche','Boréal','Sablier','Cormier','Nacelle','Ancolie','Quartz','Ricochet','Passerelle','Ginkgo','Faubourg','Comète','Belvédère','Pistil'];
+var N2 = ['Consulting','Architects','Legal','Studio','Engineering','Health','Property','Logistics','Publishing','& Partners','Notaries','Training','Insurance','Design'];
+var pris = {};
+function nomUnique(){ var n; do { n = choisir(N1) + ' ' + choisir(N2); } while (pris[n]); pris[n] = 1; return n; }
+function tirerCom(){ var r = rnd(), s = 0; for (var i = 0; i < COMS.length; i++){ s += COMS[i].poids; if (r < s) return COMS[i].id; } return COMS[0].id; }
+function montant(){ return Math.round((80 + Math.pow(rnd(), 1.7) * 820) / 10) * 10; }
+
+var affaires = [], seq = 0;
+function nouvelle(o){
+  o.id = 'A-' + (1001 + seq++); o.client = nomUnique(); o.ville = rnd() < .7 ? 'Paris' : 'Barcelona';
+  o.com = tirerCom(); o.mrr = montant(); o.ponct = rnd() < .55 ? Math.round((120 + rnd() * 780) / 10) * 10 : 0;
+  o.res = null; o.jres = null;
+  affaires.push(o); return o;
+}
+var i, m, s, n;
+// Customers already there before the 12-month window
+for (i = 0; i < 12; i++){ s = entre(-9, -1); nouvelle({ statut:'gagnee', sig:s, jsig:entre(1, 28), cree:s - entre(0, 2) }); }
+// Signatures over the 12 months
+for (m = 0; m <= M; m++){ n = m === M ? 3 : entre(2, 4); for (i = 0; i < n; i++){ s = m; nouvelle({ statut:'gagnee', sig:s, jsig:entre(1, 28), cree:s - entre(0, 2) }); } }
+// Open deals
+for (i = 0; i < 8; i++){ var e = choisir(ETAPES); nouvelle({ statut:'encours', cree:entre(7, M), jcree:entre(1, 28), etape:e[0], proba:e[1] }); }
+// Lost deals
+for (i = 0; i < 5; i++){ var c0 = entre(1, 8); nouvelle({ statut:'perdue', cree:c0, clos:c0 + entre(1, 2), jclos:entre(1, 28) }); }
+// Random cancellations
+affaires.forEach(function(a){
+  if (a.statut === 'gagnee' && a.sig <= 7 && rnd() < .13){ a.res = entre(Math.max(a.sig + 3, 1), M - 1); a.jres = entre(2, 27); }
+});
+function libre(filtre){ return affaires.filter(function(a){ return a.statut === 'gagnee' && a.res === null && !a.marque && filtre(a); }); }
+// A customer who left this month (billing correctly stopped)
+var partant = libre(function(a){ return a.sig <= 6; })[2]; partant.res = M; partant.jres = 18; partant.marque = 1;
+// A customer cancelled last month whose billing was not stopped
+var oublieArret = libre(function(a){ return a.sig <= 5; })[4]; oublieArret.res = M - 1; oublieArret.jres = 18; oublieArret.marque = 1;
+// A customer whose new rate was not carried over
+var avenant = libre(function(a){ return a.sig <= 6 && a.mrr >= 250; })[1]; avenant.marque = 1;
+// The last signature of the month, not yet invoiced
+var signesM = affaires.filter(function(a){ return a.statut === 'gagnee' && a.sig === M; }).sort(function(x, y){ return y.jsig - x.jsig; });
+var sansFacture = signesM[0]; sansFacture.marque = 1;
+if (!sansFacture.ponct) sansFacture.ponct = 450;
+
+function actif(a, mm){ return a.statut === 'gagnee' && a.sig <= mm && (a.res === null || a.res > mm); }
+
+// Billing: one subscription invoice per active month, one setup invoice in the month of signature
+var factures = [];
+function facturer(client, mm, mt, nature){ factures.push({ client:client, mois:mm, montant:mt, nature:nature }); }
+for (m = 0; m <= M; m++){
+  affaires.forEach(function(a){
+    if (!actif(a, m)) return;
+    if (m === M && a === sansFacture) return;                     // omission: nothing was sent
+    var mt = (m === M && a === avenant) ? a.mrr - Math.max(40, Math.round(a.mrr * .12 / 10) * 10) : a.mrr; // old rate
+    facturer(a.client, m, mt, 'Subscription');
+    if (a.sig === m && a.ponct) facturer(a.client, m, a.ponct, 'Set-up');
+  });
+}
+facturer(oublieArret.client, M, oublieArret.mrr, 'Subscription');   // cancelled but still invoiced
+facturer('Clair-Obscur Foundation', M, 260, 'Subscription');          // invoice with no deal in the CRM
+factures.forEach(function(f, k){ f.num = 'F-' + annee(f.mois) + '-' + String(k + 1).padStart(4, '0'); });
+
+/* ================= Calculations ================= */
+function deCom(a, com){ return !com || a.com === com; }
+function stats(com, mm){
+  var r = { mrr:0, nouveaux:0, nouveauMrr:0, partis:0, partiMrr:0, pipe:0, pipeBrut:0, pipeNb:0, actifs:0 };
+  affaires.forEach(function(a){
+    if (!deCom(a, com)) return;
+    if (actif(a, mm)){ r.mrr += a.mrr; r.actifs++; }
+    if (a.statut === 'gagnee' && a.sig === mm){ r.nouveaux++; r.nouveauMrr += a.mrr; }
+    if (a.res === mm){ r.partis++; r.partiMrr += a.mrr; }
+    var ouverte = a.cree <= mm && (a.statut === 'encours' || (a.statut === 'gagnee' && a.sig > mm) || (a.statut === 'perdue' && a.clos > mm));
+    if (ouverte){ var p = a.statut === 'encours' ? a.proba : .4; r.pipe += a.mrr * p; r.pipeBrut += a.mrr; r.pipeNb++; }
+  });
+  r.pipe = Math.round(r.pipe);
+  return r;
+}
+function surPeriode(com, p, cle){ var t = 0; for (var mm = M - p + 1; mm <= M; mm++) t += stats(com, mm)[cle]; return t; }
+
+/* Reconciliation of month M: compares what the CRM expects with what billing issued, customer by customer. */
+function rapprocher(com){
+  var fiche = {}, attendu = {}, emis = {}, totAttendu = 0, totEmis = 0, nbFact = 0;
+  affaires.forEach(function(a){ fiche[a.client] = a; });
+  affaires.forEach(function(a){
+    if (!deCom(a, com) || !actif(a, M)) return;
+    var v = a.mrr + (a.sig === M ? a.ponct : 0);
+    attendu[a.client] = (attendu[a.client] || 0) + v; totAttendu += v;
+  });
+  factures.forEach(function(f){
+    if (f.mois !== M) return;
+    var a = fiche[f.client];
+    if (com && (!a || a.com !== com)) return;   // an invoice with no deal cannot be attached to anyone
+    emis[f.client] = (emis[f.client] || 0) + f.montant; totEmis += f.montant; nbFact++;
+  });
+  var clients = {}; Object.keys(attendu).concat(Object.keys(emis)).forEach(function(k){ clients[k] = 1; });
+  var ecarts = [];
+  Object.keys(clients).forEach(function(k){
+    var at = attendu[k] || 0, em = emis[k] || 0, a = fiche[k];
+    if (at === em) return;
+    var type, texte;
+    if (at > 0 && em === 0){
+      type = 'sans';
+      texte = 'Signed on ' + laDate(a.sig, a.jsig) + ' by ' + PARID[a.com].court + ', nothing has been invoiced: ' + C.eur(a.mrr) + '/month' + (a.sig === M && a.ponct ? ' + ' + C.eur(a.ponct) + ' set-up fee' : '') + ' to bill.';
+    } else if (at === 0 && a && a.res !== null && a.res <= M){
+      type = 'resilie';
+      texte = 'Cancelled on ' + laDate(a.res, a.jres) + ', still billed ' + C.eur(em) + ' in ' + nomMois(M) + ': a credit note is due.';
+    } else if (at === 0){
+      type = 'orpheline';
+      texte = C.eur(em) + ' invoiced, but no won deal under this name in the CRM: create the deal or cancel the invoice.';
+    } else {
+      type = 'montant';
+      texte = 'The CRM says ' + C.eur(at) + ', the invoice says ' + C.eur(em) + ': ' + (em < at ? 'the new price never reached billing.' : 'a discount agreed in the CRM is missing from the invoice.');
+    }
+    ecarts.push({ cle:type + ':' + k, type:type, client:k, com:a ? a.com : null, attendu:at, emis:em, diff:em - at, texte:texte });
+  });
+  var ordre = { sans:0, montant:1, resilie:2, orpheline:3 };
+  ecarts.sort(function(x, y){ return ordre[x.type] - ordre[y.type] || x.client.localeCompare(y.client, 'fr'); });
+  return { nbFact:nbFact, attendu:totAttendu, emis:totEmis, ecart:totEmis - totAttendu, ecarts:ecarts };
+}
+var TYPES = {
+  sans:     { lib:'Won, not invoiced',     pill:'bad'  },
+  montant:  { lib:'Amount mismatch',       pill:'warn' },
+  resilie:  { lib:'Cancelled, still billed', pill:'cta' },
+  orpheline:{ lib:'Invoice without a deal', pill:'info' }
+};
+
+/* ================= Screen state ================= */
+var etat = { periode:6, com:'', tri:{ col:'date', sens:-1 }, tout:false, explique:false, verifies:{} };
+
+function signe(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + C.eur(Math.abs(v)); }
+function pluriel(nb, s, p){ return nb + ' ' + (nb === 1 ? s : p); }
+// Keeps keyboard focus when an area is rebuilt
+function garderFocus(fn){
+  var a = document.activeElement, k = a && a.getAttribute ? a.getAttribute('data-k') : null;
+  fn();
+  if (k){ var nn = document.querySelector('[data-k="' + k + '"]'); if (nn && nn !== document.activeElement) nn.focus({ preventScroll:true }); }
+}
+// Counts a number up to its new value
+function compter(el, vers, fmt){
+  var de = el._v == null ? 0 : el._v; el._v = vers;
+  if (calme || de === vers){ el.textContent = fmt(vers); return; }
+  var t0 = performance.now(), d = 650;
+  (function pas(t){ var x = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - x, 3); el.textContent = fmt(Math.round(de + (vers - de) * e)); if (x < 1 && el._v === vers) requestAnimationFrame(pas); })(t0);
+}
+
+/* ================= Filters ================= */
+var zp = document.getElementById('ve-periodes'), zc = document.getElementById('ve-coms');
+zp.innerHTML = [3, 6, 12].map(function(p){ return '<button type="button" class="chip" data-p="' + p + '" aria-pressed="' + (p === etat.periode) + '">' + p + ' months</button>'; }).join('');
+zc.innerHTML = '<button type="button" class="chip" data-c="" aria-pressed="true">All</button>' + COMS.map(function(c){
+  return '<button type="button" class="chip" data-c="' + c.id + '" aria-pressed="false"><span class="ve-ini" aria-hidden="true">' + c.ini + '</span>' + C.esc(c.nom) + '</button>';
+}).join('');
+zp.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-p]'); if (!b) return;
+  etat.periode = +b.dataset.p; maj(true);
+});
+zc.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-c]'); if (!b) return;
+  etat.com = b.dataset.c; maj(true);
+});
+
+/* ================= Sentence of the month ================= */
+function rendrePhrase(){
+  var com = etat.com, st = stats(com, M), av = stats(com, M - 1), d = st.mrr - av.mrr, r = rapprocher(com);
+  var h = cap(nomMois(M)) + (com ? ', for ' + C.esc(PARID[com].court) : '') + ': ' + (d ? '<b class="' + (d < 0 ? 'neg' : '') + '">' + signe(d) + '</b> in recurring revenue' : 'recurring revenue <b>flat</b>');
+  if (!com && d > 0){
+    var meilleur = COMS.map(function(c){ return { c:c, v:stats(c.id, M).nouveauMrr }; }).sort(function(x, y){ return y.v - x.v; })[0];
+    if (meilleur.v > 0) h += ', driven by <b>' + C.esc(meilleur.c.court) + '</b>';
+  } else if (com){
+    h += ', ' + (st.nouveaux ? pluriel(st.nouveaux, 'new client', 'new clients') : 'no new client');
+  }
+  h += '; ' + (st.partis ? pluriel(st.partis, 'client lost', 'clients lost') : 'no client lost') + '.';
+  document.getElementById('ve-phrase').innerHTML = h;
+  var reste = r.ecarts.filter(function(e){ return !etat.verifies[e.cle]; }).length;
+  document.getElementById('ve-sous').innerHTML = pluriel(st.nouveaux, 'deal signed', 'deals signed') + ' for ' + C.eur(st.nouveauMrr) + '/month, ' +
+    (st.partis ? C.eur(st.partiMrr) + '/month lost' : 'nothing lost') + '. ' +
+    (r.ecarts.length ? '<a href="#ve-tr">' + (reste ? pluriel(reste, 'gap', 'gaps') + ' with billing to check' : 'All gaps with billing checked') + '</a>.' : 'CRM and billing agree.');
+}
+
+/* ================= Tiles ================= */
+var zk = document.getElementById('ve-kpis');
+zk.innerHTML = [
+  ['mrr', 'i-chart', 'Monthly Recurring Revenue (MRR)'],
+  ['nouveaux', 'i-plus', 'New clients this month'],
+  ['partis', 'i-minus', 'Clients lost this month'],
+  ['pipe', 'i-target', 'Open deals, weighted']
+].map(function(t){
+  return '<div class="card ve-kpi rev" data-kpi="' + t[0] + '"><div class="kpi"><span>' + C.ico(t[1], 's') + t[2] + '</span><b class="num">–</b><small></small></div><span class="pill ve-var"></span></div>';
+}).join('');
+function variation(el, d, fmt, inverse){
+  var bon = inverse ? d < 0 : d > 0, mauvais = inverse ? d > 0 : d < 0;
+  el.className = 'pill ve-var ' + (bon ? 'ok' : mauvais ? 'bad' : '');
+  el.innerHTML = (d ? C.ico('i-arrow', 's ' + (d > 0 ? 've-haut' : 've-bas')) : '') + (d ? fmt(d) : 'flat') + ' vs ' + courtMois(M - 1);
+}
+function rendreKpis(){
+  var com = etat.com, p = etat.periode, st = stats(com, M), av = stats(com, M - 1), deb = stats(com, M - p);
+  function k(id){ return zk.querySelector('[data-kpi="' + id + '"]'); }
+  var el = k('mrr');
+  compter(el.querySelector('b'), st.mrr, C.eur);
+  el.querySelector('small').textContent = pluriel(st.actifs, 'active client', 'active clients') + ' · ' + signe(st.mrr - deb.mrr) + ' over ' + p + ' months';
+  variation(el.querySelector('.ve-var'), st.mrr - av.mrr, signe);
+  el = k('nouveaux');
+  compter(el.querySelector('b'), st.nouveaux, String);
+  el.querySelector('small').textContent = '+' + C.eur(st.nouveauMrr) + '/month · ' + surPeriode(com, p, 'nouveaux') + ' over ' + p + ' months';
+  variation(el.querySelector('.ve-var'), st.nouveaux - av.nouveaux, function(v){ return (v > 0 ? '+' : '−') + Math.abs(v); });
+  el = k('partis');
+  compter(el.querySelector('b'), st.partis, String);
+  el.querySelector('small').textContent = '−' + C.eur(st.partiMrr) + '/month · ' + surPeriode(com, p, 'partis') + ' over ' + p + ' months';
+  variation(el.querySelector('.ve-var'), st.partis - av.partis, function(v){ return (v > 0 ? '+' : '−') + Math.abs(v); }, true);
+  el = k('pipe');
+  compter(el.querySelector('b'), st.pipe, C.eur);
+  el.querySelector('small').textContent = pluriel(st.pipeNb, 'deal', 'deals') + ' · ' + C.eur(st.pipeBrut) + '/month if all sign';
+  variation(el.querySelector('.ve-var'), st.pipe - av.pipe, signe);
+}
+
+/* ================= Chart (hand-made SVG) ================= */
+var zg = document.getElementById('ve-graphe'), bulle = document.getElementById('ve-bulle'), serie = [];
+function pasJoli(x){ var p = Math.pow(10, Math.floor(Math.log10(x))), r = x / p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p; }
+function kEur(v){ return v >= 1000 ? (v / 1000).toLocaleString('en-GB', { maximumFractionDigits:1 }) + 'k €' : v + ' €'; }
+function rendreGraphe(anime){
+  var com = etat.com, p = etat.periode;
+  serie = [];
+  for (var mm = M - p + 1; mm <= M; mm++){ var st = stats(com, mm); serie.push({ m:mm, v:st.mrr, d:st.mrr - stats(com, mm - 1).mrr, n:st.nouveaux, x:st.partis }); }
+  var W = Math.max(280, zg.clientWidth), H = W < 480 ? 220 : 260, pl = 46, pr = 6, pt = 24, pb = 28;
+  var max = Math.max.apply(null, serie.map(function(o){ return o.v; })) || 1, pas = pasJoli(max / 4), haut = Math.ceil(max / pas) * pas;
+  var lw = W - pl - pr, lh = H - pt - pb, bande = lw / serie.length, bw = Math.min(bande * .62, 48);
+  var y = function(v){ return pt + lh - v / haut * lh; };
+  var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="group" aria-labelledby="ve-tg" aria-describedby="ve-galt"><g class="ve-grille ve-axe">';
+  for (var t = 0; t <= haut + .1; t += pas){
+    h += '<line class="' + (t === 0 ? 'zero' : '') + '" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(t).toFixed(1) + '" y2="' + y(t).toFixed(1) + '"/>' +
+      '<text x="' + (pl - 8) + '" y="' + (y(t) + 4).toFixed(1) + '" text-anchor="end">' + kEur(t) + '</text>';
+  }
+  h += '</g><g class="ve-axe">';
+  var saut = bande < 34 ? 2 : 1;
+  serie.forEach(function(o, k){
+    var cx = pl + bande * k + bande / 2, cur = o.m === M;
+    if ((serie.length - 1 - k) % saut === 0) h += '<text class="' + (cur ? 'cur' : '') + '" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + courtMois(o.m) + '</text>';
+  });
+  h += '</g><g>';
+  serie.forEach(function(o, k){
+    var cx = pl + bande * k + bande / 2, x0 = cx - bw / 2, y0 = y(o.v), hh = pt + lh - y0, r = Math.min(7, bw / 2, hh);
+    var d = 'M' + x0.toFixed(1) + ',' + (pt + lh) + 'V' + (y0 + r).toFixed(1) + 'Q' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' ' + (x0 + r).toFixed(1) + ',' + y0.toFixed(1) +
+      'H' + (x0 + bw - r).toFixed(1) + 'Q' + (x0 + bw).toFixed(1) + ',' + y0.toFixed(1) + ' ' + (x0 + bw).toFixed(1) + ',' + (y0 + r).toFixed(1) + 'V' + (pt + lh) + 'Z';
+    h += '<path class="ve-barre' + (o.m === M ? ' cur' : '') + '" data-i="' + k + '" d="' + d + '" style="animation-delay:' + (k * 45) + 'ms"/>';
+    if (o.m === M) h += '<text class="ve-valeur" x="' + cx.toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" text-anchor="middle" style="animation-delay:' + (k * 45 + 500) + 'ms">' + kEur(o.v) + '</text>';
+  });
+  h += '</g><g>';
+  serie.forEach(function(o, k){
+    h += '<rect class="ve-hit" data-i="' + k + '" data-k="barre-' + k + '" tabindex="0" role="img" aria-label="' + cap(nomMois(o.m)) + ' ' + annee(o.m) + ': ' + C.eur(o.v) + ', ' + signe(o.d) + ' over the month" x="' + (pl + bande * k).toFixed(1) + '" y="' + pt + '" width="' + bande.toFixed(1) + '" height="' + lh + '"/>';
+  });
+  h += '</g></svg>';
+  var vieux = zg.querySelector('svg'); if (vieux) vieux.remove();
+  zg.classList.toggle('ve-sans-anim', !anime);
+  zg.insertAdjacentHTML('beforeend', h);
+  zg._geo = { pl:pl, bande:bande, y:y, W:W };
+  cacherBulle();
+  var a0 = serie[0], a1 = serie[serie.length - 1], pic = serie.slice().sort(function(x, z){ return z.v - x.v; })[0];
+  document.getElementById('ve-galt').textContent = 'Bar chart. Monthly recurring revenue' + (com ? ' for ' + PARID[com].nom : '') + ' from ' + nomMois(a0.m) + ' ' + annee(a0.m) + ' to ' + nomMois(a1.m) + ' ' + annee(a1.m) +
+    ': from ' + C.eur(a0.v) + ' to ' + C.eur(a1.v) + ', ' + signe(a1.v - a0.v) + ' overall. Highest month: ' + nomMois(pic.m) + ' (' + C.eur(pic.v) + ').';
+  document.getElementById('ve-gper').textContent = cap(courtMois(a0.m)) + ' → ' + courtMois(a1.m) + ' ' + annee(a1.m);
+}
+function montrerBulle(k){
+  var o = serie[k], g = zg._geo; if (!o || !g) return;
+  zg.classList.add('survol');
+  zg.querySelectorAll('.ve-barre').forEach(function(b){ b.classList.toggle('on', +b.dataset.i === k); });
+  bulle.innerHTML = '<span class="t">' + nomMois(o.m) + ' ' + annee(o.m) + (o.m === M ? ' · current' : '') + '</span><b>' + C.eur(o.v) + '</b>' +
+    signe(o.d) + ' over the month · ' + pluriel(o.n, 'deal signed', 'deals signed') + ', ' + pluriel(o.x, 'client lost', 'clients lost');
+  bulle.classList.add('on');
+  var svg = zg.querySelector('svg'), ech = svg.getBoundingClientRect().width / g.W;
+  var cx = (g.pl + g.bande * k + g.bande / 2) * ech, bwid = bulle.offsetWidth, zw = zg.clientWidth;
+  var gauche = Math.max(0, Math.min(zw - bwid, cx - bwid / 2)), haut = g.y(o.v) * ech - bulle.offsetHeight - 10;
+  bulle.style.transform = 'translate(' + gauche + 'px,' + Math.max(-30, haut) + 'px)';
+}
+function cacherBulle(){
+  bulle.classList.remove('on'); zg.classList.remove('survol');
+  zg.querySelectorAll('.ve-barre.on').forEach(function(b){ b.classList.remove('on'); });
+}
+zg.addEventListener('pointerover', function(ev){ var t = ev.target.closest('.ve-hit'); if (t) montrerBulle(+t.dataset.i); });
+zg.addEventListener('pointerdown', function(ev){ var t = ev.target.closest('.ve-hit'); if (t) montrerBulle(+t.dataset.i); });
+zg.addEventListener('pointerleave', function(ev){ if (ev.pointerType === 'mouse') cacherBulle(); });
+zg.addEventListener('focusin', function(ev){ var t = ev.target.closest('.ve-hit'); if (t) montrerBulle(+t.dataset.i); });
+zg.addEventListener('focusout', function(){ cacherBulle(); });
+zg.addEventListener('keydown', function(ev){
+  var t = ev.target.closest('.ve-hit'); if (!t) return;
+  var k = +t.dataset.i + (ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0);
+  if (k !== +t.dataset.i && k >= 0 && k < serie.length){ ev.preventDefault(); zg.querySelector('.ve-hit[data-i="' + k + '"]').focus(); }
+});
+document.addEventListener('pointerdown', function(ev){ if (!ev.target.closest('#ve-graphe')) cacherBulle(); });
+var largeur = zg.clientWidth, attente;
+if ('ResizeObserver' in window) new ResizeObserver(function(){
+  if (Math.abs(zg.clientWidth - largeur) < 2) return;
+  largeur = zg.clientWidth; clearTimeout(attente); attente = setTimeout(function(){ garderFocus(function(){ rendreGraphe(false); }); }, 120);
+}).observe(zg);
+
+/* ================= Ranking ================= */
+function rendreClasse(){
+  var p = etat.periode, tot = 0;
+  var l = COMS.map(function(c){ var st = stats(c.id, M); tot += st.mrr; return { c:c, mrr:st.mrr, actifs:st.actifs, signe:surPeriode(c.id, p, 'nouveauMrr'), nb:surPeriode(c.id, p, 'nouveaux') }; })
+    .sort(function(x, y){ return y.mrr - x.mrr; });
+  var max = l[0].mrr || 1, z = document.getElementById('ve-classe');
+  z.innerHTML = l.map(function(o, k){
+    return '<div class="ve-cl' + (k === 0 ? ' top' : '') + (etat.com && etat.com !== o.c.id ? ' terne' : '') + '"><span class="av' + (k === 0 ? ' cta' : '') + '">' + o.c.ini + '</span>' +
+      '<div class="l1"><b>' + C.esc(o.c.nom) + '</b><span class="num">' + C.eur(o.mrr) + '</span></div>' +
+      '<div class="gauge" role="img" aria-label="' + Math.round(o.mrr / tot * 100) + '% of the total"><i data-w="' + (o.mrr / max * 100).toFixed(1) + '"></i></div>' +
+      '<small>' + pluriel(o.actifs, 'active client', 'active clients') + ' · ' + pluriel(o.nb, 'deal signed', 'deals signed') + ' (+' + C.eur(o.signe) + ') over ' + p + ' months</small></div>';
+  }).join('') + '<div class="ve-total"><span>Team total</span><b id="ve-totcl">' + C.eur(tot) + '</b></div>';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ z.querySelectorAll('.gauge i').forEach(function(g){ g.style.width = g.dataset.w + '%'; }); }); });
+}
+
+/* ================= Reconciliation ================= */
+var rappro;
+function rendreRappro(anime){
+  rappro = rapprocher(etat.com);
+  var r = rappro, reste = r.ecarts.filter(function(e){ return !etat.verifies[e.cle]; }).length;
+  document.getElementById('ve-rmois').textContent = cap(nomMois(M)) + ' ' + annee(M) + (etat.com ? ' · ' + PARID[etat.com].court : '');
+  var cpt = document.getElementById('ve-compteur');
+  cpt.className = 'act pill ' + (reste ? 'warn' : 'ok');
+  cpt.innerHTML = reste ? pluriel(reste, 'gap to check', 'gaps to check') : C.ico('i-check', 's') + 'All checked';
+  document.getElementById('ve-trio').innerHTML =
+    '<div><span>' + C.ico('i-users', 's') + 'The CRM expects</span><b>' + C.eur(r.attendu) + '</b><small>subscriptions + set-up fees</small></div>' +
+    '<div><span>' + C.ico('i-file', 's') + 'Billing issued</span><b>' + C.eur(r.emis) + '</b><small>' + r.nbFact + ' invoices in ' + nomMois(M) + '</small></div>' +
+    '<div class="ec' + (r.ecart === 0 ? ' nul' : '') + '"><span>' + C.ico('i-alert', 's') + 'Gap (billing − CRM)</span><b id="ve-ecart-total">' + signe(r.ecart) + '</b><small>' + (r.ecart ? 'explained line by line below' : 'nothing to explain') + '</small></div>';
+  var ze = document.getElementById('ve-ecarts');
+  ze.classList.toggle('anime', !!anime);
+  ze.innerHTML = r.ecarts.length ? r.ecarts.map(function(e, k){
+    var vu = !!etat.verifies[e.cle], t = TYPES[e.type];
+    return '<div class="ve-ecart' + (vu ? ' ok' : '') + '" style="animation-delay:' + (k * 70) + 'ms"><div><div class="tt"><span class="pill ' + (vu ? 'ok' : t.pill) + '">' + (vu ? C.ico('i-check', 's') + 'Checked' : t.lib) + '</span><b>' + C.esc(e.client) + '</b>' +
+      (e.com ? '<span class="small t3">' + C.esc(PARID[e.com].court) + '</span>' : '') + '</div><p>' + C.esc(e.texte) + '</p></div>' +
+      '<div class="dr"><span class="mt">' + signe(e.diff) + '</span><button type="button" class="btn sm ' + (vu ? 'vu' : 'sec') + '" data-k="verif-' + C.esc(e.cle) + '" data-cle="' + C.esc(e.cle) + '" aria-pressed="' + vu + '">' +
+      (vu ? C.ico('i-check', 's') + 'Checked' : 'Mark as checked') + '</button></div></div>';
+  }).join('') : '<div class="ban ok">' + C.ico('i-check') + '<div>No gap: the CRM and billing say the same thing.</div></div>';
+  rendreExplication(false);
+}
+function rendreExplication(anime){
+  var r = rappro, zx = document.getElementById('ve-x');
+  var h = '<h3 class="h3">Explain the gap</h3><p class="t2">Where the ' + C.eur(Math.abs(r.ecart)) + ' difference comes from, line by line, down to zero.</p>';
+  if (!etat.explique){
+    zx.innerHTML = h + '<button type="button" class="btn brand" data-k="expliquer" id="ve-expliquer">' + C.ico('i-spark', 's') + 'Explain the gap</button>';
+    return;
+  }
+  var resteV = r.ecart, maxv = Math.max.apply(null, r.ecarts.map(function(e){ return Math.abs(e.diff); }).concat([1]));
+  h += '<div class="ve-xt"><span>Cause</span><span>Effect · remaining</span></div>';
+  h += '<div class="ve-xl tete"><div class="nm"><b>Total gap</b><span>billing − CRM</span></div><span class="v">' + signe(r.ecart) + '</span><span class="r">' + signe(resteV) + '</span></div>';
+  r.ecarts.forEach(function(e, k){
+    resteV -= e.diff;
+    h += '<div class="ve-xl" style="animation-delay:' + (anime ? (k + 1) * 220 : 0) + 'ms"><div class="nm"><b>' + C.esc(e.client) + '</b><span>' + TYPES[e.type].lib + '</span></div>' +
+      '<span class="v">' + signe(e.diff) + '</span><span class="r">left ' + signe(resteV) + '</span>' +
+      '<div class="mini"><i class="' + (e.diff > 0 ? 'plus' : '') + '" style="width:' + (Math.abs(e.diff) / maxv * 100).toFixed(1) + '%"></i></div></div>';
+  });
+  var somme = r.ecarts.reduce(function(t, e){ return t + e.diff; }, 0), inexplique = r.ecart - somme;
+  h += '<div class="ve-xl fin" style="animation-delay:' + (anime ? (r.ecarts.length + 1) * 220 : 0) + 'ms"><div class="nm"><b>Unexplained</b><span>' + (inexplique === 0 ? 'the lines add up exactly to the gap' : 'gap not explained') + '</span></div>' +
+    '<span class="v"></span><span class="r" id="ve-inexplique">' + signe(inexplique) + '</span></div>';
+  zx.innerHTML = h;
+}
+document.getElementById('ve-ecarts').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-cle]'); if (!b) return;
+  var cle = b.dataset.cle, e = rappro.ecarts.filter(function(x){ return x.cle === cle; })[0];
+  if (etat.verifies[cle]){
+    delete etat.verifies[cle];
+    C.journal('crm', 'Check removed by Marc', e.client + ': the gap is back in the to-do list.');
+  } else {
+    etat.verifies[cle] = 1;
+    C.journal('crm', 'Gap marked as checked by Marc', e.client + ' (' + TYPES[e.type].lib.toLowerCase() + ', ' + signe(e.diff) + '): note added to the client record in the CRM.');
+    C.toast('Gap checked: ' + e.client);
+  }
+  garderFocus(function(){ rendreRappro(false); rendrePhrase(); });
+  var reste = rappro.ecarts.filter(function(x){ return !etat.verifies[x.cle]; }).length;
+  if (!reste && rappro.ecarts.length){ C.journal('chat', nomMois(M) + ' reconciliation closed', 'Message posted to the team: every gap is checked, the month can be closed.'); C.toast('All gaps checked'); }
+});
+document.getElementById('ve-x').addEventListener('click', function(ev){
+  if (!ev.target.closest('#ve-expliquer')) return;
+  etat.explique = true;
+  rendreExplication(true);
+  var premier = document.querySelector('#ve-x .ve-xl'); if (premier){ premier.setAttribute('tabindex', '-1'); premier.focus({ preventScroll:true }); }
+  var somme = rappro.ecarts.map(function(e){ return signe(e.diff); }).join(' ');
+  C.journal('garde', 'Gap broken down, 0 € left', signe(rappro.ecart) + ' = ' + somme + ': the lines add up exactly to the gap.');
+});
+
+/* ================= Deals table ================= */
+function dateRef(a){
+  if (a.statut === 'gagnee') return { m:a.sig, j:a.jsig };
+  if (a.statut === 'encours') return { m:a.cree, j:a.jcree };
+  return { m:a.clos, j:a.jclos };
+}
+function statutDe(a){
+  if (a.statut === 'gagnee' && a.res !== null) return { lib:'Cancelled', pill:'bad', o:3 };
+  if (a.statut === 'gagnee') return { lib:'Won', pill:'ok', o:0 };
+  if (a.statut === 'encours') return { lib:a.etape + ' · ' + Math.round(a.proba * 100) + '%', pill:'info', o:1 };
+  return { lib:'Lost', pill:'', o:4 };
+}
+var COLS = [
+  { id:'client', lib:'Client', cl:'' },
+  { id:'com', lib:'Sales rep', cl:'ve-c-com' },
+  { id:'statut', lib:'Status', cl:'' },
+  { id:'mrr', lib:'Recurring', cl:'r' },
+  { id:'ponct', lib:'One-off', cl:'r ve-c-ponct' },
+  { id:'date', lib:'Date', cl:'ve-c-date' }
+];
+function cleTri(a, col){
+  if (col === 'client') return a.client;
+  if (col === 'com') return PARID[a.com].nom;
+  if (col === 'statut') return statutDe(a).o;
+  if (col === 'mrr') return a.mrr;
+  if (col === 'ponct') return a.ponct;
+  var d = dateRef(a); return d.m * 31 + d.j;
+}
+function rendreTableau(){
+  var p = etat.periode, t = etat.tri;
+  var l = affaires.filter(function(a){ var d = dateRef(a); return deCom(a, etat.com) && d.m > M - p && d.m <= M; });
+  l.sort(function(x, y){ var a = cleTri(x, t.col), b = cleTri(y, t.col); var c = typeof a === 'string' ? a.localeCompare(b, 'fr') : a - b; return c * t.sens || cleTri(y, 'date') - cleTri(x, 'date'); });
+  document.getElementById('ve-thead').innerHTML = COLS.map(function(c){
+    var tri = t.col === c.id ? ' aria-sort="' + (t.sens > 0 ? 'ascending' : 'descending') + '"' : '';
+    return '<th class="' + c.cl + '"' + tri + ' scope="col"><button type="button" data-tri="' + c.id + '" data-k="tri-' + c.id + '">' + c.lib + C.ico('i-chev', 's') + '</button></th>';
+  }).join('');
+  var vus = etat.tout ? l : l.slice(0, 10);
+  document.getElementById('ve-tbody').innerHTML = vus.length ? vus.map(function(a, k){
+    var st = statutDe(a), d = dateRef(a), c = PARID[a.com];
+    return '<tr style="animation-delay:' + Math.min(k, 12) * 25 + 'ms"><td><b>' + C.esc(a.client) + '</b><small>' + a.ville + ' · ' + laDate(d.m, d.j) + '<span class="ph-only"> · ' + C.esc(c.court) + '</span></small></td>' +
+      '<td class="ve-c-com"><span class="ve-qui"><span class="ve-ini" aria-hidden="true">' + c.ini + '</span>' + C.esc(c.nom) + '</span></td>' +
+      '<td><span class="pill ' + st.pill + '">' + C.esc(st.lib) + '</span></td>' +
+      '<td class="r num">' + C.eur(a.mrr) + '<small>/month</small></td>' +
+      '<td class="r num ve-c-ponct">' + (a.ponct ? C.eur(a.ponct) : '—') + '</td>' +
+      '<td class="ve-c-date num">' + laDate(d.m, d.j) + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="ve-vide">No deal over the period.</td></tr>';
+  document.getElementById('ve-tnb').textContent = pluriel(l.length, 'deal', 'deals') + ' over ' + p + ' months';
+  document.getElementById('ve-tpied').innerHTML = '<span>' + (l.length > 10 ? (etat.tout ? 'All deals' : '10 most recent of ' + l.length) : '') + '</span>' +
+    (l.length > 10 ? '<button type="button" class="btn sec sm" data-k="tout" id="ve-tout">' + (etat.tout ? 'Show less' : 'Show all (' + l.length + ')') + '</button>' : '');
+}
+document.getElementById('ve-thead').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-tri]'); if (!b) return;
+  var col = b.dataset.tri;
+  if (etat.tri.col === col) etat.tri.sens = -etat.tri.sens; else etat.tri = { col:col, sens:(col === 'client' || col === 'com' || col === 'statut') ? 1 : -1 };
+  garderFocus(rendreTableau);
+});
+document.getElementById('ve-tpied').addEventListener('click', function(ev){
+  if (!ev.target.closest('#ve-tout')) return;
+  etat.tout = !etat.tout; garderFocus(rendreTableau);
+});
+
+/* ================= Global render ================= */
+function maj(parFiltre){
+  zp.querySelectorAll('[data-p]').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.p === etat.periode); });
+  zc.querySelectorAll('[data-c]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.c === etat.com); });
+  garderFocus(function(){ rendrePhrase(); rendreKpis(); rendreGraphe(true); rendreClasse(); rendreRappro(true); rendreTableau(); });
+  if (parFiltre){
+    var qui = etat.com ? PARID[etat.com].nom : 'whole team';
+    C.journal('page', 'View recomputed: ' + qui + ', ' + etat.periode + ' months', 'Tiles, chart, leaderboard, reconciliation and table rebuilt from the same ' + affaires.length + ' deals and ' + factures.length + ' invoices.');
+  }
+}
+
+// Behind the scenes: what the tool does on load
+var nbM = factures.filter(function(f){ return f.mois === M; }).length, r0 = rapprocher('');
+C.journal('crm', 'CRM data read (' + affaires.length + ' deals)', affaires.filter(function(a){ return a.statut === 'gagnee'; }).length + ' won, ' + affaires.filter(function(a){ return a.statut === 'encours'; }).length + ' open, ' + affaires.filter(function(a){ return a.statut === 'perdue'; }).length + ' lost, across 3 sales reps.');
+C.journal('sync', 'Invoices read (' + factures.length + ' invoices)', 'From ' + nomMois(0) + ' ' + annee(0) + ' to ' + nomMois(M) + ' ' + annee(M) + ', including ' + nbM + ' for ' + nomMois(M) + '.');
+C.journal('garde', pluriel(r0.ecarts.length, 'gap found', 'gaps found') + ' in ' + nomMois(M), 'Client by client, the CRM expects ' + C.eur(r0.attendu) + ' and billing issued ' + C.eur(r0.emis) + ': ' + signe(r0.ecart) + ' to explain.');
+
+// Entry point for verification (read-only)
+window.VeDemo = { affaires:affaires, factures:factures, stats:stats, rapprocher:rapprocher, etat:etat, M:M };
+maj(false);
+C.reveler(document);
+})();
+</script></body></html>
