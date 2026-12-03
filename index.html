@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#0F3D27">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>Jonathan Goncalves · AI enablement &amp; automation</title>
-<meta name="description" content="B2B salesperson who listens to each team, builds the fix with AI and teaches people to use it. Interactive demos on made-up data. Based in Barcelona.">
+<meta name="description" content="I build AI tools and automations for sales, account management, customer care and order admin teams, then teach people to use them. Still selling B2B. Interactive demos on made-up data. Based in Barcelona.">
 <link rel="canonical" href="https://goncalves-jonathan.github.io/portfolio/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Jonathan Goncalves · Portfolio">
 <meta property="og:title" content="Jonathan Goncalves · AI enablement &amp; automation">
-<meta property="og:description" content="B2B salesperson who listens to each team, builds the fix with AI and teaches people to use it. Interactive demos on made-up data. Based in Barcelona.">
+<meta property="og:description" content="I build AI tools and automations for sales, account management, customer care and order admin teams, then teach people to use them. Still selling B2B. Interactive demos on made-up data. Based in Barcelona.">
 <meta property="og:url" content="https://goncalves-jonathan.github.io/portfolio/">
 <meta property="og:image" content="https://goncalves-jonathan.github.io/portfolio/og.png">
 <meta property="og:image:width" content="1200">
@@ -75,10 +75,29 @@
 .ac-etape p{margin:0;color:var(--t2);font-size:15px}
 .ac-fleche{display:none}
 
-.ac-equipes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
-.ac-equipes .t{font-weight:700;color:var(--t2);margin-right:4px}
-.ac-equipe{display:inline-flex;align-items:center;padding:4px 2px;font-weight:700;color:var(--brand)}
-.ac-equipe + .ac-equipe::before{content:"\00B7";color:var(--t3);margin-right:10px}
+.ac-besoins{margin:18px 0 0;background:var(--surf);border-radius:14px;padding:16px 20px 10px;box-shadow:4px 6px 0 var(--carton)}
+.ac-besoins-t{margin:0;font:800 21px/1.15 var(--serif);letter-spacing:-.01em}
+.ac-besoins-s{margin:4px 0 6px;color:var(--t2);font-size:14.5px}
+.ac-besoins ul{list-style:none;margin:0;padding:0}
+.ac-bo{display:grid;grid-template-columns:170px minmax(0,.8fr) 20px minmax(0,1.35fr);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--surf-3)}
+.ac-bo .eq{font-weight:800;color:var(--brand);font-size:14.5px}
+.ac-bo .dl{color:var(--t2);font-style:italic;quotes:"\201C" "\201D"}
+.ac-bo .fl{width:16px;height:16px;color:var(--cta-t)}
+.ac-bo .ot{display:block;font-weight:700;line-height:1.5;color:var(--encre);text-decoration:none}
+.ac-bo .ot span{text-decoration:underline;text-decoration-color:var(--brand-line);text-underline-offset:4px}
+.ac-bo .ot .tg{margin-left:6px}
+.ac-bo .ot:hover span{text-decoration-color:var(--brand)}
+.ac-bo .ot:focus-visible{outline:3px solid var(--cta);outline-offset:3px;border-radius:4px}
+.tg{display:inline-block;font:800 10.5px/1 var(--sans);font-style:normal;letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+.tg.ia{background:var(--cta-soft);color:var(--cta-t)}
+.tg.au{background:var(--brand-soft);color:var(--brand-soft-t);box-shadow:inset 0 0 0 1px var(--brand-line)}
+.ac-q-outils .tg{margin-left:-1px}
+@container app (max-width:760px){
+  .ac-besoins{padding:14px 14px 6px}
+  .ac-bo{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ac-bo .fl{display:none}
+  .ac-bo .dl{font-size:15px}
+}
 
 .ac-quetes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .ac-q{display:flex;flex-direction:column;background:var(--surf);border-radius:14px;overflow:hidden;box-shadow:4px 6px 0 var(--carton)}
@@ -219,8 +238,8 @@
     <div>
       <span class="ac-dispo">Open to AI enablement &amp; RevOps roles</span>
       <p class="ac-sur">Listen. Build. Teach.</p>
-      <h1 class="h1" id="titre">I sell B2B, and I build the tools <em>my team was missing</em>.</h1>
-      <p class="lead">I listen to each team, spot what slows them down, build the fix with AI, then teach people to use it.</p>
+      <h1 class="h1" id="titre">I build AI tools and automations <em>for the teams around me</em>.</h1>
+      <p class="lead">Sales, account management, customer care, order admin: I listen to each team, spot what slows them down, build the fix with AI, then teach people to use it. I still sell B2B, so I feel the friction first.</p>
       <p class="lead">Try to break a demo: the data is made up, the logic is real.</p>
       <div class="ac-actions">
         <a class="btn primary lg" href="#outils">See the tools<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -261,10 +280,10 @@
     <div class="ac-etape"><span class="num">3</span><svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="46" width="16" height="12" rx="2" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><rect x="34" y="46" width="16" height="12" rx="2" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/></svg><h3>Build the tool with AI</h3></div>
     <div class="ac-etape"><span class="num">4</span><svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="34" rx="3" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/><path d="M14 18h22M14 26h30M14 34h16" stroke="#FFF8EC" stroke-width="3" stroke-linecap="round"/><path d="M48 30l4 4 6-8" stroke="#FFC83D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="52" r="6" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><circle cx="44" cy="52" r="6" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5"/></svg><h3>Teach the team</h3></div>
   </div>
-  <div class="ac-equipes"><span class="t">Teams I've worked with:</span><span class="ac-equipe">Sales</span><span class="ac-equipe">Account management</span><span class="ac-equipe">Customer care</span><span class="ac-equipe">Logistics</span><span class="ac-equipe">Order admin</span></div>
+  <div class="ac-besoins"><h3 class="ac-besoins-t">The team asked, I built</h3><p class="ac-besoins-s">Real requests from the teams I work with (sales, account management, customer care, logistics, order admin). Each opens its demo.</p><ul><li class="ac-bo"><span class="eq">Order admin</span><q class="dl">Customer details retyped after every signature.</q><svg class="i fl" aria-hidden="true"><use href="#i-arrow"/></svg><a class="ot" href="demos/parcours/"><span>Signature to account, filled in on its own</span><i class="tg au">Automation</i></a></li><li class="ac-bo"><span class="eq">Customer care</span><q class="dl">The same questions every day.</q><svg class="i fl" aria-hidden="true"><use href="#i-arrow"/></svg><a class="ot" href="demos/assistant/"><span>An assistant that cites its sources and says “I don't know”</span><i class="tg ia">AI</i></a></li><li class="ac-bo"><span class="eq">Sales</span><q class="dl">More time finding who to call than calling.</q><svg class="i fl" aria-hidden="true"><use href="#i-arrow"/></svg><a class="ot" href="demos/prospection/"><span>A call queue ranked by buying signals, AI‑drafted emails</span><i class="tg ia">AI</i><i class="tg au">Automation</i></a></li><li class="ac-bo"><span class="eq">Account management</span><q class="dl">Recurring revenue recounted by hand every month.</q><svg class="i fl" aria-hidden="true"><use href="#i-arrow"/></svg><a class="ot" href="demos/ventes/"><span>One screen that reconciles CRM and billing</span><i class="tg au">Automation</i></a></li></ul></div>
 
   <div class="sep-px" aria-hidden="true"></div>
-  <div class="sec-h" id="outils"><h2 class="h2" id="demos">Quest log</h2><span>Three things I built for my teams. Every tool opens a demo on made-up data.</span></div>
+  <div class="sec-h" id="outils"><h2 class="h2" id="demos">Quest log</h2><span>Three things I built for my teams. <i class="tg ia">AI</i> built around an AI model, <i class="tg au">Auto</i> runs on its own. Every tool opens a demo on made-up data.</span></div>
   <div class="ac-quetes">
     <article class="ac-q rev">
       <img class="ac-vign" src="img/vignette-hub.jpg" alt="Screenshot of the hub demo, made-up data" width="640" height="360" loading="lazy">
@@ -272,7 +291,7 @@
         <span class="quete">QUEST 01<span class="badge-px">LIVE</span></span>
         <h3>The central sales hub</h3>
         <p class="ac-q-res"><b>10+ tools</b> gathered in one app: every team starts its day from the same screen and the same number.</p>
-        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/hub/">Who to call<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/ventes/">One number<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/assistant/">Assistant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/devis/">Quote to signature<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/parcours/">Quote to account<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/hub/">Who to call<i class="tg au">Auto</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/ventes/">One number<i class="tg au">Auto</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/assistant/">Assistant<i class="tg ia">AI</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/devis/">Quote to signature<i class="tg au">Auto</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/parcours/">Quote to account<i class="tg au">Auto</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
         <details class="ac-q-plus"><summary>Before and after, tool by tool</summary>
           <ul class="ac-q-av">
             <li><b>Hub</b><span class="avt">Ten screens, the same number counted four ways.</span><span class="ap">One app with a ranked &ldquo;Today&rdquo; queue for each person.</span></li>
@@ -290,7 +309,7 @@
         <span class="quete">QUEST 02<span class="badge-px">LIVE</span></span>
         <h3>The prospecting tools</h3>
         <p class="ac-q-res"><b>58 of 58</b> trade-show leads captured with no network on the stand, and a call queue ranked by buying signals.</p>
-        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/prospection/">Prospecting desk<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/salon/">Trade-show app<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><span>LinkedIn &amp; email</span></li><li><a href="demos/catalogue/">Catalogue<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/prospection/">Prospecting desk<i class="tg ia">AI</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/salon/">Trade-show app<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><span>LinkedIn &amp; email<i class="tg ia">AI</i></span></li><li><a href="demos/catalogue/">Catalogue<i class="tg au">Auto</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
         <details class="ac-q-plus"><summary>Before and after, tool by tool</summary>
           <ul class="ac-q-av">
             <li><b>Prospecting desk</b><span class="avt">More time finding who to call than calling.</span><span class="ap">Call queues ranked by buying signals and public tenders, AI drafts reviewed before sending.</span></li>
@@ -307,7 +326,7 @@
         <span class="quete">QUEST 03<span class="badge-px">LIVE</span></span>
         <h3>The team academy</h3>
         <p class="ac-q-res">Onboarding and ongoing training for every department, plus a place to ask what nobody has answered yet.</p>
-        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/academy/">Onboarding by team<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/academy/">Ongoing training<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/assistant/">Open questions<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/academy/">Onboarding by team<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/academy/">Ongoing training<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/assistant/">Open questions<i class="tg ia">AI</i><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
         <details class="ac-q-plus"><summary>What teaching looks like</summary>
           <ul class="ac-q-av ac-q-teach">
             <li><b>Learn each team's routine</b><span>I shadow the people who do the work before I suggest anything, so the tool fits their day.</span></li>
@@ -357,7 +376,7 @@
     <img src="photo.jpg" alt="" aria-hidden="true" width="72" height="72">
     <div>
       <p class="ac-nom">Jonathan Goncalves <span>AI Enablement &amp; Automation · Revenue Operations</span></p>
-      <p>10+ years in sales. I lead B2B sales for a social-mission company in Barcelona and build the tools my teams use.</p>
+      <p>10+ years in sales. I lead B2B sales for a social-mission company in Barcelona and build the AI tools and automations my teams use.</p>
       <p>Including people with disabilities is part of the job there: it's why I keep tools simple enough for everyone.</p>
       <p class="ac-tech">Claude &amp; Claude Code · HubSpot · Odoo · REST APIs · JavaScript · SQL</p>
       <div class="ac-actions">
