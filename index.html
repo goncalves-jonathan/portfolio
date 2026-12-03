@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jonathan Goncalves", "jobTitle": "AI Enablement & Automation · Revenue Operations", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "url": "https://goncalves-jonathan.github.io/portfolio/", "sameAs": ["https://www.linkedin.com/in/jonathan-goncalves-736919170", "https://github.com/goncalves-jonathan"], "knowsLanguage": ["fr", "en", "es"], "knowsAbout": ["AI enablement", "Sales automation", "RevOps", "Claude Code", "HubSpot"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="stylesheet" href="commun/hub-base.css?v=20261203a">
 <link rel="stylesheet" href="commun/vitrine.css?v=20261203a">
 <style>
@@ -198,18 +198,35 @@
   .ac-outils-w.fin::after{opacity:0}
 }
 @keyframes ac-nudge{50%{transform:translateX(5px)}}
-/* The story film: a pixel-art band under the hero. Autoplays muted on computers once in view; on phones it waits for a tap. */
+/* The story film, played live: the scenes are drawn in HTML and SVG at 1920x1080 and scaled to the box, so the pixel art
+   stays sharp at any size, full screen included. A sharp poster holds the place until the film is loaded. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .ac-film{margin:46px 0 40px}
 .ac-film .sec-h{margin-top:0}
-.ac-film-cadre{position:relative;border-radius:var(--r3);overflow:hidden;background:var(--nuit);box-shadow:6px 9px 0 var(--carton);aspect-ratio:16/9}
-.ac-video{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;background:var(--nuit)}
-.ac-film-ctl{position:absolute;right:14px;top:14px;display:flex;gap:10px}
-.ac-film-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid #FFF8EC;background:rgba(15,61,39,.88);color:#FFF8EC;font:700 14.5px var(--sans);cursor:pointer}
-.ac-film-ctl button:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
-.ac-film-ctl button[aria-pressed="true"]{background:#FFF8EC;color:var(--nuit)}
+.ac-film-cadre{position:relative;border-radius:var(--r3);overflow:hidden;background:var(--nuit);box-shadow:6px 9px 0 var(--carton)}
+.ac-film-ecran{position:relative;aspect-ratio:16/9}
+.ac-film-cadre:fullscreen{border-radius:0;box-shadow:none;background:#000;display:flex;flex-direction:column}
+.ac-film-cadre:fullscreen .ac-film-ecran{flex:1;aspect-ratio:auto;min-height:0}
+.ac-film-poster,.ac-film-scene,.ac-film-cadre video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.ac-film-scene[hidden],.ac-film-poster[hidden]{display:none}
+.ac-film-play{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:4px solid #0F3D27;background:var(--citron);color:#0F3D27;font-size:38px;line-height:1;cursor:pointer;box-shadow:6px 8px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding-left:8px}
+.ac-film-play[hidden]{display:none}
+.ac-film-barre{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:26px 14px 12px;background:linear-gradient(rgba(15,61,39,0),rgba(15,61,39,.9) 55%);color:#FFF8EC;transition:opacity .25s}
+.ac-film-cadre.joue:not(:hover):not(:focus-within) .ac-film-barre{opacity:0;pointer-events:none}
+@media (hover:none){.ac-film-cadre.joue .ac-film-barre{opacity:0;pointer-events:none}}
+.ac-film-barre button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:2px solid #FFF8EC;background:rgba(15,61,39,.9);color:#FFF8EC;font:700 14.5px var(--sans);cursor:pointer;flex:none}
+.ac-film-barre button[aria-pressed="true"]{background:#FFF8EC;color:var(--nuit)}
+.ac-film-barre button:focus-visible,.ac-film-play:focus-visible,.ac-film-barre input:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.ac-film-barre input{flex:1;min-width:60px;height:44px;accent-color:var(--citron);cursor:pointer;margin:0}
+.ac-film-temps{font:700 13px var(--sans);font-variant-numeric:tabular-nums;flex:none;min-width:78px;text-align:center}
 @container app (max-width:760px){
-  .ac-film-ctl{right:8px;top:8px}
-  .ac-film-ctl button{padding:0 12px;font-size:13.5px}
+  /* on a phone the controls sit under the picture, in a thin band, so the film keeps its whole surface */
+  .ac-film-barre{position:static;gap:4px;padding:4px 6px;background:var(--nuit)}
+  .ac-film-cadre.joue .ac-film-barre{opacity:1!important;pointer-events:auto!important}
+  .ac-film-barre button{border-color:rgba(246,231,204,.5);background:transparent}
+  .ac-film-barre button{padding:0 10px;font-size:13px}
+  .ac-film-temps{display:none}
+  .ac-film-play{width:76px;height:76px;font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){.ac-outil,.ac-outil .aller .i{transition:none}}
 </style>
@@ -376,15 +393,22 @@
 
   <section class="ac-film" id="film" aria-labelledby="film-t">
     <div class="sec-h"><h2 class="h2" id="film-t">My approach in 50 seconds</h2><span>Listen, build, teach: how I work, told as a little pixel-art quest.</span></div>
-    <div class="ac-film-cadre">
-      <video id="ac-video" class="ac-video" controls muted loop playsinline preload="none" poster="video/story-poster.jpg" width="960" height="540"
-        aria-label="Pixel-art film: three colleagues explain what slows them down, I build three tools with AI, teach the team, and the copy-paste monster leaves the office.">
-        <source src="video/story.mp4" type="video/mp4">
-      </video>
-      <div class="ac-film-ctl">
+    <div class="ac-film-cadre" id="ac-film">
+      <div class="ac-film-ecran" id="ac-film-ecran">
+        <img class="ac-film-poster" id="ac-film-poster" src="film/poster.png" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="ac-film-scene" id="ac-film-scene" aria-hidden="true" hidden></div>
+        <button class="ac-film-play" type="button" id="ac-film-play" aria-label="Play the 50-second film">&#9654;&#xFE0E;</button>
+        <noscript><video controls playsinline preload="none" poster="film/poster.png" src="video/story-hd.mp4"></video></noscript>
+      </div>
+      <div class="ac-film-barre" id="ac-film-barre">
+        <button type="button" id="ac-film-pp" aria-label="Play">&#9654;&#xFE0E;</button>
+        <input type="range" id="ac-film-pos" min="0" max="49.5" step="0.1" value="0" aria-label="Position in the film">
+        <span class="ac-film-temps" id="ac-film-temps" aria-hidden="true">0:00 / 0:50</span>
         <button type="button" id="ac-film-son" aria-pressed="false">Sound</button>
+        <button type="button" id="ac-film-plein" aria-label="Full screen">&#x26F6;&#xFE0E;</button>
       </div>
     </div>
+    <p class="sr-only">A pixel-art film: three colleagues explain what slows them down (quotes rebuilt by hand, leads written on a hand at a trade show, two screens that disagree), I build three tools with AI, teach the team, and the copy-paste monster leaves the office.</p>
   </section>
 
   <div class="sep-px" aria-hidden="true"></div>
@@ -466,30 +490,70 @@
     else secours();
   });
 })();
-// The story film: muted autoplay on computers while it is on screen; on phones, slow links or reduced motion, the
-// poster stays and nothing is downloaded until play is pressed. The browser's own controls pause and seek; once
-// someone pauses, it stays paused. One big button turns the sound on.
-(function(){ var v = document.getElementById('ac-video'); if (!v) return;
-  var son = document.getElementById('ac-film-son');
+// The story film, played live. On computers it loads and plays muted once the band is on screen, and pauses when it
+// leaves; on phones, slow links or reduced motion, the sharp poster stays and nothing loads until play is pressed.
+// If the player cannot start, the full-HD file takes its place, loaded only then.
+(function(){ var cadre = document.getElementById('ac-film'); if (!cadre) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var poster = $('ac-film-poster'), scene = $('ac-film-scene'), big = $('ac-film-play'), barre = $('ac-film-barre'),
+      pp = $('ac-film-pp'), pos = $('ac-film-pos'), temps = $('ac-film-temps'), son = $('ac-film-son'), plein = $('ac-film-plein');
   var c = navigator.connection || {}, calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var auto = !window.matchMedia('(max-width: 760px)').matches && !c.saveData && !/2g/.test(c.effectiveType || '') && !calme;
-  var parMoi = false, vu = false;
-  var go = document.getElementById('ac-film-go');
-  // The hero button scrolls here (plain link); a tap or click also starts the film, which is allowed since it is a gesture.
-  if (go) go.addEventListener('click', function(){ delete v.dataset.stop; v.preload = 'auto'; if (v.paused){ var r = v.play(); if (r && r.catch) r.catch(function(){}); } });
-  function etat(){ son.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
-  son.addEventListener('click', function(){ v.muted = !v.muted; if (!v.muted && v.paused) { delete v.dataset.stop; v.play(); } etat(); });
-  v.addEventListener('volumechange', etat);
-  v.addEventListener('pause', function(){ if (!parMoi && vu) v.dataset.stop = '1'; parMoi = false; });
-  v.addEventListener('play', function(){ delete v.dataset.stop; });
+  var ctl = null, charge = null, stop = false, vu = false, video = null;
+  var mmss = function(t){ t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); };
+  function etat(){
+    var joue = ctl ? ctl.playing : (video ? !video.paused : false);
+    cadre.classList.toggle('joue', joue);
+    big.hidden = joue || !!ctl; pp.innerHTML = joue ? '&#10074;&#10074;' : '&#9654;&#xFE0E;'; pp.setAttribute('aria-label', joue ? 'Pause' : 'Play');
+    son.setAttribute('aria-pressed', ctl && !ctl.muted ? 'true' : 'false');
+  }
+  function secours(){
+    if (video) return Promise.resolve();
+    scene.hidden = true; barre.hidden = true; big.hidden = true;
+    video = document.createElement('video'); video.controls = true; video.playsInline = true; video.preload = 'metadata';
+    video.poster = 'film/poster.png'; video.src = 'video/story-hd.mp4'; video.setAttribute('aria-label', 'The 50-second film');
+    document.getElementById('ac-film-ecran').appendChild(video); poster.hidden = true; return Promise.resolve();
+  }
+  function script(){ return new Promise(function(ok, ko){ if (window.PixelFilm) return ok(); var e = document.createElement('script'); e.src = 'film/film.js?v=20261203c'; e.onload = ok; e.onerror = ko; document.head.appendChild(e); }); }
+  function polices(){
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var p = Promise.all(['40px "Press Start 2P"', '50px "Pixelify Sans"', '600 50px "Pixelify Sans"'].map(function(f){ return document.fonts.load(f); }));
+    return Promise.race([p, new Promise(function(r){ setTimeout(r, 4000); })]);
+  }
+  function charger(){
+    if (charge) return charge;
+    charge = Promise.all([script(), polices()]).then(function(){
+      ctl = window.PixelFilm.mount(scene, { audio: 'film/sound.m4a' });
+      return ctl.ready;
+    }).then(function(){
+      scene.hidden = false; poster.hidden = true; barre.hidden = false;
+      ctl.onTime(function(t){ if (document.activeElement !== pos) pos.value = t.toFixed(1); temps.textContent = mmss(t) + ' / ' + mmss(ctl.total); });
+      etat();
+    }).catch(function(){ ctl = null; return secours(); });
+    return charge;
+  }
+  function jouer(){ stop = false; return charger().then(function(){ if (ctl) return ctl.play().then(etat); if (video) return video.play().catch(function(){}); }); }
+  function arreter(parMoi){ if (ctl && ctl.playing){ ctl.pause(); if (!parMoi) stop = true; etat(); } }
+  big.addEventListener('click', jouer);
+  pp.addEventListener('click', function(){ if (ctl && ctl.playing) arreter(false); else jouer(); });
+  pos.addEventListener('input', function(){ if (ctl) { ctl.seek(parseFloat(pos.value)); temps.textContent = mmss(pos.value) + ' / ' + mmss(ctl.total); } });
+  son.addEventListener('click', function(){ if (!ctl) return; ctl.muted = !ctl.muted; if (!ctl.playing) jouer(); etat(); });
+  var fs = cadre.requestFullscreen || cadre.webkitRequestFullscreen;
+  if (!fs || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) plein.hidden = true;
+  plein.addEventListener('click', function(){
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else fs.call(cadre);
+  });
+  scene.addEventListener('click', function(){ if (ctl && ctl.playing) arreter(false); else jouer(); });
+  var go = $('ac-film-go');
+  if (go) go.addEventListener('click', function(){ jouer(); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) arreter(true); else if (vu && auto && !stop && ctl) jouer(); });
   if (auto && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){
       vu = e.isIntersecting;
-      if (e.isIntersecting && !v.dataset.stop && v.paused) { v.preload = 'auto'; var r = v.play(); if (r && r.catch) r.catch(function(){}); }
-      else if (!e.isIntersecting && !v.paused) { parMoi = true; v.pause(); }
-    }); }, { threshold: 0.4 }).observe(v);
+      if (vu && !stop) jouer(); else if (!vu) arreter(true);
+    }); }, { threshold: 0.4 }).observe(cadre);
   }
-  etat();
 })();
 </script>
 </body>
