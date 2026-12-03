@@ -68,64 +68,64 @@
 .ac-citation .qui img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 
 .ac-methode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ac-etape{position:relative;background:var(--surf);border-radius:14px;padding:22px 20px 20px;box-shadow:4px 6px 0 var(--carton)}
-.ac-etape svg.picto{width:64px;height:64px;display:block;margin-bottom:12px}
-.ac-etape .num{position:absolute;top:16px;right:18px;font:800 15px var(--serif);color:var(--t3)}
-.ac-etape h3{margin:0 0 6px;font:800 21px/1.15 var(--serif);letter-spacing:-.01em}
+.ac-etape{position:relative;display:flex;align-items:center;gap:12px;background:var(--surf);border-radius:14px;padding:14px 16px;box-shadow:4px 6px 0 var(--carton)}
+.ac-etape svg.picto{width:48px;height:48px;display:block;flex:none}
+.ac-etape .num{position:absolute;top:8px;right:12px;font:800 13px var(--serif);color:var(--t3)}
+.ac-etape h3{margin:0;font:800 19px/1.15 var(--serif);letter-spacing:-.01em;padding-right:14px}
 .ac-etape p{margin:0;color:var(--t2);font-size:15px}
 .ac-fleche{display:none}
 
-.ac-equipes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0}
+.ac-equipes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
 .ac-equipes .t{font-weight:700;color:var(--t2);margin-right:4px}
 .ac-equipe{display:inline-flex;align-items:center;padding:4px 2px;font-weight:700;color:var(--brand)}
 .ac-equipe + .ac-equipe::before{content:"\00B7";color:var(--t3);margin-right:10px}
 
-.ac-enable{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--brand);color:#FFF8EC;border-radius:var(--r3);padding:34px}
-.ac-enable .h2{color:#FFF8EC;margin:6px 0 12px}
-.ac-enable p{color:#E3F1E6;margin:0 0 12px;font-size:16px}
-.ac-enable .eyebrow{color:#FFE08A}
-.ac-enable ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ac-enable li{background:rgba(255,248,236,.1);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.45;color:#FFF8EC}
-.ac-enable li b{display:block;color:#FFF8EC;font-size:16.5px;margin-bottom:2px}
-.ac-enable .main-hand{font-size:26px;color:#FFE9A8;display:block;margin-top:6px}
-
-.ac-outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ac-outil{display:flex;flex-direction:column;background:var(--surf);border-radius:14px;overflow:hidden;box-shadow:4px 6px 0 var(--carton);text-decoration:none;color:var(--t1);transition:transform .2s,box-shadow .2s}
-.ac-outil:hover{transform:translate(-2px,-3px);box-shadow:7px 10px 0 var(--carton)}
-.ac-outil:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.ac-quetes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.ac-q{display:flex;flex-direction:column;background:var(--surf);border-radius:14px;overflow:hidden;box-shadow:4px 6px 0 var(--carton)}
 .ac-vign{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
-.ac-corps{display:flex;flex-direction:column;gap:8px;padding:16px 20px 14px;flex:1}
-.ac-outil .l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
-.ac-corps .quete{margin-bottom:2px}
-.ac-outil h3{margin:0 4px 0 0;font:800 21px/1.15 var(--serif);letter-spacing:-.01em}
-.ac-pour{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-soft-t)}
-.ac-pour.o{background:var(--cta-soft);color:var(--cta-t)}
-.ac-l{margin:0;font-size:15px;line-height:1.4;color:var(--t2)}
-.ac-l .et{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:1px}
-.ac-l .et.avt{background:var(--bad-bg);color:var(--bad-t)}
-.ac-l .et.ap{background:var(--ok-bg);color:var(--ok-t)}
-.ac-outil .aller{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);min-height:44px}
-.ac-outil:hover .aller .i{transform:translateX(3px)}
-.ac-outil .aller .i{transition:transform .2s}
+.ac-q-corps{display:flex;flex-direction:column;gap:10px;padding:18px 20px 16px;flex:1}
+.ac-q h3{margin:0;font:800 26px/1.1 var(--serif);letter-spacing:-.015em}
+.ac-q-res{margin:0;font-size:16px;line-height:1.45;color:var(--t1);min-height:4.35em}
+.ac-q-res b{color:var(--brand)}
+.ac-q-outils{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ac-q-outils a,.ac-q-outils span{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 9px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.2}
+.ac-q-outils a{background:var(--brand-soft);color:var(--brand-soft-t);text-decoration:none}
+.ac-q-outils a .i{width:12px;height:12px;transition:transform .2s}
+.ac-q-outils a:hover{text-decoration:underline;text-underline-offset:3px}.ac-q-outils a:hover .i{transform:translateX(2px)}
+.ac-q-outils a:focus-visible,.ac-q-plus summary:focus-visible,.ac-dessous summary:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.ac-q-outils span{background:var(--surf-2);color:var(--t2)}
+.ac-q-plus{border-top:1px solid var(--line);padding-top:4px;margin-top:auto}
+.ac-q-plus summary,.ac-dessous summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;color:var(--brand)}
+.ac-q-plus summary::-webkit-details-marker,.ac-dessous summary::-webkit-details-marker{display:none}
+.ac-q-plus summary::before,.ac-dessous summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--brand-soft);color:var(--brand-soft-t);font-weight:800;flex:none}
+.ac-q-plus[open] summary::before,.ac-dessous[open] summary::before{content:"\2212"}
+.ac-q-av{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px}
+.ac-q-av li{font-size:14.5px;line-height:1.4;color:var(--t2)}
+.ac-q-av b{display:block;color:var(--t1);font-size:15px;margin-bottom:2px}
+.ac-q-av .avt,.ac-q-av .ap{display:block}
+.ac-q-av .avt::before,.ac-q-av .ap::before{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.ac-q-av .avt::before{content:"BEFORE";background:var(--bad-bg);color:var(--bad-t)}
+.ac-q-av .ap::before{content:"AFTER";background:var(--ok-bg);color:var(--ok-t)}
+.ac-q-teach span{display:block}
 
-.ac-dessous{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ac-dessous .card{background:var(--surf);border:0;box-shadow:4px 6px 0 var(--carton)}
-.ac-dessous b{display:block;font:800 19px/1.2 var(--serif);margin-bottom:6px}
+.ac-dessous{margin-top:40px;background:var(--surf);border-radius:14px;box-shadow:4px 6px 0 var(--carton);padding:6px 22px}
+.ac-dessous summary{flex-wrap:wrap;min-height:56px;color:var(--t1)}
+.ac-dessous summary .h3{margin:0;font:800 21px/1.2 var(--serif)}
+.ac-dessous summary span:last-child{color:var(--t2);font-weight:600;font-size:15px}
+.ac-dessous-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:6px 0 4px}
+.ac-dessous .card{background:var(--surf-2);border:0;box-shadow:none}
+.ac-dessous b{display:block;font:800 18px/1.2 var(--serif);margin-bottom:6px}
 .ac-dessous p{margin:0;color:var(--t2);font-size:15px}
 .ac-dessous a{color:var(--brand);font-weight:700;text-underline-offset:3px}
-.ac-devise{margin:20px 0 0;text-align:center;font-size:28px;color:var(--brand)}
+.ac-devise{margin:14px 0 12px;text-align:center;font-size:26px;color:var(--brand)}
 
-.ac-about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
-.ac-about .card{background:var(--surf);border:0;box-shadow:4px 6px 0 var(--carton)}
-.ac-parcours p{margin:0 0 12px;color:var(--t2);font-size:16px}
-.ac-parcours p:last-child{margin-bottom:0}
-.ac-qui{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.ac-qui img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
-.ac-nom{margin:0;font:800 22px/1.15 var(--serif);letter-spacing:-.02em}
-.ac-role{margin:2px 0 0;color:var(--t2);font-weight:600}
-.ac-fiche dl{margin:0;display:grid;gap:14px}
-.ac-fiche dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);font-weight:700}
-.ac-fiche dd{margin:2px 0 0;font-size:15.5px}
+.ac-about{display:flex;gap:18px;align-items:flex-start;background:var(--surf);border:0;box-shadow:4px 6px 0 var(--carton)}
+.ac-about > img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.ac-about p{margin:0 0 8px;color:var(--t2);font-size:16px}
+.ac-nom{font:800 22px/1.2 var(--serif)!important;letter-spacing:-.02em;color:var(--t1)!important}
+.ac-nom span{display:block;font:600 15px var(--sans);letter-spacing:0;color:var(--t2);margin-top:2px}
+.ac-tech{font-weight:700;color:var(--brand)!important;font-size:15px!important}
+.ac-about .ac-actions{margin-top:10px}
 
 .ac-contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:34px;border-radius:var(--r3);background:var(--nuit);color:#FFF8EC}
 .ac-contact .h2{color:#FFF8EC;max-width:22ch;margin:0 0 8px}
@@ -133,7 +133,7 @@
 .ac-contact .btn.sec{background:#FFF8EC;color:var(--encre);border-color:transparent}
 .ac-contact .btn.fantome{color:#FFF8EC;border-color:rgba(246,231,204,.45);background:transparent}
 .ac-pied{text-align:center;color:var(--t2);font-size:14px;margin:30px 0 6px}
-.sec-h{margin-top:52px}
+.sec-h{margin-top:44px}
 
 @container app (max-width:980px){
   .ac-ouv{grid-template-columns:1fr;padding:30px 26px;position:relative}
@@ -142,10 +142,9 @@
   .ac-ouv > div:first-child{padding-right:min(240px,33%)}
   .ac-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ac-methode{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ac-dessous{grid-template-columns:1fr}
-  .ac-enable{grid-template-columns:1fr}
-  .ac-outils{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ac-outil:last-child{grid-column:1/-1}
+  .ac-dessous-g{grid-template-columns:1fr}
+  .ac-quetes{grid-template-columns:1fr;max-width:680px;margin:0 auto}
+  .ac-q-res{min-height:0}
 }
 @container app (max-width:760px){
   .ac-preuves{display:grid;gap:3px;margin-top:16px}
@@ -159,13 +158,10 @@
   .ac-chiffres{gap:10px;margin-bottom:28px}
   .ac-chiffre{padding:14px 14px 12px}.ac-chiffre b{font-size:28px}.ac-chiffre span{font-size:14px}
   .ac-citation{padding:20px;margin-bottom:30px}
-  .ac-etape{padding:14px}.ac-etape svg.picto{width:40px;height:40px;margin-bottom:8px}.ac-etape h3{font-size:17px}.ac-etape p{font-size:14px}
-  .ac-enable li{padding:10px 12px;font-size:14px}.ac-enable p{font-size:15px}
-  .ac-outils{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 16px 14px 0;margin-right:-16px;scrollbar-width:none}
-  .ac-outils::-webkit-scrollbar{display:none}
-  .ac-outil{flex:0 0 84%;scroll-snap-align:start}
-  .ac-outil:hover{transform:none}
-  .ac-dessous{gap:12px}.ac-dessous .card{padding:16px}
+  .ac-etape{padding:10px 12px;gap:8px}.ac-etape svg.picto{width:34px;height:34px}.ac-etape h3{font-size:15.5px}
+  .ac-q h3{font-size:23px}.ac-q-corps{padding:16px}.ac-q-res{min-height:0}
+  .ac-dessous{padding:4px 16px}.ac-dessous .card{padding:14px}
+  .ac-about{flex-direction:column;gap:10px}
   .ac-portrait{width:112px}
   .ac-portrait .cadre-photo{padding:8px 8px 30px}
   .ac-portrait .legende{font-size:20px;bottom:4px}
@@ -173,31 +169,16 @@
   .ac-ouv .h1{font-size:31px;margin:14px 0 12px}
   .ac-actions{margin-top:18px}
   .ac-ouv .lead{font-size:16px}
-  .ac-about{grid-template-columns:1fr}
   .ac-methode{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ac-av{grid-template-columns:1fr}
-  .ac-enable,.ac-contact{padding:24px 18px}
+  .ac-contact{padding:24px 18px}
   .ac-contact{grid-template-columns:1fr}
 }
-.ac-outil{cursor:pointer}
-.ac-outil h3 a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
-.ac-outil h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.ac-outil h3 a:focus-visible{outline:3px solid var(--cta);outline-offset:3px;border-radius:4px}
 .ac-sur{margin:12px 0 0;font-family:"Press Start 2P",ui-monospace,monospace;font-size:11px;line-height:1.7;letter-spacing:.04em;color:var(--citron)}
 .ac-ouv .ac-sur + .h1{margin-top:10px}
-.ac-swipe{display:none}
-.ac-outils-w{position:relative}
-.ac-histoire{margin:22px 0 0;padding:18px 22px;background:var(--surf);border-radius:14px;box-shadow:4px 6px 0 var(--carton);max-width:820px}
-.ac-histoire p{margin:0;font-size:16px;color:var(--t1)}
-.ac-histoire .main-hand{display:block;margin-top:8px;font-size:22px;color:var(--t2)}
 @container app (max-width:760px){
   .ac-sur{max-width:calc(100% - 118px)}
-  .ac-swipe{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:-6px 0 8px;font:600 22px 'Caveat',cursive;color:var(--cta-t)}
-  .ac-swipe .i{animation:ac-nudge 1.6s ease-in-out infinite}
-  .ac-outils-w::after{content:"";position:absolute;top:0;right:-16px;bottom:14px;width:56px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--page) 85%);transition:opacity .25s}
-  .ac-outils-w.fin::after{opacity:0}
 }
-@keyframes ac-nudge{50%{transform:translateX(5px)}}
 /* The story film, played live: the scenes are drawn in HTML and SVG at 1920x1080 and scaled to the box, so the pixel art
    stays sharp at any size, full screen included. A sharp poster holds the place until the film is loaded. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -228,7 +209,7 @@
   .ac-film-temps{display:none}
   .ac-film-play{width:76px;height:76px;font-size:28px}
 }
-@media (prefers-reduced-motion:reduce){.ac-outil,.ac-outil .aller .i{transition:none}}
+@media (prefers-reduced-motion:reduce){.ac-q-outils a .i{transition:none}}
 </style>
 </head>
 <body data-page="accueil" data-racine="">
@@ -275,127 +256,76 @@
 
   <div class="sec-h" id="methode"><h2 class="h2">How I work</h2><span>Four steps, the same for every team.</span></div>
   <div class="ac-methode">
-    <div class="ac-etape rev"><span class="num">1</span>
-      <svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="36" height="44" rx="4" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><path d="M18 24h20M18 32h16M18 40h18" stroke="#1F1A14" stroke-width="2.5" stroke-linecap="round"/><path d="M44 44l10-26 4 2-10 26-5 3z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/></svg>
-      <h3>Listen to each team</h3><p>I sit with sales, customer care, logistics and order admin, and ask what drives them crazy. Their routine first, the tool later.</p></div>
-    <div class="ac-etape rev"><span class="num">2</span>
-      <svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="30" height="30" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5" transform="rotate(-6 23 25)"/><circle cx="38" cy="36" r="13" fill="#FFF8EC" stroke="#1F1A14" stroke-width="3"/><path d="M47 45l10 10" stroke="#1F1A14" stroke-width="5" stroke-linecap="round"/><path d="M33 36h10" stroke="#C42E57" stroke-width="3" stroke-linecap="round"/></svg>
-      <h3>Spot the friction</h3><p>The blocking step, the repetitive task, the data typed twice. I pick the one that costs the most, not the one that looks fun.</p></div>
-    <div class="ac-etape rev"><span class="num">3</span>
-      <svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="46" width="16" height="12" rx="2" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><rect x="34" y="46" width="16" height="12" rx="2" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/></svg>
-      <h3>Build the tool with AI</h3><p>Small and focused, plugged into the CRM and the tools the team already has. AI brings the speed; every fix is proven before it ships.</p></div>
-    <div class="ac-etape rev"><span class="num">4</span>
-      <svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="34" rx="3" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/><path d="M14 18h22M14 26h30M14 34h16" stroke="#FFF8EC" stroke-width="3" stroke-linecap="round"/><path d="M48 30l4 4 6-8" stroke="#FFC83D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="52" r="6" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><circle cx="44" cy="52" r="6" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5"/></svg>
-      <h3>Teach the team</h3><p>I train people on the tool and on AI itself, write the guides, and watch real use.</p></div>
+    <div class="ac-etape"><span class="num">1</span><svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="36" height="44" rx="4" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><path d="M18 24h20M18 32h16M18 40h18" stroke="#1F1A14" stroke-width="2.5" stroke-linecap="round"/><path d="M44 44l10-26 4 2-10 26-5 3z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Listen to each team</h3></div>
+    <div class="ac-etape"><span class="num">2</span><svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="30" height="30" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5" transform="rotate(-6 23 25)"/><circle cx="38" cy="36" r="13" fill="#FFF8EC" stroke="#1F1A14" stroke-width="3"/><path d="M47 45l10 10" stroke="#1F1A14" stroke-width="5" stroke-linecap="round"/><path d="M33 36h10" stroke="#C42E57" stroke-width="3" stroke-linecap="round"/></svg><h3>Spot the friction</h3></div>
+    <div class="ac-etape"><span class="num">3</span><svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="46" width="16" height="12" rx="2" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><rect x="34" y="46" width="16" height="12" rx="2" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/></svg><h3>Build the tool with AI</h3></div>
+    <div class="ac-etape"><span class="num">4</span><svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="34" rx="3" fill="#1D6B45" stroke="#1F1A14" stroke-width="2.5"/><path d="M14 18h22M14 26h30M14 34h16" stroke="#FFF8EC" stroke-width="3" stroke-linecap="round"/><path d="M48 30l4 4 6-8" stroke="#FFC83D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="52" r="6" fill="#FFC83D" stroke="#1F1A14" stroke-width="2.5"/><circle cx="44" cy="52" r="6" fill="#FF7A45" stroke="#1F1A14" stroke-width="2.5"/></svg><h3>Teach the team</h3></div>
   </div>
-  <div class="ac-equipes rev"><span class="t">Teams I've worked with:</span><span class="ac-equipe">Sales</span><span class="ac-equipe">Account management</span><span class="ac-equipe">Customer care</span><span class="ac-equipe">Logistics</span><span class="ac-equipe">Order admin</span></div>
-  <section class="ac-enable rev" id="enablement" aria-labelledby="enable-t">
-    <div>
-      <span class="eyebrow">AI enablement</span>
-      <h2 class="h2" id="enable-t">What teaching looks like</h2>
-      <p>Sitting with each team, learning its routine, and showing people how AI can take the dull part of their day off their hands.</p>
-      <span class="main-hand">I explain it the way a salesperson would: what it saves you, then how.</span>
-    </div>
-    <ul>
-      <li><b>Learn each team's routine</b>I shadow the people who do the work before I suggest anything, so the tool fits their day instead of the other way round.</li>
-      <li><b>Train people on AI and on the tools</b>Hands-on sessions, then the team runs it alone; questions come back to me and improve the next version.</li>
-      <li><b>Write the training material</b>An onboarding academy for newcomers, with a five-day path and tracks per role.</li>
-    </ul>
-  </section>
-  <figure class="ac-histoire rev"><p>Months after launch, I checked real use and found the online signature had stopped being used: customers were sent down another path. I put it back on the customer's path.</p><figcaption class="main-hand">Lesson: a tool isn't done when it ships, it's done when people use it.</figcaption></figure>
+  <div class="ac-equipes"><span class="t">Teams I've worked with:</span><span class="ac-equipe">Sales</span><span class="ac-equipe">Account management</span><span class="ac-equipe">Customer care</span><span class="ac-equipe">Logistics</span><span class="ac-equipe">Order admin</span></div>
 
   <div class="sep-px" aria-hidden="true"></div>
-  <div class="sec-h" id="outils"><h2 class="h2" id="demos">Quest log</h2><span>Nine problems my teams had, nine tools that fixed them. Each demo runs on made-up data.</span></div>
-  <p class="ac-swipe" aria-hidden="true">Swipe for the next quests<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></p>
-  <div class="ac-outils-w"><div class="ac-outils">
-    <article class="ac-outil rev" data-href="demos/devis/">
-      <img class="ac-vign" src="img/vignette-devis.jpg" alt="Screenshot of the quote demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
+  <div class="sec-h" id="outils"><h2 class="h2" id="demos">Quest log</h2><span>Three things I built for my teams. Every tool opens a demo on made-up data.</span></div>
+  <div class="ac-quetes">
+    <article class="ac-q rev">
+      <img class="ac-vign" src="img/vignette-hub.jpg" alt="Screenshot of the hub demo, made-up data" width="640" height="360" loading="lazy">
+      <div class="ac-q-corps">
         <span class="quete">QUEST 01<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/devis/">The quote that took a day</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">A quote the customer adjusts and signs</span><span class="ac-pour ">Sales</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>A PDF quote, fixed over the phone, a CRM updated by hand.</p>
-        <p class="ac-l"><span class="et ap">After</span>The customer adjusts and signs online; CRM, chat and tasks follow.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/salon/">
-      <img class="ac-vign" src="img/vignette-salon.jpg" alt="Screenshot of the Trade-show app demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
+        <h3>The central sales hub</h3>
+        <p class="ac-q-res"><b>10+ tools</b> gathered in one app: every team starts its day from the same screen and the same number.</p>
+        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/hub/">Who to call<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/ventes/">One number<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/assistant/">Assistant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/devis/">Quote to signature<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/parcours/">Quote to account<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+        <details class="ac-q-plus"><summary>Before and after, tool by tool</summary>
+          <ul class="ac-q-av">
+            <li><b>Hub</b><span class="avt">Ten screens, the same number counted four ways.</span><span class="ap">One app with a ranked &ldquo;Today&rdquo; queue for each person.</span></li>
+            <li><b>Sales dashboard</b><span class="avt">Recurring revenue recounted by hand every month.</span><span class="ap">One screen that reconciles CRM and billing, gap by gap.</span></li>
+            <li><b>Quote</b><span class="avt">A PDF quote, fixed over the phone, a CRM updated by hand.</span><span class="ap">The customer adjusts and signs online; CRM, chat and tasks follow.</span></li>
+            <li><b>Quote to account</b><span class="avt">Customer details typed again after every signature.</span><span class="ap">One chain from signature to account, with checks against the wrong customer.</span></li>
+            <li><b>Assistant</b><span class="avt">The same questions every day, and chatbots that invent answers.</span><span class="ap">It cites sources, says &ldquo;I don't know&rdquo;, learns from validated answers.</span></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="ac-q rev">
+      <img class="ac-vign" src="img/vignette-prospection.jpg" alt="Screenshot of the prospecting desk demo, made-up data" width="640" height="360" loading="lazy">
+      <div class="ac-q-corps">
         <span class="quete">QUEST 02<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/salon/">The cards lost at the show</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">Trade-show app</span><span class="ac-pour ">Sales</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>No network on the stand, cards lost, contacts entered a week later.</p>
-        <p class="ac-l"><span class="et ap">After</span>Offline capture, each card kept until it is sent, reviewed before the CRM.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/prospection/">
-      <img class="ac-vign" src="img/vignette-prospection.jpg" alt="Screenshot of the Prospecting desk demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
+        <h3>The prospecting tools</h3>
+        <p class="ac-q-res"><b>58 of 58</b> trade-show leads captured with no network on the stand, and a call queue ranked by buying signals.</p>
+        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/prospection/">Prospecting desk<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/salon/">Trade-show app<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><span>LinkedIn &amp; email</span></li><li><a href="demos/catalogue/">Catalogue<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+        <details class="ac-q-plus"><summary>Before and after, tool by tool</summary>
+          <ul class="ac-q-av">
+            <li><b>Prospecting desk</b><span class="avt">More time finding who to call than calling.</span><span class="ap">Call queues ranked by buying signals and public tenders, AI drafts reviewed before sending.</span></li>
+            <li><b>Trade-show app</b><span class="avt">No network on the stand, cards lost, contacts entered a week later.</span><span class="ap">Offline capture, each card kept until it is sent, reviewed before the CRM.</span></li>
+            <li><b>Sequences</b><span class="avt">Every message written from scratch.</span><span class="ap">LinkedIn and email sequences in my own tone, drafted with AI and reviewed before they go.</span></li>
+            <li><b>Catalogue</b><span class="avt">A PDF catalogue nobody reads to the end.</span><span class="ap">A guided catalogue that tells the salesperson when the visitor is ready.</span></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="ac-q rev">
+      <img class="ac-vign" src="img/vignette-academy.jpg" alt="Screenshot of the team academy demo, made-up data" width="640" height="360" loading="lazy">
+      <div class="ac-q-corps">
         <span class="quete">QUEST 03<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/prospection/">Who do I call today?</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">Prospecting desk</span><span class="ac-pour ">Sales</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>More time finding who to call than calling.</p>
-        <p class="ac-l"><span class="et ap">After</span>A queue ranked by buying signals, AI drafts reviewed before sending.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/hub/">
-      <img class="ac-vign" src="img/vignette-hub.jpg" alt="Screenshot of the One hub for every team demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
-        <span class="quete">QUEST 04<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/hub/">Ten screens, four different numbers</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">One hub for every team</span><span class="ac-pour o">All teams</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>Ten tools, and the same number counted four ways.</p>
-        <p class="ac-l"><span class="et ap">After</span>One app with a ranked queue for each person, every team.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/assistant/">
-      <img class="ac-vign" src="img/vignette-assistant.jpg" alt="Screenshot of the assistant demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
-        <span class="quete">QUEST 05<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/assistant/">The same question, ten times a week</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">An assistant that learns</span><span class="ac-pour o">All teams</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>The same questions every day, and chatbots that invent answers.</p>
-        <p class="ac-l"><span class="et ap">After</span>It cites sources, says “I don't know”, learns from validated answers.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/parcours/">
-      <img class="ac-vign" src="img/vignette-parcours.jpg" alt="Screenshot of the From quote to customer account demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
-        <span class="quete">QUEST 06<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/parcours/">Typed three times after every signature</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">From quote to customer account</span><span class="ac-pour o">Order admin</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>Customer details typed again after every signature.</p>
-        <p class="ac-l"><span class="et ap">After</span>One chain from signature to account, with checks against the wrong customer.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/ventes/">
-      <img class="ac-vign" src="img/vignette-ventes.jpg" alt="Screenshot of the Sales dashboard demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
-        <span class="quete">QUEST 07<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/ventes/">The monthly recount</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">Sales dashboard</span><span class="ac-pour ">Sales</span><span class="ac-pour o">Management</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>Recurring revenue recounted by hand every month.</p>
-        <p class="ac-l"><span class="et ap">After</span>One screen that reconciles CRM and billing, gap by gap.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/catalogue/">
-      <img class="ac-vign" src="img/vignette-catalogue.jpg" alt="Screenshot of the Living catalogue demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
-        <span class="quete">QUEST 08<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/catalogue/">The catalogue nobody read</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">Living catalogue</span><span class="ac-pour ">Sales</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>A PDF catalogue nobody reads to the end.</p>
-        <p class="ac-l"><span class="et ap">After</span>A guided catalogue that tells the salesperson when the visitor is ready.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-    <article class="ac-outil rev" data-href="demos/academy/">
-      <img class="ac-vign" src="img/vignette-academy.jpg" alt="Screenshot of the Onboarding academy demo, made-up data" width="640" height="360" loading="lazy">
-      <div class="ac-corps">
-        <span class="quete">QUEST 09<span class="badge-px">LIVE</span></span>
-        <div class="l1"><h3><a href="demos/academy/">Learning on the job</a></h3><span class="ac-pour" style="background:var(--surf-2);color:var(--t2)">Onboarding academy</span><span class="ac-pour o">All teams</span><span class="ac-pour">New hires</span></div>
-        <p class="ac-l"><span class="et avt">Before</span>New hires learned on the job, asked the same questions and hunted for the right answers.</p>
-        <p class="ac-l"><span class="et ap">After</span>A five-day path per role: short lessons, quizzes, objection handling and templates whose figures come from the tools.</p>
-        <span class="aller">Try it<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </div></article>
-  </div></div>
+        <h3>The team academy</h3>
+        <p class="ac-q-res">Onboarding and ongoing training for every department, plus a place to ask what nobody has answered yet.</p>
+        <ul class="ac-q-outils" aria-label="Tools in this quest, each opens its demo"><li><a href="demos/academy/">Onboarding by team<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/academy/">Ongoing training<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="demos/assistant/">Open questions<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ul>
+        <details class="ac-q-plus"><summary>What teaching looks like</summary>
+          <ul class="ac-q-av ac-q-teach">
+            <li><b>Learn each team's routine</b><span>I shadow the people who do the work before I suggest anything, so the tool fits their day.</span></li>
+            <li><b>Train people on AI and on the tools</b><span>Hands-on sessions, then the team runs it alone; their questions improve the next version.</span></li>
+            <li><b>One academy, every department</b><span>Each team builds its own onboarding path and keeps training on it: short lessons, quizzes, objection handling and templates whose figures come from the tools.</span></li>
+            <li><b>Ask what nobody has answered yet</b><span>A question the academy can't answer is kept, answered by the right person, then added for the next one.</span></li>
+            <li><b>Check real use</b><span>Months after launch, I found the online signature had stopped being used and put it back on the customer's path. A tool is done when people use it.</span></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
 
   <section class="ac-film" id="film" aria-labelledby="film-t">
     <div class="sec-h"><h2 class="h2" id="film-t">My approach in 50 seconds</h2><span>Listen, build, teach: how I work, told as a little pixel-art quest.</span></div>
     <div class="ac-film-cadre" id="ac-film">
       <div class="ac-film-ecran" id="ac-film-ecran">
-        <img class="ac-film-poster" id="ac-film-poster" src="film/poster.png" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <img class="ac-film-poster" id="ac-film-poster" src="film/poster.png" width="1920" height="1080" alt="" decoding="async">
         <div class="ac-film-scene" id="ac-film-scene" aria-hidden="true" hidden></div>
         <button class="ac-film-play" type="button" id="ac-film-play" aria-label="Play the 50-second film">&#9654;&#xFE0E;</button>
         <noscript><video controls playsinline preload="none" poster="film/poster.png" src="video/story-hd.mp4"></video></noscript>
@@ -412,32 +342,24 @@
   </section>
 
   <div class="sep-px" aria-hidden="true"></div>
-  <div class="sec-h" id="dessous"><h2 class="h2">Under the hood</h2><span>For the technical readers: how I keep AI-built tools honest.</span></div>
-  <div class="ac-dessous">
-    <div class="card rev"><b>Every fix is proven before it ships</b><p>Each fix comes with a test that fails on the old code. 370+ automated test suites run before every release, and a rollback takes under ten minutes. <a href="https://github.com/goncalves-jonathan/portfolio/tree/main/tests" target="_blank" rel="noopener">See a sample of the tests</a> (3 public samples; the 370+ suites run on the private codebase).</p></div>
-    <div class="card rev"><b>AI as a teammate, with guardrails</b><p>A lead AI session hands work to parallel ones; safety hooks refuse risky actions; nothing customer-facing is sent without a human review. <a href="demos/methode/">Try to ship a risky change</a>.</p></div>
-    <div class="card rev"><b>Data that stays where it belongs</b><p>Connected to the CRM, the ERP and the team chat with no double entry, limited access and secrets kept out of the code.</p></div>
-  </div>
-  <p class="ac-devise main-hand">I bring the sales judgement, AI brings the speed, tests keep it honest.</p>
-
-  <div class="sec-h" id="about"><h2 class="h2">About me</h2><span>The short version of my CV.</span></div>
-  <section class="ac-about">
-    <div class="card ac-parcours rev">
-      <div class="ac-qui">
-        <img src="photo.jpg" alt="" aria-hidden="true" width="72" height="72">
-        <div><p class="ac-nom">Jonathan Goncalves</p><p class="ac-role">AI Enablement &amp; Automation · Revenue Operations</p></div>
-      </div>
-      <p>I've worked in sales for 10+ years, and I'm based in Barcelona. I lead B2B sales for a social-mission company and build the tools my teams use.</p>
-      <p>Including people with disabilities is part of the job there. It's also why I make tools simple enough for everyone.</p>
-      <p>Along the way I became the person colleagues come to when something is slow or repetitive.</p>
+  <details class="ac-dessous" id="dessous">
+    <summary><span class="h3">Under the hood</span><span>For technical readers: how I keep AI-built tools honest.</span></summary>
+    <div class="ac-dessous-g">
+      <div class="card"><b>Every fix is proven before it ships</b><p>Each fix comes with a test that fails on the old code. 370+ automated test suites run before every release, and a rollback takes under ten minutes. <a href="https://github.com/goncalves-jonathan/portfolio/tree/main/tests" target="_blank" rel="noopener">See a sample of the tests</a> (3 public samples; the 370+ suites run on the private codebase).</p></div>
+      <div class="card"><b>AI as a teammate, with guardrails</b><p>A lead AI session hands work to parallel ones; safety hooks refuse risky actions; nothing customer-facing is sent without a human review. <a href="demos/methode/">Try to ship a risky change</a>.</p></div>
+      <div class="card"><b>Data that stays where it belongs</b><p>Connected to the CRM, the ERP and the team chat with no double entry, limited access and secrets kept out of the code.</p></div>
     </div>
-    <div class="card ac-fiche rev">
-      <dl>
-        <div><dt>Status</dt><dd>Open to AI enablement, automation, RevOps and GTM engineering roles.</dd></div>
-        <div><dt>Based in</dt><dd>Barcelona, Spain · EU citizen · on-site, hybrid or remote</dd></div>
-        <div><dt>Languages</dt><dd>French (native) · English (C2) · Spanish (B2, daily use at work)</dd></div>
-        <div><dt>Works with</dt><dd>Claude &amp; Claude Code · HubSpot · Odoo · REST APIs · JavaScript · SQL</dd></div>
-      </dl>
+    <p class="ac-devise main-hand">I bring the sales judgement, AI brings the speed, tests keep it honest.</p>
+  </details>
+
+  <div class="sec-h" id="about"><h2 class="h2">About me</h2></div>
+  <section class="card ac-about">
+    <img src="photo.jpg" alt="" aria-hidden="true" width="72" height="72">
+    <div>
+      <p class="ac-nom">Jonathan Goncalves <span>AI Enablement &amp; Automation · Revenue Operations</span></p>
+      <p>10+ years in sales. I lead B2B sales for a social-mission company in Barcelona and build the tools my teams use.</p>
+      <p>Including people with disabilities is part of the job there: it's why I keep tools simple enough for everyone.</p>
+      <p class="ac-tech">Claude &amp; Claude Code · HubSpot · Odoo · REST APIs · JavaScript · SQL</p>
       <div class="ac-actions">
         <a class="btn primary" href="cv/Jonathan_Goncalves_CV.pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Download my CV (PDF)</a>
         <a class="btn sec" href="https://www.linkedin.com/in/jonathan-goncalves-736919170" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a>
@@ -463,23 +385,6 @@
 </main>
 <script src="commun/cadre.js?v=20261203a"></script>
 <script>
-// Quest cards: only the title is a link (one tab stop); the whole card is clickable with the mouse or a tap.
-(function(){
-  document.querySelectorAll('.ac-outil[data-href]').forEach(function(c){
-    c.addEventListener('click', function(e){
-      if (e.target.closest('a')) return;
-      var sel = window.getSelection && window.getSelection().toString(); if (sel) return;
-      var a = c.querySelector('h3 a'); if (!a) return;
-      a.dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true, ctrlKey:e.ctrlKey, metaKey:e.metaKey, shiftKey:e.shiftKey }));
-    });
-  });
-  // Swipe hint on phones: the fade on the right edge goes away once the last card is reached.
-  var rail = document.querySelector('.ac-outils'), w = document.querySelector('.ac-outils-w'), hint = document.querySelector('.ac-swipe');
-  if (rail && w){
-    var maj = function(){ w.classList.toggle('fin', rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8); if (hint && rail.scrollLeft > 20) hint.style.visibility = 'hidden'; };
-    rail.addEventListener('scroll', maj, { passive:true }); window.addEventListener('resize', maj); maj();
-  }
-})();
 // "Copy" puts the address on the clipboard; the mailto link next to it stays as it is.
 (function(){ var a = document.getElementById('ac-mail'), b = document.getElementById('ac-copy'), etat = document.getElementById('ac-copy-etat'); if (!a || !b) return;
   var m = a.dataset.u + '@' + a.dataset.d, lib = b.querySelector('span'), t;
