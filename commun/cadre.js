@@ -209,7 +209,7 @@ var titre = d.titre || 'Home';
 barre.classList.add('nav');
 barre.innerHTML = (page === 'accueil'
     ? '<a class="nav-logo" href="' + racine + 'index.html">Jonathan<span>.</span></a>'
-    : '<a class="nav-retour" href="' + racine + 'index.html#outils" aria-label="Back to quests">' + ico('i-back', 's') + '<span>Back to quests</span></a>') +
+    : '<a class="nav-retour" href="' + racine + 'index.html#outils" aria-label="Back to all apps">' + ico('i-back', 's') + '<span>All apps</span></a>') +
   (d.coulisses ? '<button class="btn sec sm btn-coulisses" type="button" aria-expanded="false">' + ico('i-layers', 's') + '<span class="lib">Behind the scenes</span> <span class="cnt">0</span></button>' : '') +
   '<nav class="nav-liens" aria-label="Sections"><a href="' + racine + 'index.html#outils">Work</a><a href="' + racine + 'index.html#about">About</a>' +
   '<a class="nav-contact btn-contact" href="' + racine + 'index.html#contact">Contact</a>' +
@@ -303,7 +303,7 @@ reveler();
   var riche = !!q.chiffres;
   var garde = [].slice.call(tete.querySelectorAll('button,[id]'));
   tete.className = 'ecran-tete qb' + (q.photo ? ' qb-photo' : '');
-  tete.innerHTML = '<div><span class="quete">' + (q.label ? esc(q.label) : 'QUEST ' + (q.n < 10 ? '0' : '') + q.n + '<span class="badge-px">LIVE</span>') + '</span>' +
+  tete.innerHTML = '<div><span class="quete">' + (q.label ? esc(q.label) : 'APP ' + (q.n < 10 ? '0' : '') + q.n + '<span class="badge-px">LIVE</span>') + '</span>' +
     '<h1 class="h1">' + q.t + '</h1><p class="lead">' + esc(q.p) + '</p></div>' +
     (q.photo ? '<figure class="qb-polaroid"><div class="cadre-photo"><img src="' + racine + q.photo.img + '" alt="" width="640" height="360"></div>' +
       '<span class="legende">' + esc(q.photo.legende) + '</span>' + AUTOCOLLANT.replace('class="fruit"', 'class="fruit"') + '</figure>' : '');
@@ -319,7 +319,7 @@ reveler();
     if (q.citation){ var ci = document.createElement('figure'); ci.className = 'cs-citation rev';
       ci.innerHTML = '<span class="scotch" aria-hidden="true"></span><span class="cs-n">WHAT I KEPT HEARING</span><p>\u201c' + esc(q.citation.t) + '\u201d</p>' + (q.citation.qui ? '<figcaption>\u2014 ' + esc(q.citation.qui) + '</figcaption>' : ''); poser(ci); }
     var et = document.createElement('section'); et.className = 'cs-quest';
-    et.innerHTML = '<div class="sec-h"><h2 class="h2">How this quest went</h2><span>The same four steps as every tool.</span></div>' +
+    et.innerHTML = '<div class="sec-h"><h2 class="h2">How it was built</h2><span>The same four steps as every tool.</span></div>' +
       '<div class="cs-etapes4">' + etape(1, 'LISTEN', q.listen) + etape(2, 'SPOT THE FRICTION', q.blocker) + etape(3, 'BUILD', q.build) + '</div>' +
       (q.equipes ? '<div class="cs-equipes"><span class="t">Teams involved:</span>' + q.equipes.map(function(x){ return '<span class="cs-equipe">' + esc(x) + '</span>'; }).join('') + '</div>' : '');
     if (!q.epure) poser(et);
@@ -386,13 +386,13 @@ reveler();
   var cles = Object.keys(QUETES).sort(function(a, c){ return (QUETES[a].n || 99) - (QUETES[c].n || 99); });
   function etiquette(k){
     var q = QUETES[k], t = q.t.replace(/<[^>]+>/g, '');
-    return (q.n ? 'Quest ' + (q.n < 10 ? '0' : '') + q.n + ' · ' : '') + t;
+    return (q.n ? 'App ' + (q.n < 10 ? '0' : '') + q.n + ' · ' : '') + t;
   }
   function hrefDe(k){ var p = PAGES.filter(function(x){ return x.id === k; })[0]; return racine + p.href; }
   var i = cles.indexOf(page);
-  var avant = i > 0 ? { href:hrefDe(cles[i - 1]), t:etiquette(cles[i - 1]) } : { href:racine + 'index.html#outils', t:'All quests' };
+  var avant = i > 0 ? { href:hrefDe(cles[i - 1]), t:etiquette(cles[i - 1]) } : { href:racine + 'index.html#outils', t:'All apps' };
   var apres = i >= 0 && i < cles.length - 1 ? { href:hrefDe(cles[i + 1]), t:etiquette(cles[i + 1]) } : { href:racine + 'index.html#contact', t:'Contact' };
-  var nav = document.createElement('nav'); nav.className = 'hi-nav'; nav.setAttribute('aria-label', 'Previous and next quest');
+  var nav = document.createElement('nav'); nav.className = 'hi-nav'; nav.setAttribute('aria-label', 'Previous and next app');
   nav.innerHTML =
     '<a class="hi-nav-a av" href="' + avant.href + '">' + ico('i-back', 's') + '<span><small>Previous</small><b>' + esc(avant.t) + '</b></span></a>' +
     '<a class="hi-nav-a ap" href="' + apres.href + '"><span><small>Next</small><b>' + esc(apres.t) + '</b></span>' + ico('i-arrow', 's') + '</a>';
