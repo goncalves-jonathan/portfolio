@@ -111,13 +111,13 @@
 .ac-q-outils a{background:var(--brand-soft);color:var(--brand-soft-t);text-decoration:none}
 .ac-q-outils a .i{width:12px;height:12px;transition:transform .2s}
 .ac-q-outils a:hover{text-decoration:underline;text-underline-offset:3px}.ac-q-outils a:hover .i{transform:translateX(2px)}
-.ac-q-outils a:focus-visible,.ac-q-plus summary:focus-visible,.ac-dessous summary:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.ac-q-outils a:focus-visible,.ac-q-plus summary:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
 .ac-q-outils span{background:var(--surf-2);color:var(--t2)}
 .ac-q-plus{border-top:1px solid var(--line);padding-top:4px;margin-top:auto}
-.ac-q-plus summary,.ac-dessous summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;color:var(--brand)}
-.ac-q-plus summary::-webkit-details-marker,.ac-dessous summary::-webkit-details-marker{display:none}
-.ac-q-plus summary::before,.ac-dessous summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--brand-soft);color:var(--brand-soft-t);font-weight:800;flex:none}
-.ac-q-plus[open] summary::before,.ac-dessous[open] summary::before{content:"\2212"}
+.ac-q-plus summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;color:var(--brand)}
+.ac-q-plus summary::-webkit-details-marker{display:none}
+.ac-q-plus summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--brand-soft);color:var(--brand-soft-t);font-weight:800;flex:none}
+.ac-q-plus[open] summary::before{content:"\2212"}
 .ac-q-av{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px}
 .ac-q-av li{font-size:14.5px;line-height:1.4;color:var(--t2)}
 .ac-q-av b{display:block;color:var(--t1);font-size:15px;margin-bottom:2px}
@@ -127,15 +127,51 @@
 .ac-q-av .ap::before{content:"AFTER";background:var(--ok-bg);color:var(--ok-t)}
 .ac-q-teach span{display:block}
 
-.ac-dessous{margin-top:40px;background:var(--surf);border-radius:14px;box-shadow:4px 6px 0 var(--carton);padding:6px 22px}
-.ac-dessous summary{flex-wrap:wrap;min-height:56px;color:var(--t1)}
-.ac-dessous summary .h3{margin:0;font:800 21px/1.2 var(--serif)}
-.ac-dessous summary span:last-child{color:var(--t2);font-weight:600;font-size:15px}
-.ac-dessous-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:6px 0 4px}
-.ac-dessous .card{background:var(--surf-2);border:0;box-shadow:none}
-.ac-dessous b{display:block;font:800 18px/1.2 var(--serif);margin-bottom:6px}
-.ac-dessous p{margin:0;color:var(--t2);font-size:15px}
-.ac-dessous a{color:var(--brand);font-weight:700;text-underline-offset:3px}
+.ac-verif{color:var(--citron);font-weight:700;text-underline-offset:3px}
+.ac-wf{margin-top:8px}
+.wf-boite{background:var(--surf);border-radius:14px;box-shadow:4px 6px 0 var(--carton);padding:16px 20px 20px}
+.wf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.wf-tabs button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--brand-line);background:transparent;color:var(--brand);font:700 14.5px var(--sans);cursor:pointer}
+.wf-tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.wf-tabs button:focus-visible,.wf-liens a:focus-visible,.ac-preuve-g a:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.js-wf .wf-p[hidden]{display:none}
+.wf-p + .wf-p{margin-top:26px}.js-wf .wf-p + .wf-p{margin-top:0}
+.wf-h{margin:0 0 12px;font:800 21px/1.2 var(--serif);letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-flux{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px}
+.wf-flux .n{position:relative;background:var(--surf-2);border-radius:12px;padding:10px 12px 12px;font-size:14px;line-height:1.35;color:var(--t1)}
+.wf-flux .n + .n::before{content:"";position:absolute;left:-17px;top:50%;width:12px;height:12px;margin-top:-6px;border-top:3px solid var(--cta);border-right:3px solid var(--cta);transform:rotate(45deg)}
+.wf-flux .k{display:block;font:800 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.wf-flux .trig{background:#FFF1C2}.wf-flux .trig .k{color:#8A5A00}
+.wf-flux .res{background:var(--brand);color:var(--on-brand);font-weight:700}.wf-flux .res .k{color:#CDE8D5}
+.wf-liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ac-build{margin-top:40px}
+.ac-preuve-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ac-preuve-g .card{display:flex;flex-direction:column}
+.ac-preuve-g b{display:block;font:800 18px/1.2 var(--serif);margin-bottom:6px}
+.ac-preuve-g p{margin:0;color:var(--t2);font-size:15px}
+.ac-preuve-g .lien{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.ac-preuve-g .lien a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--brand);font-weight:700;text-underline-offset:3px}
+.ac-preuve-g .lien .i{width:14px;height:14px}
+@container app (max-width:1100px){.ac-preuve-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container app (max-width:980px){
+  .wf-flux{grid-auto-flow:row;grid-auto-columns:auto;gap:18px}
+  .wf-flux .n + .n::before{left:22px;top:-15px;margin-top:0;transform:rotate(135deg)}
+  .wf-flux .k{display:inline;margin:0 6px 0 0}
+}
+@container app (max-width:760px){
+  .wf-boite{padding:14px}
+  .wf-tabs button{font-size:13.5px;padding:6px 11px}
+  .wf-h{font-size:19px}
+  .wf-flux{gap:12px}
+  .wf-flux .n{padding:7px 10px 8px;font-size:14.5px}
+  .wf-flux .k{display:inline;margin:0 6px 0 0}
+  .wf-flux .n + .n::before{top:-11px;width:9px;height:9px;border-width:2.5px}
+  .wf-liens{gap:8px}
+  .wf-liens .btn{flex:1 1 auto;justify-content:center;min-height:44px;padding:8px 12px;font-size:14.5px}
+  .wf-liens .btn.primary{flex-basis:100%}
+  .ac-preuve-g{gap:10px}.ac-preuve-g .card{padding:14px}.ac-preuve-g p{font-size:14.5px}
+  .ac-preuve-g{grid-template-columns:1fr}
+}
 .ac-devise{margin:14px 0 12px;text-align:center;font-size:26px;color:var(--brand)}
 
 .ac-about{display:flex;gap:18px;align-items:flex-start;background:var(--surf);border:0;box-shadow:4px 6px 0 var(--carton)}
@@ -161,7 +197,6 @@
   .ac-ouv > div:first-child{padding-right:min(240px,33%)}
   .ac-chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ac-methode{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ac-dessous-g{grid-template-columns:1fr}
   .ac-quetes{grid-template-columns:1fr;max-width:680px;margin:0 auto}
   .ac-q-res{min-height:0}
 }
@@ -179,7 +214,6 @@
   .ac-citation{padding:20px;margin-bottom:30px}
   .ac-etape{padding:10px 12px;gap:8px}.ac-etape svg.picto{width:34px;height:34px}.ac-etape h3{font-size:15.5px}
   .ac-q h3{font-size:23px}.ac-q-corps{padding:16px}.ac-q-res{min-height:0}
-  .ac-dessous{padding:4px 16px}.ac-dessous .card{padding:14px}
   .ac-about{flex-direction:column;gap:10px}
   .ac-portrait{width:112px}
   .ac-portrait .cadre-photo{padding:8px 8px 30px}
@@ -240,7 +274,7 @@
       <p class="ac-sur">Listen. Build. Teach.</p>
       <h1 class="h1" id="titre">I build AI tools and automations <em>for the teams around me</em>.</h1>
       <p class="lead">Sales, account management, customer care, order admin: I listen to each team, spot what slows them down, build the fix with AI, then teach people to use it. I still sell B2B, so I feel the friction first.</p>
-      <p class="lead">Try to break a demo: the data is made up, the logic is real.</p>
+      <p class="lead">Try to break a demo: the data is made up, the logic is real, and <a class="ac-verif" href="#build">the code and tests are public</a>.</p>
       <div class="ac-actions">
         <a class="btn primary lg" href="#outils">See the tools<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn sec lg" id="ac-film-go" href="#film">&#9654;&#xFE0E; My approach in 50 seconds</a>
@@ -256,7 +290,7 @@
       <svg class="fruit" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 20c-6-5-16-6-22 0s-8 18-4 28 12 22 20 22c4 0 5-2 6-2s2 2 6 2c8 0 16-12 20-22s2-22-4-28-16-5-22 0z" fill="#C42E57" stroke="#1F1A14" stroke-width="3"/><path d="M40 20c0-7 3-12 10-14" fill="none" stroke="#1F1A14" stroke-width="3" stroke-linecap="round"/><path d="M44 12c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#3DAA67" stroke="#1F1A14" stroke-width="2.5"/><path d="M26 32c-3 4-4 9-3 14" fill="none" stroke="#FFF8EC" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
     </figure>
   </section>
-  <p class="ac-faits">Barcelona · EU citizen · French (native), English (C2), Spanish (B2) · On-site, hybrid or remote</p>
+  <p class="ac-faits">Barcelona · EU citizen · French (native), English (C2), Spanish (B2) · On-site or hybrid</p>
 
   <div class="ac-chiffres" aria-label="Key figures">
     <div class="ac-chiffre"><b>~€0.9M</b><span>annual recurring revenue signed since 2025</span></div>
@@ -340,6 +374,26 @@
     </article>
   </div>
 
+<div class="sep-px" aria-hidden="true"></div>
+  <section class="ac-wf" id="workflows" aria-labelledby="wf-titre">
+    <div class="sec-h"><h2 class="h2" id="wf-titre">Workflows, step by step</h2><span>How the automations actually run. Each one opens in a demo and links to its code and tests.</span></div>
+    <div class="wf-boite">
+      <div class="wf-tabs" role="tablist" aria-label="Workflows"><button type="button" role="tab" id="wf-t-devis" aria-controls="wf-p-devis" aria-selected="true">Quote &rarr; account</button><button type="button" role="tab" id="wf-t-salon" aria-controls="wf-p-salon" aria-selected="false" tabindex="-1">Trade show &rarr; CRM</button><button type="button" role="tab" id="wf-t-prosp" aria-controls="wf-p-prosp" aria-selected="false" tabindex="-1">Signal &rarr; call</button><button type="button" role="tab" id="wf-t-assist" aria-controls="wf-p-assist" aria-selected="false" tabindex="-1">Question &rarr; answer</button><button type="button" role="tab" id="wf-t-ventes" aria-controls="wf-p-ventes" aria-selected="false" tabindex="-1">One revenue number</button></div>
+      <div class="wf-p" role="tabpanel" id="wf-p-devis" aria-labelledby="wf-t-devis"><h3 class="wf-h">From signed quote to customer account <i class="tg au">Automation</i></h3><ol class="wf-flux"><li class="n trig"><span class="k">Trigger</span>The customer adjusts the quote and signs online</li><li class="n"><span class="k">Step 1</span>Price recomputed with the same rules as the sales tool</li><li class="n"><span class="k">Step 2</span>A send key built from the content: a double click never creates two deals</li><li class="n"><span class="k">Step 3</span>CRM deal marked won, a card in the team chat, tasks created</li><li class="n"><span class="k">Step 4</span>Account form prefilled, checked against the wrong customer</li><li class="n res"><span class="k">Result</span>Nothing retyped between signature and account</li></ol><div class="wf-liens"><a class="btn primary" href="demos/devis/">Run it in the demo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/demos/devis/logic.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Read the tested logic</a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/tests/devis.test.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>See its tests</a></div></div><div class="wf-p" role="tabpanel" id="wf-p-salon" aria-labelledby="wf-t-salon"><h3 class="wf-h">Trade-show card to CRM, with no network <i class="tg au">Automation</i></h3><ol class="wf-flux"><li class="n trig"><span class="k">Trigger</span>A card is captured on the stand, offline</li><li class="n"><span class="k">Step 1</span>Kept on the device, with author, show and time frozen at capture</li><li class="n"><span class="k">Step 2</span>Duplicate check by e-mail, or name and company, or phone</li><li class="n"><span class="k">Step 3</span>E-mail typos refused before anything is sent</li><li class="n"><span class="k">Step 4</span>Reviewed by a person, then sent once with a stable key</li><li class="n res"><span class="k">Result</span>58 of 58 leads captured at the last show</li></ol><div class="wf-liens"><a class="btn primary" href="demos/salon/">Run it in the demo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/demos/salon/logic.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Read the tested logic</a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/tests/salon.test.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>See its tests</a></div></div><div class="wf-p" role="tabpanel" id="wf-p-prosp" aria-labelledby="wf-t-prosp"><h3 class="wf-h">Buying signal to phone call <i class="tg ia">AI</i><i class="tg au">Automation</i></h3><ol class="wf-flux"><li class="n trig"><span class="k">Trigger</span>A signal: site visit, office move, hiring, public tender</li><li class="n"><span class="k">Step 1</span>Score = the sum of the reasons shown to the rep, nothing hidden</li><li class="n"><span class="k">Step 2</span>Ranked hot, warm or cold in each rep's call queue</li><li class="n"><span class="k">Step 3</span>AI drafts the e-mail; a tone guard flags weak openers</li><li class="n"><span class="k">Step 4</span>A person reads, edits and sends</li><li class="n res"><span class="k">Result</span>More time calling, less time searching</li></ol><div class="wf-liens"><a class="btn primary" href="demos/prospection/">Run it in the demo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/demos/prospection/logic.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Read the tested logic</a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/tests/prospection.test.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>See its tests</a></div></div><div class="wf-p" role="tabpanel" id="wf-p-assist" aria-labelledby="wf-t-assist"><h3 class="wf-h">A question that teaches the whole team <i class="tg ia">AI</i></h3><ol class="wf-flux"><li class="n trig"><span class="k">Trigger</span>A teammate asks a question in the hub</li><li class="n"><span class="k">Step 1</span>Searches the team's own sources and cites them</li><li class="n"><span class="k">Step 2</span>Says &ldquo;I don't know&rdquo; instead of inventing</li><li class="n"><span class="k">Step 3</span>The open question goes to the person who knows</li><li class="n"><span class="k">Step 4</span>The validated answer is added for the next one</li><li class="n res"><span class="k">Result</span>Each question answered once, for everyone</li></ol><div class="wf-liens"><a class="btn primary" href="demos/assistant/">Run it in the demo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/demos/assistant/index.html" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Read the code</a></div></div><div class="wf-p" role="tabpanel" id="wf-p-ventes" aria-labelledby="wf-t-ventes"><h3 class="wf-h">One revenue number the whole team trusts <i class="tg au">Automation</i></h3><ol class="wf-flux"><li class="n trig"><span class="k">Trigger</span>Every day, from the CRM and the billing system</li><li class="n"><span class="k">Step 1</span>Deals and invoices matched company by company</li><li class="n"><span class="k">Step 2</span>Every gap between the two shown with its reason</li><li class="n"><span class="k">Step 3</span>The same number on every screen of the hub</li><li class="n res"><span class="k">Result</span>No more recounting by hand at month end</li></ol><div class="wf-liens"><a class="btn primary" href="demos/ventes/">Run it in the demo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn sec" href="https://github.com/goncalves-jonathan/portfolio/blob/main/demos/ventes/index.html" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Read the code</a></div></div>
+    </div>
+  </section>
+
+  <section class="ac-wf ac-build" id="build" aria-labelledby="build-titre">
+    <div class="sec-h"><h2 class="h2" id="build-titre">How I build with AI</h2><span>Fast, and still safe for a team that uses the tools all day. Check it yourself.</span></div>
+    <div class="ac-preuve-g">
+      <div class="card"><b>Guardrails you can read and run</b><p>Before every command the AI wants to run, a hook refuses the risky ones and says why; after every file it writes, Node checks the syntax. The sanitized kit, its skills and project rules are public.</p><p class="lien"><a href="https://github.com/goncalves-jonathan/portfolio/tree/main/ai-kit" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Open the AI kit</a> <a href="https://github.com/goncalves-jonathan/portfolio/blob/main/tests/guardrails.test.js" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Its 17 tests</a></p></div>
+      <div class="card"><b>Every fix proven by a test that fails first</b><p>A fix ships with a test that fails on the old code. 370+ suites run on the private codebase before every release; the public samples run on every push here.</p><p class="lien"><a href="https://github.com/goncalves-jonathan/portfolio/actions/workflows/tests.yml" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>See the latest test run</a> <a href="https://github.com/goncalves-jonathan/portfolio/tree/main/tests" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>All public tests</a></p></div>
+      <div class="card"><b>A lead session and parallel ones</b><p>One AI session plans and reviews; up to three build at once on separate files; nothing customer-facing is sent without a person reading it. Rollback in under ten minutes.</p><p class="lien"><a href="demos/methode/">Try to ship a risky change<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div>
+      <div class="card"><b>Data that stays where it belongs</b><p>Connected to the CRM, the ERP and the team chat with no double entry, limited access and secrets kept out of the code. Every demo here runs on made-up data.</p><p class="lien"><a href="https://github.com/goncalves-jonathan/portfolio/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Browse the whole repository</a></p></div>
+    </div>
+    <p class="ac-devise main-hand">I bring the sales judgement, AI brings the speed, tests keep it honest.</p>
+  </section>
+
   <section class="ac-film" id="film" aria-labelledby="film-t">
     <div class="sec-h"><h2 class="h2" id="film-t">My approach in 50 seconds</h2><span>Listen, build, teach: how I work, told as a little pixel-art quest.</span></div>
     <div class="ac-film-cadre" id="ac-film">
@@ -360,16 +414,6 @@
     <p class="sr-only">A pixel-art film: three colleagues explain what slows them down (quotes rebuilt by hand, leads written on a hand at a trade show, two screens that disagree), I build three tools with AI, teach the team, and the copy-paste monster leaves the office.</p>
   </section>
 
-  <div class="sep-px" aria-hidden="true"></div>
-  <details class="ac-dessous" id="dessous">
-    <summary><span class="h3">Under the hood</span><span>For technical readers: how I keep AI-built tools honest.</span></summary>
-    <div class="ac-dessous-g">
-      <div class="card"><b>Every fix is proven before it ships</b><p>Each fix comes with a test that fails on the old code. 370+ automated test suites run before every release, and a rollback takes under ten minutes. <a href="https://github.com/goncalves-jonathan/portfolio/tree/main/tests" target="_blank" rel="noopener">See a sample of the tests</a> (3 public samples; the 370+ suites run on the private codebase).</p></div>
-      <div class="card"><b>AI as a teammate, with guardrails</b><p>A lead AI session hands work to parallel ones; safety hooks refuse risky actions; nothing customer-facing is sent without a human review. <a href="demos/methode/">Try to ship a risky change</a>.</p></div>
-      <div class="card"><b>Data that stays where it belongs</b><p>Connected to the CRM, the ERP and the team chat with no double entry, limited access and secrets kept out of the code.</p></div>
-    </div>
-    <p class="ac-devise main-hand">I bring the sales judgement, AI brings the speed, tests keep it honest.</p>
-  </details>
 
   <div class="sec-h" id="about"><h2 class="h2">About me</h2></div>
   <section class="card ac-about">
@@ -403,6 +447,19 @@
   <p class="ac-pied">Every demo runs on made-up data. No tracking and no cookies; fonts load from Google Fonts.</p>
 </main>
 <script src="commun/cadre.js?v=20261203a"></script>
+<script>
+// Workflow tabs: one workflow at a time, arrows / Home / End move between tabs. Without JS all of them stay visible.
+(function(){ var box = document.querySelector(".wf-boite"); if (!box) return;
+  var tabs = [].slice.call(box.querySelectorAll("[role=tab]")), panels = tabs.map(function(t){ return document.getElementById(t.getAttribute("aria-controls")); });
+  box.classList.add("js-wf");
+  function show(i, focus){ tabs.forEach(function(t, j){ var on = i === j; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; }); if (focus) tabs[i].focus(); }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ show(i, false); });
+    t.addEventListener("keydown", function(e){ var k = e.key, n = tabs.length, j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1; if (j < 0) return; e.preventDefault(); show(j, true); });
+  });
+  show(0, false);
+})();
+</script>
 <script>
 // "Copy" puts the address on the clipboard; the mailto link next to it stays as it is.
 (function(){ var a = document.getElementById('ac-mail'), b = document.getElementById('ac-copy'), etat = document.getElementById('ac-copy-etat'); if (!a || !b) return;

@@ -29,14 +29,18 @@ The business rules of three demos live in small files that the pages **and** the
 | A quote the customer adjusts and signs | `demos/devis/logic.js` | the price shown is right (plans, commitment discount, VAT, installation); a double click or a replay reuses the same send key instead of creating a second deal |
 | Trade-show app | `demos/salon/logic.js` | the same contact typed differently is recognised as a duplicate; the send key depends on the content, not on the time |
 | Prospecting desk | `demos/prospection/logic.js` | the priority score is exactly the sum of the reasons shown; the tone guard flags weak openers and nothing else |
+| How I run Claude Code | [`ai-kit/hooks/`](ai-kit/) | the guardrail hook refuses 8 risky commands and allows 8 everyday ones, fed the exact JSON Claude Code sends; the syntax hook catches a broken script, inside a page too, at the right line |
 
 ```
 node --test "tests/*.test.js"
 ```
 
-They run on every push (badge above). The 3 files here are public samples; the 370+ test suites run on the private codebase. Each test was also checked against deliberately broken code: a wrong discount, a time-based key, a case-sensitive duplicate check, an uncapped score... every break makes at least one test fail.
+They run on every push (badge above). These files are public samples; the 370+ test suites run on the private codebase. Each test was also checked against deliberately broken code: a wrong discount, a time-based key, a case-sensitive duplicate check, an uncapped score... every break makes at least one test fail.
 
 In the demos, the AI is **simulated** (pre-written sentences, no model called) so the site works offline and costs nothing; the prospecting demo explains how the real tool calls Claude through an AI relay with usage caps and human review.
+
+## The AI kit
+The [`ai-kit/`](ai-kit/) folder is a sanitized copy of how I run Claude Code at work: the two hooks above, three skills (prove a fix with a failing test, ship safely, close a batch of work) and the project rules the AI follows, each written the day its mistake happened.
 
 ## What I do
 I find what slows a team down (a blocking step, a repetitive task, data typed twice) and I build the tool that removes it.
